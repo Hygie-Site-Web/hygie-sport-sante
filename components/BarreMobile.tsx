@@ -12,13 +12,13 @@ export function BarreMobile() {
   if (pathname === actionPrincipale.href) return null;
 
   return (
-    <div className="barre-mobile">
+    <nav className="barre-mobile" aria-label="Contact rapide">
       <a className="barre-mobile__appel" href={site.telephone.lien}>
         Appeler
       </a>
       <Link className="barre-mobile__rdv" href={actionPrincipale.href}>
         {actionPrincipale.label}
       </Link>
-    </div>
+    </nav>
   );
 }

@@ -29,7 +29,7 @@ export const fichesBilans: FicheBilan[] = [
     code: 'FOR',
     outil: 'Capteurs VALD et KINVENT',
     mesures: [
-      { mesure: 'Force isométrique : hanches, cuisses, ischio-jambiers, mollets, épaules', unite: 'N' },
+      { mesure: 'Force isométrique : hanches, cuisses, ischio-jambiers, mollets, épaules', unite: 'N' },
       { mesure: 'Force de préhension', unite: 'kg' },
       { mesure: 'Écart gauche-droite', unite: '%' },
       { mesure: 'Écart entre muscles opposés', unite: '%' },
@@ -40,9 +40,9 @@ export const fichesBilans: FicheBilan[] = [
     code: 'FON',
     outil: 'Capteurs de force et tests cliniques',
     mesures: [
-      { mesure: 'Amplitudes articulaires : hanches, chevilles, épaules, colonne', unite: '°' },
+      { mesure: 'Amplitudes articulaires : hanches, chevilles, épaules, colonne', unite: '°' },
       { mesure: 'Force isométrique des chaînes musculaires', unite: 'N' },
-      { mesure: 'Contrôle moteur : squat bras tendus, fentes, rotations d’épaules', unite: 'observation' },
+      { mesure: 'Contrôle moteur : squat bras tendus, fentes, rotations d’épaules', unite: 'observation' },
       { mesure: 'Équilibre, sur une jambe puis l’autre', unite: 'observation' },
     ],
   },

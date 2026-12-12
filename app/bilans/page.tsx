@@ -84,7 +84,7 @@ export default function Bilans() {
                   <td className="ft-num">{f.mesures.length}</td>
                   <td>{f.soin.carte.meta}</td>
                   <td className="ft-lien">
-                    <a href={`#fiche-${f.code.toLowerCase()}`} aria-label={`Voir la fiche : ${f.soin.nom}`}>
+                    <a href={`#fiche-${f.code.toLowerCase()}`} aria-label={`Voir la fiche : ${f.soin.nom}`}>
                       <Fleche />
                     </a>
                   </td>
@@ -98,7 +98,7 @@ export default function Bilans() {
       {/* Quel bilan choisir ? */}
       <section className="ft-bloc ft-bloc--choix" aria-labelledby="ft-choisir">
         <div className="ft-bloc__tete">
-          <h2 id="ft-choisir">Quel bilan choisir ?</h2>
+          <h2 id="ft-choisir">Quel bilan choisir ?</h2>
         </div>
         <ul className="ft-choix">
           {situations.map((s) => {
@@ -234,7 +234,7 @@ export default function Bilans() {
                   {...(t.action.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
                   {t.action.label}
-                  <span className="sr-only"> : {t.nom}</span>
+                  <span className="sr-only"> : {t.nom}</span>
                 </a>
               ) : null}
             </li>
@@ -247,7 +247,7 @@ export default function Bilans() {
 
       {/* Clubs */}
       <section className="ft-clubs" aria-labelledby="ft-clubs">
-        <h2 id="ft-clubs">Vous êtes un club ?</h2>
+        <h2 id="ft-clubs">Vous êtes un club ?</h2>
         <p>Bilans de pré-saison ou en cours de saison pour tout l’effectif.</p>
         <Link className="hk-btn hk-btn--jaune" href="/clubs">
           <span className="hk-btn__label">Offres clubs</span>

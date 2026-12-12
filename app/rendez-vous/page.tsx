@@ -80,7 +80,7 @@ export default function RendezVous() {
     bilans: (
       <Bloc
         titre="Bilans physiologiques"
-        note="Réservation en ligne. Un doute sur le bilan à choisir ? Appelez-nous, nous vous orientons."
+        note="Réservation en ligne. Un doute sur le bilan à choisir ? Appelez-nous, nous vous orientons."
         lien={{ label: 'Comparer les bilans', href: '/bilans' }}
       >
         <ListeTarifs fluide items={lignesTarifsBilans()} />
@@ -90,7 +90,7 @@ export default function RendezVous() {
       <Bloc
         niveau="h3"
         titre="Votre première séance est offerte"
-        note="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement. Choisissez votre créneau :"
+        note="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement. Choisissez votre créneau :"
       >
         {lienEssai ? (
           <div className="rdv2-actions">
@@ -98,7 +98,7 @@ export default function RendezVous() {
               Réserver ma séance d’essai
             </Button>
             <a className="lien" href="#rappel-essai">
-              Vous préférez être rappelé ? Laissez vos coordonnées
+              Vous préférez être rappelé ? Laissez vos coordonnées
             </a>
           </div>
         ) : null}
@@ -126,7 +126,7 @@ export default function RendezVous() {
     ),
     recuperation: (
       <>
-        <Bloc titre="Pressothérapie" note="20 € la séance de 30 minutes. Un questionnaire de contre-indications est à remplir avant la première séance.">
+        <Bloc titre="Pressothérapie" note="20 € la séance de 30 minutes. Un questionnaire de contre-indications est à remplir avant la première séance.">
           <div className="rdv2-form">
             <ContactForm type="rendez-vous" motif="pressotherapie" submitLabel="Être rappelé" />
           </div>
@@ -138,13 +138,13 @@ export default function RendezVous() {
     pro: (
       <Bloc
         titre="Entreprises et clubs"
-        note="Séances pour vos équipes, bilans de saison, stages : décrivez votre projet, nous revenons vers vous avec un devis."
+        note="Séances pour vos équipes, bilans de saison, stages : décrivez votre projet, nous revenons vers vous avec un devis."
       >
         <div className="rdv2-duo">
           <div>
             <p className="etiquette">Entreprises</p>
             <p>De 2 à plus de 25 collaborateurs, au centre ou sur site.</p>
-            <Button href="/entreprises#formulaire" variant="solid">
+            <Button href="/entreprises/contact#formulaire" variant="solid">
               Demander un devis
             </Button>
           </div>
@@ -167,7 +167,7 @@ export default function RendezVous() {
           <TitreLignes texte="Prendre rendez-vous" max={10} />
         </h1>
         <p className="rdv2__intro monte" style={{ '--n': 3 } as CSSProperties}>
-          Praticiens et bilans se réservent directement en ligne. Pour une séance de sport ou de récupération, appelez-nous ou laissez vos coordonnées : nous
+          Praticiens et bilans se réservent directement en ligne. Pour une séance de sport ou de récupération, appelez-nous ou laissez vos coordonnées : nous
           vous rappelons.
         </p>
         <a className="rdv2__tel monte" style={{ '--n': 4 } as CSSProperties} href={site.telephone.lien}>

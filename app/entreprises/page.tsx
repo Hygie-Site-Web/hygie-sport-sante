@@ -28,17 +28,17 @@ const etapes = [
   {
     titre: 'Le bilan individuel sur plateforme',
     texte:
-      'Chaque collaborateur réalise une série de tests simples : squat bras levés pour repérer les compensations posturales, tests d’équilibre yeux ouverts puis yeux fermés, équilibre sur un pied, test de force de préhension. Des tests de mobilité d’épaule complètent le bilan pour les postes qui le justifient.',
+      'Chaque collaborateur réalise une série de tests simples : squat bras levés pour repérer les compensations posturales, tests d’équilibre yeux ouverts puis yeux fermés, équilibre sur un pied, test de force de préhension. Des tests de mobilité d’épaule complètent le bilan pour les postes qui le justifient.',
   },
   {
     titre: 'Le débriefing personnalisé',
     texte:
-      'Dans la foulée, un échange individuel d’environ 20 minutes : son profil de risque, ses points de vigilance, puis les exercices de renforcement et d’étirement adaptés, expliqués simplement.',
+      'Dans la foulée, un échange individuel d’environ 20 minutes : son profil de risque, ses points de vigilance, puis les exercices de renforcement et d’étirement adaptés, expliqués simplement.',
   },
   {
     titre: 'Le bilan entreprise',
     texte:
-      'La direction et les RH reçoivent une synthèse collective et anonymisée, sans aucun résultat nominatif : tendances par grandes familles de postes, priorités de prévention, plan d’actions et programme d’exercices collectif.',
+      'La direction et les RH reçoivent une synthèse collective et anonymisée, sans aucun résultat nominatif : tendances par grandes familles de postes, priorités de prévention, plan d’actions et programme d’exercices collectif.',
   },
 ];
 
@@ -61,7 +61,7 @@ const pointsSecurisation = [
   },
   {
     titre: 'Une démarche tracée dans le temps',
-    texte: 'Mesure, préconisations, actions engagées, nouvelle mesure : votre dossier montre une politique de prévention active et suivie.',
+    texte: 'Mesure, préconisations, actions engagées, nouvelle mesure : votre dossier montre une politique de prévention active et suivie.',
   },
 ];
 
@@ -83,7 +83,7 @@ const engagements = [
   },
   {
     titre: 'Accessible à tous',
-    texte: 'Pas de jargon : chacun repart en comprenant son bilan et en sachant quoi faire.',
+    texte: 'Pas de jargon : chacun repart en comprenant son bilan et en sachant quoi faire.',
   },
 ];
 
@@ -146,7 +146,7 @@ export default function EntreprisesPage() {
           Les TMS ne préviennent pas avant de s’installer
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
-          Les troubles musculo-squelettiques restent la première cause de maladie professionnelle en France. Ils s’installent lentement : une posture compensée,
+          Les troubles musculo-squelettiques restent la première cause de maladie professionnelle en France. Ils s’installent lentement : une posture compensée,
           un déséquilibre, une raideur qu’on ne remarque plus… jusqu’à la douleur, puis l’arrêt.
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
@@ -155,7 +155,7 @@ export default function EntreprisesPage() {
         </Reveal>
         <Reveal as="p" className="chapo texte-colonne">
           <span style={{ color: 'var(--bleu-fonce)' }}>
-            La bonne nouvelle : ces signaux faibles se mesurent. Et ce qui se mesure se corrige, bien avant la douleur.
+            La bonne nouvelle : ces signaux faibles se mesurent. Et ce qui se mesure se corrige, bien avant la douleur.
           </span>
         </Reveal>
       </Section>
@@ -172,12 +172,12 @@ export default function EntreprisesPage() {
           Des mesures objectives en plus du questionnaire
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
-          La plupart des démarches QVCT reposent sur du déclaratif. Nous allons plus loin : chaque salarié passe une courte batterie de tests sur plateforme de
+          La plupart des démarches QVCT reposent sur du déclaratif. Nous allons plus loin : chaque salarié passe une courte batterie de tests sur plateforme de
           force, qui mesure avec précision son équilibre, sa posture, sa force de préhension et ses compensations musculaires.
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
           Nous croisons ensuite ces mesures avec les douleurs déclarées et le mode de vie (activité physique, poste de travail). Une gêne déclarée qui se
-          retrouve dans la mesure pèse davantage dans le profil de prévention : le résultat est fiable, et chaque salarié comprend d’où vient son profil.
+          retrouve dans la mesure pèse davantage dans le profil de prévention : le résultat est fiable, et chaque salarié comprend d’où vient son profil.
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
           <strong>Nous intervenons directement sur site, sans perturber l’organisation de vos équipes.</strong>
@@ -210,29 +210,29 @@ export default function EntreprisesPage() {
           {/* Carte 1 : Pour chaque salarié */}
           <div className="hk-card" style={{ padding: '32px 28px' }}>
             <p className="carte-pour">Pour chaque salarié</p>
-            <h4 className="titre-bloc" style={{ marginTop: '16px' }}>
+            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
               Profil de prévention individuel
-            </h4>
+            </h3>
             <ul className="puces courant" style={{ marginTop: '16px' }}>
               <li>Un indice de risque TMS et un indice de sédentarité, notés de 1 à 10</li>
               <li>Les explications de ce qui fait monter son score</li>
               <li>Ses douleurs traduites en langage clair, zone par zone</li>
-              <li>Un programme personnalisé d’exercices illustrés : renforcement et étirements</li>
+              <li>Un programme personnalisé d’exercices illustrés : renforcement et étirements</li>
             </ul>
           </div>
 
           {/* Carte 2 : Pour la direction et les RH */}
           <div className="hk-card" style={{ padding: '32px 28px' }}>
             <p className="carte-pour">Pour la direction et les RH</p>
-            <h4 className="titre-bloc" style={{ marginTop: '16px' }}>
+            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
               Rapport &amp; plan d’actions collectif
-            </h4>
+            </h3>
             <ul className="puces courant" style={{ marginTop: '16px' }}>
               <li>Une synthèse collective anonymisée, jamais de résultat nominatif</li>
               <li>Des priorités de prévention par grandes familles de postes</li>
               <li>Des fiches d’exercices illustrées, prêtes à diffuser</li>
               <li>Un plan d’actions daté, à intégrer à votre document unique (DUERP)</li>
-              <li>La traçabilité de votre démarche : ce qui a été mesuré, proposé et mis en place</li>
+              <li>La traçabilité de votre démarche : ce qui a été mesuré, proposé et mis en place</li>
             </ul>
           </div>
         </div>
@@ -243,14 +243,14 @@ export default function EntreprisesPage() {
           style={{
             marginTop: 'calc(32 * var(--u))',
             padding: '32px',
-            background: 'var(--brume)',
+            background: 'var(--creme)',
             borderRadius: 'var(--rayon)',
             border: '1px solid var(--filet-doux)',
           }}
         >
-          <h4 className="titre-section" style={{ fontSize: 'calc(24 * var(--u))' }}>
+          <h3 className="titre-section" style={{ fontSize: 'calc(24 * var(--u))' }}>
             Voyez par vous-même
-          </h4>
+          </h3>
           <p className="courant" style={{ marginTop: '8px', maxWidth: '64ch' }}>
             Deux documents réels, anonymisés, issus d’une campagne en entreprise sur des postes de bureau.
           </p>
@@ -261,7 +261,7 @@ export default function EntreprisesPage() {
                 Exemple de bilan individuel (PDF, 8 pages)
               </Button>
               <p className="prose-note" style={{ margin: 0 }}>
-                Ce que reçoit chaque salarié : profil de prévention, mesures, analyse du squat, programme d’exercices illustré.
+                Ce que reçoit chaque salarié : profil de prévention, mesures, analyse du squat, programme d’exercices illustré.
               </p>
             </div>
 
@@ -270,7 +270,7 @@ export default function EntreprisesPage() {
                 Exemple de rapport entreprise (PDF, 9 pages)
               </Button>
               <p className="prose-note" style={{ margin: 0 }}>
-                Ce que reçoit la direction : synthèse collective anonymisée, priorités de prévention et préconisations.
+                Ce que reçoit la direction : synthèse collective anonymisée, priorités de prévention et préconisations.
               </p>
             </div>
           </div>
@@ -284,18 +284,18 @@ export default function EntreprisesPage() {
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
           L’employeur a déjà l’obligation d’évaluer les risques professionnels et de les consigner dans le document unique. Ne pas mesurer ne fait pas
-          disparaître un risque : cela prive seulement l’entreprise de la preuve qu’elle l’a pris en charge.
+          disparaître un risque : cela prive seulement l’entreprise de la preuve qu’elle l’a pris en charge.
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
-          <strong>Notre démarche est conçue pour sécuriser l’employeur :</strong>
+          <strong>Notre démarche est conçue pour sécuriser l’employeur :</strong>
         </Reveal>
 
         <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
           {pointsSecurisation.map((pt) => (
             <div key={pt.titre} className="hk-card" style={{ padding: '24px' }}>
-              <h4 className="titre-bloc" style={{ fontSize: 'calc(18 * var(--u))', color: 'var(--bleu-fonce)' }}>
+              <h3 className="titre-bloc" style={{ fontSize: 'calc(18 * var(--u))', color: 'var(--bleu-fonce)' }}>
                 {pt.titre}
-              </h4>
+              </h3>
               <p className="courant" style={{ marginTop: '8px' }}>
                 {pt.texte}
               </p>
@@ -321,7 +321,7 @@ export default function EntreprisesPage() {
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
           Toutes les données sont analysées par Prevexis, notre plateforme développée en interne. Elle calcule les indices de risque à partir de références
-          scientifiques, génère les bilans individuels et produit le rapport entreprise. Résultat : des conclusions homogènes d’un salarié à l’autre et d’un
+          scientifiques, génère les bilans individuels et produit le rapport entreprise. Résultat : des conclusions homogènes d’un salarié à l’autre et d’un
           site à l’autre.
         </Reveal>
       </Section>
@@ -335,9 +335,9 @@ export default function EntreprisesPage() {
         <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
           {engagements.map((eng) => (
             <div key={eng.titre} className="hk-card" style={{ padding: '24px' }}>
-              <h4 className="titre-bloc" style={{ fontSize: 'calc(18 * var(--u))' }}>
+              <h3 className="titre-bloc" style={{ fontSize: 'calc(18 * var(--u))' }}>
                 {eng.titre}
-              </h4>
+              </h3>
               <p className="courant" style={{ marginTop: '8px' }}>
                 {eng.texte}
               </p>
@@ -351,9 +351,9 @@ export default function EntreprisesPage() {
         <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
           {/* Carte 1 : Vos questions */}
           <div className="hk-card" style={{ padding: '32px 28px', display: 'flex', flexDirection: 'column' }}>
-            <h4 className="titre-bloc" style={{ marginTop: '16px' }}>
+            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
               Vos questions fréquentes
-            </h4>
+            </h3>
             <p className="courant" style={{ marginTop: '10px', flex: 1 }}>
               Tenue requise, difficulté des tests, confidentialité employeur, complémentarité avec la médecine du travail, conformité DUERP…
             </p>
@@ -366,9 +366,9 @@ export default function EntreprisesPage() {
 
           {/* Carte 2 : Contact et devis */}
           <div className="hk-card" style={{ padding: '32px 28px', display: 'flex', flexDirection: 'column' }}>
-            <h4 className="titre-bloc" style={{ marginTop: '16px' }}>
+            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
               Contact &amp; devis entreprise
-            </h4>
+            </h3>
             <p className="courant" style={{ marginTop: '10px', flex: 1 }}>
               Échangez avec Johan Pereira. Nous calibrons une proposition sur mesure selon votre effectif et vos contraintes d’organisation. Réponse sous 48 h.
             </p>

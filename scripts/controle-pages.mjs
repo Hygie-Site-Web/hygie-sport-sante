@@ -86,7 +86,7 @@ for (const [route, source] of [...html].sort()) {
     const [avantAncre, ancre] = lien.split('#');
     const [chemin, requete] = avantAncre.split('?');
     const cible = chemin.replace(/\/$/, '') || '/';
-    if (!html.has(cible) && !AUTRES.includes(cible)) {
+    if (!html.has(cible) && !AUTRES.includes(cible) && !fs.existsSync(path.join('public', cible))) {
       erreurs.push(`${route} : lien vers une page absente ${lien}`);
       continue;
     }

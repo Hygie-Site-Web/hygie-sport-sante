@@ -49,7 +49,7 @@ export function Reservation({ choix, panneaux, initial }: { choix: Choix[]; pann
     <section className="rdv2 accueil" aria-label="Réservation">
       <div className="rdv2__nav">
         <p className="rdv2__question" id="rdv2-question">
-          Que souhaitez-vous réserver ?
+          Que souhaitez-vous réserver ?
         </p>
         <div role="tablist" aria-labelledby="rdv2-question" aria-orientation="vertical" className="rdv2__choix">
           {choix.map((o, i) => (

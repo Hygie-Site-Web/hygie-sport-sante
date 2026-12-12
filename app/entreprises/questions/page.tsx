@@ -13,12 +13,12 @@ import { site } from '@/content/site';
 export const metadata: Metadata = {
   title: { absolute: 'Vos questions sur les bilans QVCT en entreprise · Hygie' },
   description:
-    'Déroulement sur site, tenue, confidentialité des salariés, complémentarité avec la médecine du travail, DUERP : toutes les réponses à vos questions.',
+    'Déroulement sur site, tenue, confidentialité des salariés, complémentarité avec la médecine du travail, DUERP : toutes les réponses à vos questions.',
   alternates: { canonical: '/entreprises/questions' },
   openGraph: {
     title: 'Vos questions sur les bilans QVCT en entreprise · Hygie',
     description:
-      'Déroulement sur site, tenue, confidentialité des salariés, complémentarité avec la médecine du travail, DUERP : toutes les réponses à vos questions.',
+      'Déroulement sur site, tenue, confidentialité des salariés, complémentarité avec la médecine du travail, DUERP : toutes les réponses à vos questions.',
     url: `${site.url}/entreprises/questions`,
     type: 'website',
   },
@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: 'Les tests sont-ils difficiles ou douloureux ?',
-    r: 'Non. Ce sont des mouvements simples du quotidien : se tenir en équilibre, faire un squat, serrer une poignée dynamométrique. Ils sont adaptés à tous les âges et à toutes les conditions physiques, sans jamais forcer.',
+    r: 'Non. Ce sont des mouvements simples du quotidien : se tenir en équilibre, faire un squat, serrer une poignée dynamométrique. Ils sont adaptés à tous les âges et à toutes les conditions physiques, sans jamais forcer.',
   },
   {
     q: 'Mon employeur verra-t-il mes résultats individuels ?',
@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: 'À quels secteurs d’activité s’adresse l’offre ?',
-    r: 'À toutes les entreprises : aussi bien les métiers physiques avec manutention et port de charges (BTP, logistique, industrie, services) que les postes sédentaires (tertiaire, bureaux, travail sur écran). La batterie de tests est ajustée aux contraintes réelles de chaque métier.',
+    r: 'À toutes les entreprises : aussi bien les métiers physiques avec manutention et port de charges (BTP, logistique, industrie, services) que les postes sédentaires (tertiaire, bureaux, travail sur écran). La batterie de tests est ajustée aux contraintes réelles de chaque métier.',
   },
   {
     q: 'Est-ce que cela remplace la médecine du travail ?',
@@ -113,7 +113,7 @@ export default function EntreprisesQuestionsPage() {
           Chaque entreprise a ses spécificités
         </Reveal>
         <Reveal as="p" className="courant texte-colonne">
-          Vous avez des contraintes d’horaires d’équipes, des sites multiples ou des postes particuliers ? Johan Pereira et notre équipe sont à votre
+          Vous avez des contraintes d’horaires d’équipes, des sites multiples ou des postes particuliers ? Johan Pereira et notre équipe sont à votre
           disposition pour répondre précisément à vos interrogations.
         </Reveal>
         <div className="hk-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '16px' }}>

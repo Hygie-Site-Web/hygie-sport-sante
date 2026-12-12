@@ -11,6 +11,7 @@ const DOSSIERS = ['app', 'components', 'content', 'lib'];
 // Exclus : le code sans texte à l'écran, et le logo tracé (ses coordonnées ressemblent à des nombres à séparer).
 const EXCLUS = [
   path.join('app', 'api'),
+  path.join('app', 'fonts.ts'), // valeurs techniques (graisses « 100 900 »)
   path.join('components', 'RevealObserver.tsx'),
   path.join('components', 'LogoTrace.tsx'),
   path.join('components', 'IconesReseaux.tsx'),

@@ -49,9 +49,9 @@ export const site = {
     /** Capital social, sans le symbole € (affiché après) */
     /* Registre national des entreprises (SIREN 893 109 918), vérifié le 12 novembre 2026 */
     capital: '2 000' as string | null,
-    siret: '893 109 918 00043' as string | null,
+    siret: '893 109 918 00043' as string | null,
     /** Numéro au RCS de Melun */
-    rcs: '893 109 918' as string | null,
+    rcs: '893 109 918' as string | null,
     /** Numéro de TVA intracommunautaire, sans le préfixe FR (affiché avant) */
     tva: '34893109918' as string | null,
     directeurPublication: 'Johan Pereira, président.',

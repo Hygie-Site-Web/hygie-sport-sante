@@ -23,7 +23,7 @@ export const actionsParDefaut: Suite['actions'] = [
 ];
 
 const suiteParDefaut: Suite = {
-  titre: 'Un doute sur le soin adapté ?',
+  titre: 'Un doute sur le soin adapté ?',
   texte: 'Appelez-nous, nous vous orientons vers le bon praticien ou le bon bilan.',
   actions: actionsParDefaut,
 };

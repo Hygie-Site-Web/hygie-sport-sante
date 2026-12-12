@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { Athletes } from '@/components/Athletes';
 import { CartesPraticiens } from '@/components/CartesPraticiens';
-import { CoralPanel } from '@/components/CoralPanel';
+import { Suite } from '@/components/scenes/Scenes';
 import { PhotoImg } from '@/components/Photo';
 import { Button } from '@/components/ui/Button';
 import { Cell, Row } from '@/components/ui/Row';
@@ -73,7 +73,7 @@ export default function Methodologie() {
         id="titre-methode"
         titre="La méthode Hygie"
         photo={photos.coachEcoute}
-        chapo="Il n’y a pas de santé sans mouvement, ni de performance durable sans équilibre. Notre méthode vient du sport de haut niveau et repose sur trois piliers : évaluer, bouger, accompagner."
+        chapo="Il n’y a pas de santé sans mouvement, ni de performance durable sans équilibre. Notre méthode vient du sport de haut niveau et repose sur trois piliers : évaluer, bouger, accompagner."
       />
 
       {/* Les trois piliers : numéro et titre à gauche, texte, liste et bouton, photo à droite */}
@@ -268,19 +268,15 @@ export default function Methodologie() {
         </p>
       </Section>
 
-      <div className="temps-fort">
-        <CoralPanel
-          id="essai"
-          couleur="bleu"
-          title="Votre première séance est offerte"
-          text="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement."
+      <div id="essai">
+        <Suite
+          titre="Votre première séance est offerte"
+          texte="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement."
         >
-          <div className="hk-panel__body--center">
-            <Button href={LIEN_ESSAI} variant="jaune">
-              Réserver l’essai
-            </Button>
-          </div>
-        </CoralPanel>
+          <Button href={LIEN_ESSAI} variant="jaune">
+            Réserver l’essai
+          </Button>
+        </Suite>
       </div>
     </>
   );

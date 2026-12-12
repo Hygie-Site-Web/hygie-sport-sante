@@ -12,12 +12,12 @@ import { site } from '@/content/site';
 export const metadata: Metadata = {
   title: { absolute: 'Contact & devis entreprise — Bilans QVCT · Hygie' },
   description:
-    'Demandez une présentation ou un devis pour votre entreprise : bilans biomécaniques sur site, prévention des TMS et plan d’actions DUERP. Réponse sous 48 h.',
+    'Demandez une présentation ou un devis pour votre entreprise : bilans biomécaniques sur site, prévention des TMS et plan d’actions DUERP. Réponse sous 48 h.',
   alternates: { canonical: '/entreprises/contact' },
   openGraph: {
     title: 'Contact & devis entreprise — Bilans QVCT · Hygie',
     description:
-      'Demandez une présentation ou un devis pour votre entreprise : bilans biomécaniques sur site, prévention des TMS et plan d’actions DUERP. Réponse sous 48 h.',
+      'Demandez une présentation ou un devis pour votre entreprise : bilans biomécaniques sur site, prévention des TMS et plan d’actions DUERP. Réponse sous 48 h.',
     url: `${site.url}/entreprises/contact`,
     type: 'website',
   },
@@ -37,7 +37,7 @@ const etapesContact = [
   {
     num: '03',
     titre: 'Intervention autonome',
-    texte: 'Nous venons avec nos plateformes de force et capteurs. Il suffit d’une salle calme : vos équipes poursuivent leur activité sans perturbation.',
+    texte: 'Nous venons avec nos plateformes de force et capteurs. Il suffit d’une salle calme : vos équipes poursuivent leur activité sans perturbation.',
   },
 ];
 
@@ -49,7 +49,7 @@ export default function EntreprisesContactPage() {
         id="titre-contact-ent"
         titre="Contact & devis entreprise"
         court
-        chapo="Parlons de votre contexte : nombre de collaborateurs, types de postes, sites concernés. Nous construisons avec vous une intervention adaptée à vos équipes."
+        chapo="Parlons de votre contexte : nombre de collaborateurs, types de postes, sites concernés. Nous construisons avec vous une intervention adaptée à vos équipes."
         surtitre={
           <Link href="/entreprises">
             <span aria-hidden="true">← </span>Retour à l’offre Entreprises
@@ -58,7 +58,7 @@ export default function EntreprisesContactPage() {
       />
 
       {/* Formulaire et coordonnées */}
-      <Section id="formulaire" titre="Demande directe" titreId="titre-demande" sousTitre="Réponse sous 48 h ouvrées" aere>
+      <Section id="formulaire" titre="Demande directe" titreId="titre-demande" sousTitre="Réponse sous 48 h ouvrées" aere>
         <div className="hk-grid" style={{ alignItems: 'start', marginTop: 'calc(16 * var(--u))' }}>
           {/* Carte coordonnées */}
           <div className="hk-card" style={{ padding: '32px 28px' }}>
@@ -101,7 +101,7 @@ export default function EntreprisesContactPage() {
           </div>
 
           {/* Formulaire */}
-          <div style={{ background: 'var(--brume)', padding: '32px 28px', borderRadius: 'var(--rayon)' }}>
+          <div style={{ background: 'var(--creme)', padding: '32px 28px', borderRadius: 'var(--rayon)' }}>
             <h3 className="titre-bloc" style={{ marginBottom: '20px' }}>
               Demander une présentation ou un devis
             </h3>
@@ -118,9 +118,9 @@ export default function EntreprisesContactPage() {
               <span className="mesures__numero" style={{ fontSize: '18px', color: 'var(--bleu-fonce)' }} aria-hidden="true">
                 {et.num}
               </span>
-              <h4 className="titre-bloc" style={{ marginTop: '10px' }}>
+              <h3 className="titre-bloc" style={{ marginTop: '10px' }}>
                 {et.titre}
-              </h4>
+              </h3>
               <p className="courant" style={{ marginTop: '8px' }}>
                 {et.texte}
               </p>

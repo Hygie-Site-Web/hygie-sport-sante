@@ -59,10 +59,10 @@ const poles: Array<{ href: string; nom: string; extrait: string; photo: PhotoKey
 ];
 
 const bilans: Array<{ href: string; nom: string; detail: string; photo: PhotoKey }> = [
-  { href: '/bilans/isocinetique', nom: 'Bilan isocinétique', detail: '80 € · 1 h 30', photo: 'bilanIsocinetique' },
-  { href: '/bilans/forces-musculaires', nom: 'Forces musculaires', detail: 'Dès 80 € · 1 h', photo: 'bilanForces' },
-  { href: '/bilans/fonctionnel', nom: 'Bilan fonctionnel', detail: '60 € · 1 h', photo: 'bilanFonctionnel' },
-  { href: '/bilans/sauts-force-vitesse', nom: 'Sauts et profil force-vitesse', detail: '80 € par bilan', photo: 'bilanSauts' },
+  { href: '/bilans/isocinetique', nom: 'Bilan isocinétique', detail: '80 € · 1 h 30', photo: 'bilanIsocinetique' },
+  { href: '/bilans/forces-musculaires', nom: 'Forces musculaires', detail: 'Dès 80 € · 1 h', photo: 'bilanForces' },
+  { href: '/bilans/fonctionnel', nom: 'Bilan fonctionnel', detail: '60 € · 1 h', photo: 'bilanFonctionnel' },
+  { href: '/bilans/sauts-force-vitesse', nom: 'Sauts et profil force-vitesse', detail: '80 € par bilan', photo: 'bilanSauts' },
   { href: '/bilans/aerobie', nom: 'Bilan aérobie', detail: 'Sur demande', photo: 'bilanAerobie' },
 ];
 
@@ -82,12 +82,12 @@ export default function Accueil() {
     {
       titre: `${nbPraticiens} praticiens sous le même toit`,
       texte:
-        'Kinés, étiopathe, orthoptiste, préparateurs physiques, massages et nutrition : un seul parcours, des professionnels qui se transmettent l’information, avec votre accord.',
+        'Kinés, étiopathe, orthoptiste, préparateurs physiques, massages et nutrition : un seul parcours, des professionnels qui se transmettent l’information, avec votre accord.',
     },
     {
       titre: 'Des sportifs de haut niveau suivis',
       texte:
-        'Football, cyclisme sur piste, athlétisme, marathon, sports de combat : la méthode s’est construite auprès d’athlètes professionnels, et elle profite à chacun.',
+        'Football, cyclisme sur piste, athlétisme, marathon, sports de combat : la méthode s’est construite auprès d’athlètes professionnels, et elle profite à chacun.',
     },
     {
       titre: 'Des entreprises accompagnées',
@@ -136,7 +136,7 @@ export default function Accueil() {
         <p className="a-hero__accroche monte" style={n(6)}>
           {site.accroche}
         </p>
-        <Link className="a-hero__chiffre" href="/rendez-vous" aria-label={`${nbPraticiens} praticiens sous le même toit : voir l’équipe`}>
+        <Link className="a-hero__chiffre" href="/rendez-vous" aria-label={`${nbPraticiens} praticiens sous le même toit : voir l’équipe`}>
           <div>
             <strong>
               <span data-compte={nbPraticiens}>{nbPraticiens}</span>
@@ -249,7 +249,7 @@ export default function Accueil() {
                 </span>
               </h2>
               <p className="monte" style={n(3)}>
-                Force, asymétries, mobilité, explosivité, capacité aérobie : nous testons avec les outils des clubs professionnels (dynamomètre isocinétique,
+                Force, asymétries, mobilité, explosivité, capacité aérobie : nous testons avec les outils des clubs professionnels (dynamomètre isocinétique,
                 plateformes de force, capteurs VALD et KINVENT, analyseur métabolique PNOE). Vous repartez avec un compte rendu chiffré et vos priorités de
                 travail.
               </p>
@@ -412,7 +412,7 @@ export default function Accueil() {
           </h2>
           <p className="monte" style={n(2)}>
             Séances collectives, bilans individuels et campagnes de prévention des troubles musculosquelettiques, au centre ou sur site. Laissez vos coordonnées
-            professionnelles : nous vous rappelons sous 48 h ouvrées.
+            professionnelles : nous vous rappelons sous 48 h ouvrées.
           </p>
         </div>
         <div className="a-pro__form monte" style={n(3)}>

@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
         <div className="jr-corps">
           <Blocks blocs={a.corps} />
           <aside className="jr-fin" aria-label="Prendre rendez-vous">
-            <p>Une question sur votre situation ? L’équipe vous oriente vers le bon praticien ou le bon bilan.</p>
+            <p>Une question sur votre situation ? L’équipe vous oriente vers le bon praticien ou le bon bilan.</p>
             <Link className="hk-btn hk-btn--solid" href="/rendez-vous">
               <span className="hk-btn__label">Prendre rendez-vous</span>
             </Link>

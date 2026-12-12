@@ -50,7 +50,7 @@ export function CentrePastille({ onOuvert }: { onOuvert?: (ouvert: boolean) => v
         data-statut={infoCentre.statut}
         aria-expanded={estSelecteurOuvert}
         aria-controls="centre-carte"
-        aria-label={`Centre : ${infoCentre.nom}. Changer de centre`}
+        aria-label={`Centre : ${infoCentre.nom}. Changer de centre`}
         onClick={() => (estSelecteurOuvert ? fermerSelecteur() : ouvrirSelecteur())}
       >
         <span>{infoCentre.nomCourt}</span>

@@ -214,6 +214,24 @@ export function Mouvement() {
     };
     image = requestAnimationFrame(boucle);
 
+    /* Clavier : une carte de scène qui reçoit le focus fait défiler la page jusqu'à elle */
+    const focusScene = (e: FocusEvent) => {
+      if (!large.matches) return;
+      const cible = e.target as HTMLElement;
+      const pile = piles.find((p) => p.el.contains(cible));
+      const rail = rails.find((r) => r.el.contains(cible));
+      const scene = pile?.el ?? rail?.el;
+      if (!scene) return;
+      const liste = pile ? pile.cartes : (rail as Rail).cartes;
+      const i = liste.findIndex((c) => c === cible || c.contains(cible));
+      if (i < 0) return;
+      const r = scene.getBoundingClientRect();
+      const f = liste.length > 1 ? i / (liste.length - 1) : 0;
+      window.scrollTo({ top: window.scrollY + r.top + borne(f, 0.03, 0.97) * (r.height - window.innerHeight), behavior: 'auto' });
+    };
+    racine.addEventListener('focusin', focusScene);
+    fins.push(() => racine.removeEventListener('focusin', focusScene));
+
     /* 5. Listes : le fond suit la ligne survolée */
     $$('.a-liste', racine).forEach((liste) => {
       $$('.a-article', liste).forEach((a, i) => {

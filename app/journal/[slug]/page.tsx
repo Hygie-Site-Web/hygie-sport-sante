@@ -1,19 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Entete } from '@/components/scenes/Entete';
-import { ListeLignes } from '@/components/scenes/Scenes';
-import { Button } from '@/components/ui/Button';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ArticleCard } from '@/components/ArticleCard';
 import { Blocks } from '@/components/Blocks';
 import { JsonLd } from '@/components/JsonLd';
 import { PhotoImg } from '@/components/Photo';
-import { Tag } from '@/components/ui/Primitives';
 import { imagePartage, photos } from '@/content/images';
-import { articles, articlesTries, categories, couleursCategories, dateCourte, dateLongue, tempsDeLecture, trouverArticle } from '@/content/journal';
+import { articles, articlesTries, categories, dateLongue, tempsDeLecture, trouverArticle } from '@/content/journal';
 import { site } from '@/content/site';
-import { Mots } from '@/components/ui/Mots';
 
 type Params = Promise<{ slug: string }>;
 
@@ -59,65 +53,61 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
   return (
     <>
-      <Entete
-        id="titre-article"
-        titre={a.titre}
-        chapo={a.chapo}
-        photo={photo}
-        court
-        surtitre={
-          <Link href="/journal">
-            <span aria-hidden="true">← </span>Le journal
-          </Link>
-        }
-      />
-
-      <div className="e-lecture">
-        <aside className="e-lecture__repere obs" aria-label="À propos de l’article">
-          <div className="monte">
-            <p className="e-lecture__sur">
-              <Link href={`/journal/categorie/${a.categorie}`}>{categories[a.categorie]}</Link>
-            </p>
-            <p className="e-lecture__auteur">
-              <span className="lecture__avatar" aria-hidden="true">
-                {avatar ? <Image src={avatar.src} alt="" width={44} height={44} style={{ objectPosition: avatar.position }} /> : a.auteur.initiales}
-              </span>
-              <span>{a.auteur.nom}</span>
-            </p>
-            <p className="e-lecture__cle">
-              <time dateTime={a.date}>{dateLongue(a.date)}</time>
-              <br />
-              {tempsDeLecture(a)} min de lecture
-            </p>
-            <Button href="/rendez-vous" variant="jaune" block>
-              Prendre rendez-vous
-            </Button>
-          </div>
-        </aside>
-        <article className="e-lecture__texte">
+      <article className="jr">
+        <header className="jr-tete">
+          <nav className="jr-fil" aria-label="Fil d’Ariane">
+            <Link href="/journal">Le journal</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={`/journal/categorie/${a.categorie}`}>{categories[a.categorie]}</Link>
+          </nav>
+          <h1 id="titre-article">{a.titre}</h1>
+          <p className="jr-chapo">{a.chapo}</p>
+          <p className="jm-auteur">
+            <span className="jm-auteur__photo" aria-hidden="true">
+              {avatar ? <Image src={avatar.src} alt="" width={80} height={80} style={{ objectPosition: avatar.position }} /> : a.auteur.initiales}
+            </span>
+            <span>
+              <b>{a.auteur.nom}</b>
+              <time dateTime={a.date}>{dateLongue(a.date)}</time> · {tempsDeLecture(a)} min de lecture
+            </span>
+          </p>
+        </header>
+        {photo ? (
+          <figure className="jr-photo">
+            <PhotoImg photo={photo} preload quality={85} sizes="(max-width: 1023px) 100vw, 92vw" />
+          </figure>
+        ) : null}
+        <div className="jr-corps">
           <Blocks blocs={a.corps} />
-        </article>
-      </div>
-
-      <section className="e-proches" aria-labelledby="articles-recents">
-        <div className="e-proches__tete">
-          <h2 id="articles-recents" className="a-h2">
-            Articles récents
-          </h2>
-          <Link className="plus" href="/journal">
-            Voir tout
-          </Link>
+          <aside className="jr-fin" aria-label="Prendre rendez-vous">
+            <p>Une question sur votre situation ? L’équipe vous oriente vers le bon praticien ou le bon bilan.</p>
+            <Link className="hk-btn hk-btn--solid" href="/rendez-vous">
+              <span className="hk-btn__label">Prendre rendez-vous</span>
+            </Link>
+          </aside>
         </div>
-        <ListeLignes
-          items={recents.map((r) => ({
-            href: `/journal/${r.slug}`,
-            etiquette: categories[r.categorie],
-            titre: r.titre,
-            detail: dateLongue(r.date),
-            photo: r.photo,
-            vignette: r.vignette,
-          }))}
-        />
+      </article>
+
+      <section className="jm-duo jm-duo--suite" aria-labelledby="articles-recents">
+        <h2 id="articles-recents" className="jm-autres__titre">
+          À lire ensuite
+        </h2>
+        {recents.map((r) => (
+          <article key={r.slug} className="jm-duo__article">
+            <Link href={`/journal/${r.slug}`}>
+              {r.photo ? (
+                <figure>
+                  <PhotoImg photo={photos[r.photo]} decorative sizes="(max-width: 1023px) 100vw, 30vw" />
+                </figure>
+              ) : null}
+              <p className="jm-rubrique">{categories[r.categorie]}</p>
+              <h3>{r.titre}</h3>
+              <p className="jm-signe">
+                <time dateTime={r.date}>{dateLongue(r.date)}</time>
+              </p>
+            </Link>
+          </article>
+        ))}
       </section>
 
       <JsonLd

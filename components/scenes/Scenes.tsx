@@ -58,10 +58,6 @@ export function ScenePile({ items, pastille, tous }: { items: ElementPile[]; pas
             </Link>
           </div>
         ) : null}
-        <p className="a-poles__defile" aria-hidden="true">
-          <i />
-          Défilez pour passer de l’un à l’autre
-        </p>
       </div>
 
       <ul className="a-poles-m">

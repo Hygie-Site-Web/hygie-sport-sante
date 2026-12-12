@@ -210,10 +210,6 @@ export default function Accueil() {
               Voir tous les soins <Fleche />
             </Link>
           </div>
-          <p className="a-poles__defile" aria-hidden="true">
-            <i />
-            Défilez pour passer d’un pôle à l’autre
-          </p>
         </div>
 
         {/* Téléphone : les trois pôles l'un sous l'autre */}

@@ -475,10 +475,6 @@ main .page-404 .hk-hero__title { font-size: calc(132 * var(--u)); line-height: 1
 .a-carte__nom b { display: block; font-size: calc(17 * var(--v)); font-weight: 600; }
 .a-carte__nom span { font-size: calc(12.5 * var(--v)); opacity: 0.9; }
 .a-poles__tous { position: absolute; right: calc(150 * var(--v)); top: 6vh; }
-.a-poles__defile { position: absolute; left: calc(240 * var(--v)); top: calc(4vh + 52 * var(--v)); margin: 0; font-size: calc(13.5 * var(--v)); color: var(--doux); display: flex; align-items: center; gap: calc(10 * var(--v)); }
-.a-poles__defile i { width: 1px; height: calc(34 * var(--v)); background: var(--encre); transform-origin: top; }
-@media (prefers-reduced-motion: no-preference) { .a-poles__defile i { animation: rf-coule 1.8s var(--courbe-sortie) infinite; } }
-@keyframes rf-coule { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); transform-origin: top; } 61% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* 3. Bilans */
 .a-bilans { position: relative; height: calc(100vh + var(--nb, 5) * 52vh); }
@@ -805,7 +801,6 @@ main > .section:nth-of-type(3n):not(.section--encre):not(.section--blanc) :is(.h
 .a-fiche > div.la { opacity: 1; transform: none; transition-delay: 0.15s; }
 .a-fiche b { display: block; font-size: calc(14 * var(--v)); font-weight: 600; color: var(--doux); }
 .a-fiche p { margin: calc(8 * var(--v)) 0 calc(14 * var(--v)); font-size: calc(19 * var(--v)); line-height: 1.4; }
-.a-poles--page .a-poles__defile { left: calc(70 * var(--v)); top: calc(var(--hauteur-header) + 3vh); }
 .a-carte:nth-child(n+4) { --ty: 372; --rot: 56; }
 
 /* Listes en grandes lignes */

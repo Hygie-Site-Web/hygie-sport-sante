@@ -13,7 +13,8 @@ import { RevealObserver } from '@/components/RevealObserver';
 import { TransitionPage } from '@/components/TransitionPage';
 import { CentreProvider } from '@/context/CentreContext';
 import { imagePartage, photos } from '@/content/images';
-import { actionPrincipale, menu } from '@/content/navigation';
+import { actionPrincipale, menu, menuCentre } from '@/content/navigation';
+import { cheminSoin, soinsDu, type Pole } from '@/content/soins';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -42,6 +43,10 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 };
 
+/* Chaque pôle du menu affiche ses soins */
+const poleDe: Record<string, Pole> = { '/sante': 'sante', '/sport': 'sport', '/recuperation': 'recuperation', '/bilans': 'bilans' };
+const menuAvecSoins = menu.map((l) => ({ ...l, enfants: soinsDu(poleDe[l.href]).map((s) => ({ label: s.carte.titre ?? s.nom, href: cheminSoin(s) })) }));
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${anton.variable} ${hanken.variable} ${jetbrains.variable} ${bodoni.variable}`} suppressHydrationWarning>
@@ -61,7 +66,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a className="skip-link" href="#contenu">
             Aller au contenu
           </a>
-          <Header links={menu} cta={actionPrincipale} telephone={{ affichage: site.telephone.affichage, lien: site.telephone.lien }} />
+          <Header
+            links={menuAvecSoins}
+            centre={menuCentre}
+            cta={actionPrincipale}
+            telephone={{ affichage: site.telephone.affichage, lien: site.telephone.lien }}
+          />
           <TransitionPage>
             <main id="contenu" tabIndex={-1}>
               {children}

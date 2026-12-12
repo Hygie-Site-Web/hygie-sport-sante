@@ -13,18 +13,13 @@ function estActif(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/* Liens affichés dans la barre ; le menu complet s'ouvre par le bouton rond. */
-const DANS_LA_BARRE = ['/sante', '/sport', '/recuperation', '/bilans'];
-const SECONDAIRES: Lien[] = [
-  { label: 'Journal', href: '/journal' },
-  { label: 'Contact', href: '/contact' },
-];
-
 /* En-tête : quelques liens à gauche, le logo au centre, le rendez-vous et le bouton du menu à droite.
    Sur l'accueil, il est posé en clair sur la photo ; dès qu'on défile, il passe en encre sur une pastille de verre.
    Il s'efface quand on descend et revient quand on remonte.
-   Le menu complet s'ouvre en plein écran, depuis le bouton rond. */
-export function Header({ links, cta, telephone }: { links: Lien[]; cta: Lien; telephone: { affichage: string; lien: string } }) {
+   Le menu complet s'ouvre en plein écran, depuis le bouton rond. Il reprend exactement la barre :
+   les quatre pôles en grand, chacun avec ses soins, puis « Le centre » (méthode, entreprises, clubs, journal, contact),
+   tous au même niveau, et les coordonnées avec le rendez-vous. */
+export function Header({ links, centre, cta, telephone }: { links: Lien[]; centre: Lien[]; cta: Lien; telephone: { affichage: string; lien: string } }) {
   const pathname = usePathname() ?? '/';
   const accueil = pathname === '/';
   const [open, setOpen] = useState(false);
@@ -89,14 +84,13 @@ export function Header({ links, cta, telephone }: { links: Lien[]; cta: Lien; te
   }, [open]);
 
   const close = () => setOpen(false);
-  const barre = links.filter((l) => DANS_LA_BARRE.includes(l.href));
 
   return (
     <>
       <header className={['tete2', defile && 'is-defile', cache && !open && !centreOuvert && 'is-cache', accueil && 'tete2--clair'].filter(Boolean).join(' ')}>
         <div className="tete2__barre">
           <nav className="tete2__liens" aria-label="Navigation principale">
-            {barre.map((l) => (
+            {links.map((l) => (
               <Link key={l.href} href={l.href} aria-current={estActif(pathname, l.href) ? 'page' : undefined}>
                 {l.label}
               </Link>
@@ -135,24 +129,36 @@ export function Header({ links, cta, telephone }: { links: Lien[]; cta: Lien; te
         inert={open ? undefined : true}
       >
         <button ref={closeRef} type="button" className="menu2__fermer" aria-label="Fermer le menu" onClick={close} />
-        <nav aria-label="Menu complet">
-          <ul className="menu2__liste">
+        <nav aria-label="Menu complet" className="menu2__nav">
+          <p className="menu2__groupe" id="menu-soins">
+            Les soins
+          </p>
+          <ul className="menu2__poles" aria-labelledby="menu-soins">
             {links.map((l, i) => (
               <li key={l.href} style={{ '--n': i } as CSSProperties}>
-                <Link href={l.href} onClick={close} aria-current={estActif(pathname, l.href) ? 'page' : undefined}>
+                <Link href={l.href} onClick={close} className="menu2__pole" aria-current={estActif(pathname, l.href) ? 'page' : undefined}>
                   {l.label}
                 </Link>
+                {l.enfants?.length ? (
+                  <ul className="menu2__soins">
+                    {l.enfants.map((e) => (
+                      <li key={e.href}>
+                        <Link href={e.href} onClick={close} aria-current={pathname === e.href ? 'page' : undefined}>
+                          {e.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>
-          <ul className="menu2__seconds">
-            <li>
-              <Link href="/" onClick={close} aria-current={pathname === '/' ? 'page' : undefined}>
-                Accueil
-              </Link>
-            </li>
-            {SECONDAIRES.map((l) => (
-              <li key={l.href}>
+          <p className="menu2__groupe" id="menu-centre">
+            Le centre
+          </p>
+          <ul className="menu2__centre" aria-labelledby="menu-centre">
+            {centre.map((l, i) => (
+              <li key={l.href} style={{ '--n': i + 4 } as CSSProperties}>
                 <Link href={l.href} onClick={close} aria-current={estActif(pathname, l.href) ? 'page' : undefined}>
                   {l.label}
                 </Link>

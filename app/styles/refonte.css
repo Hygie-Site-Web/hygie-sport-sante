@@ -1238,3 +1238,19 @@ main .exemples .hk-btn { height: auto; min-height: 46px; padding-block: 12px; wh
   .menu2__infos { flex-direction: column; align-items: flex-start; gap: 18px; }
   .menu2__infos > .hk-btn { margin-left: 0; }
 }
+
+/* ═════════════ Sans surligneur jaune ═════════════
+   L'élément actif se distingue par la couleur (encre contre gris), plus par un trait jaune. */
+main .titre-hero .w { background: none; padding: 0; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  main .titre-hero .w { animation: hk-mot 0.9s var(--courbe-sortie) calc(var(--retard-entree) + 0.1s + var(--i, 0) * 0.06s) both; }
+}
+.a-noms button::before, .a-noms a::before, .a-soins span::before, .a-poles-m__nom span::before,
+.rdv2__choix button > span::before, .menu2__pole::before { content: none; }
+/* Les mots des soins en fond de la scène des pôles : en gris, le pôle actif en encre */
+.a-soins span { color: var(--pale); transition: color 0.8s var(--courbe-sortie); }
+.a-soins div.la span { color: var(--encre); }
+/* Menu : le pôle de la page en cours est souligné finement */
+.menu2__pole { color: rgba(255, 255, 255, 0.86); transition: color 0.25s; }
+.menu2__pole:hover { color: #fff; }
+.menu2__pole[aria-current="page"] { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }

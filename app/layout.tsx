@@ -10,7 +10,6 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Mouvement } from '@/components/Mouvement';
 import { RevealObserver } from '@/components/RevealObserver';
-import { TransitionPage } from '@/components/TransitionPage';
 import { CentreProvider } from '@/context/CentreContext';
 import { imagePartage, photos } from '@/content/images';
 import { actionPrincipale, menu, menuCentre } from '@/content/navigation';
@@ -72,12 +71,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             cta={actionPrincipale}
             telephone={{ affichage: site.telephone.affichage, lien: site.telephone.lien }}
           />
-          <TransitionPage>
+          <div className="page">
             <main id="contenu" tabIndex={-1}>
               {children}
             </main>
             <Footer />
-          </TransitionPage>
+          </div>
           <BarreMobile />
           <RevealObserver />
           <Mouvement />

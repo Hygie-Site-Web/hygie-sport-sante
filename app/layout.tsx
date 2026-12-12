@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <clipPath id="encoche" clipPathUnits="objectBoundingBox">
               <path
                 transform="scale(.0033333 .0025)"
-                d="M30 0H196Q226 0 226 30V32Q226 58 252 58H270Q300 58 300 88V370Q300 400 270 400H106Q76 400 76 370V368Q76 342 50 342H30Q0 342 0 312V30Q0 0 30 0Z"
+                d="M30 0H196Q226 0 226 30V32Q226 58 252 58H270Q300 58 300 88V370Q300 400 270 400H106Q76 400 76 370V368Q76 342 50 342H30Q0 342 0 312V30Q0 0 30 0Z"
               />
             </clipPath>
           </svg>

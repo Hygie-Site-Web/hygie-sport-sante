@@ -12,6 +12,7 @@ const DOSSIERS = ['app', 'components', 'content', 'lib'];
 const EXCLUS = [
   path.join('app', 'api'),
   path.join('app', 'fonts.ts'), // valeurs techniques (graisses « 100 900 »)
+  path.join('app', 'layout.tsx'), // tracé SVG de la forme à encoche : une espace insécable le casse
   path.join('components', 'RevealObserver.tsx'),
   path.join('components', 'LogoTrace.tsx'),
   path.join('components', 'IconesReseaux.tsx'),

@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import type { Lien } from '@/content/navigation';
 import { site } from '@/content/site';
 import { CentrePastille } from './CentrePastille';
-import { LogoTrace } from './LogoTrace';
+import { LogoNet } from './LogoNet';
 
 function estActif(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
@@ -102,7 +102,7 @@ export function Header({ links, centre, cta, telephone }: { links: Lien[]; centr
             ))}
           </nav>
           <Link href="/" className="tete2__logo" aria-label="Hygie, accueil">
-            <LogoTrace />
+            <LogoNet />
           </Link>
           <div className="tete2__droite">
             <CentrePastille onOuvert={setCentreOuvert} />

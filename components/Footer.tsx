@@ -3,7 +3,7 @@ import { site } from '@/content/site';
 import { liensLegaux, navigationPied } from '@/content/navigation';
 import { ChangerCentre } from './ChangerCentre';
 import { IconeReseau } from './IconesReseaux';
-import { LogoTrace } from './LogoTrace';
+import { LogoNet } from './LogoNet';
 import { Repli } from './ui/Repli';
 
 /* Pied de page : bloc encre arrondi. « Rendez-vous chez » puis le logo en grand, qui se trace à l'arrivée
@@ -16,7 +16,7 @@ export function Footer() {
       <div className="pied2__tete hk-reveal hk-reveal--direct">
         <h2 aria-label="Rendez-vous chez Hygie">
           <span className="pied2__sur">Rendez-vous chez</span>
-          <LogoTrace className="pied2__logo" />
+          <LogoNet className="pied2__logo" />
         </h2>
         <Link href="/rendez-vous" className="hk-btn hk-btn--jaune pied2__cta">
           <span className="hk-btn__label">Prendre rendez-vous</span>

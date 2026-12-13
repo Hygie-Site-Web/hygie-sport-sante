@@ -336,12 +336,6 @@ main .page-404 .hk-hero__title { font-size: calc(132 * var(--u)); line-height: 1
 .pied2__logo { display: block; width: calc(760 * var(--v)); max-width: 100%; height: auto; margin: 0 auto calc(56 * var(--v)); color: #fff; overflow: visible; }
 .pied2__logo .p--gris { fill: var(--gris-logo); }
 .pied2 .pied2__cta { height: 58px; padding: 0 38px; font-size: 16px; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .pied2__logo .t { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
-  .pied2__logo .p { transform-box: fill-box; transform-origin: center; transform: scale(0); }
-  .pied2__tete.is-in .pied2__logo .t { animation: hk-trace calc(var(--t) * 2.2) var(--courbe-trace) calc(0.2s + var(--d) * 2.2) forwards; }
-  .pied2__tete.is-in .pied2__logo .p { animation: hk-point 0.7s var(--courbe-rebond) calc(0.2s + var(--d) * 2.2) forwards; }
-}
 .pied2__grille { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 3fr)); gap: calc(40 * var(--v)); }
 .pied2__texte { max-width: calc(340 * var(--v)); margin-bottom: calc(34 * var(--v)); font-size: max(14px, calc(15 * var(--v))); line-height: 1.5; color: rgba(255, 255, 255, 0.7); }
 .pied2__titre { margin: 0 0 calc(14 * var(--v)); font: 700 max(12px, calc(13 * var(--v))) / 1.2 var(--font-sans); }
@@ -1411,8 +1405,6 @@ main .l > span, main .monte, main .section.obs .section__corps > *, main .sectio
 .a-reperes i::after { transform: scaleX(1) !important; transition: none !important; }
 .w, .hk-hero__bas, .a-dire .entre, main .titre-hero .w { animation: none !important; }
 .hk-reveal { visibility: visible !important; animation: none !important; }
-.pied2__logo .t { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; animation: none !important; }
-.pied2__logo .p { transform: none !important; animation: none !important; }
 
 /* Défilés horizontaux (bilans de l'accueil, page Soins) : défilement natif, deux boutons sur ordinateur */
 .a-bilan { transform: translateY(calc(var(--dy, 0) * 1px)); transition: none; }

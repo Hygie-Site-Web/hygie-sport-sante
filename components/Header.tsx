@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Lien } from '@/content/navigation';
 import { site } from '@/content/site';
 import { CentrePastille } from './CentrePastille';
@@ -14,7 +14,7 @@ function estActif(pathname: string, href: string) {
 }
 
 /* En-tête : quelques liens à gauche, le logo au centre, le rendez-vous et le bouton du menu à droite.
-   Sur l'accueil, il est posé en clair sur la photo ; dès qu'on défile, il passe en encre sur une pastille de verre.
+   Sur les pages qui s'ouvrent sur une grande photo, il est posé en clair sur la photo ; dès qu'on défile, il passe en encre sur une pastille de verre.
    Il s'efface quand on descend et revient quand on remonte.
    Le menu complet s'ouvre en plein écran, depuis le bouton rond. Il reprend exactement la barre :
    les quatre pôles en grand, chacun avec ses soins, puis « Le centre » (méthode, entreprises, clubs, journal, contact),
@@ -26,6 +26,8 @@ export function Header({ links, centre, cta, telephone }: { links: Lien[]; centr
   const [defile, setDefile] = useState(false);
   const [cache, setCache] = useState(false);
   const [centreOuvert, setCentreOuvert] = useState(false);
+  // Page qui s'ouvre sur une grande photo (accueil, pôles, soins, méthode, entreprises) : barre en clair tant qu'on n'a pas défilé.
+  const [surPhoto, setSurPhoto] = useState(accueil);
   const dernierY = useRef(0);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -50,6 +52,9 @@ export function Header({ links, centre, cta, telephone }: { links: Lien[]; centr
   }, [accueil]);
 
   useEffect(() => setOpen(false), [pathname]);
+  useLayoutEffect(() => {
+    setSurPhoto(accueil || document.querySelector('main .e-hero:not(.e-hero--nu)') !== null);
+  }, [pathname, accueil]);
 
   useEffect(() => {
     if (!open) return;
@@ -87,7 +92,7 @@ export function Header({ links, centre, cta, telephone }: { links: Lien[]; centr
 
   return (
     <>
-      <header className={['tete2', defile && 'is-defile', cache && !open && !centreOuvert && 'is-cache', accueil && 'tete2--clair'].filter(Boolean).join(' ')}>
+      <header className={['tete2', defile && 'is-defile', cache && !open && !centreOuvert && 'is-cache', surPhoto && 'tete2--clair'].filter(Boolean).join(' ')}>
         <div className="tete2__barre">
           <nav className="tete2__liens" aria-label="Navigation principale">
             {links.map((l) => (

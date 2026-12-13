@@ -50,6 +50,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${titre.variable} ${texte.variable}`} suppressHydrationWarning>
       <body>
+        {/* Rideau d'entrée déjà vu pendant cette visite : masqué avant le premier affichage (voir Entree.tsx) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('hygie:entree-vue')==='1')document.documentElement.dataset.entree='vue'}catch(e){}",
+          }}
+        />
         <CentreProvider>
           {/* En tête du document : le rideau couvre la page dès le premier affichage */}
           <Entree />

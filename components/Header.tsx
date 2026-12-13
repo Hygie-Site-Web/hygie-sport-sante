@@ -26,7 +26,7 @@ export function Header({ links, centre, cta, telephone }: { links: Lien[]; centr
   const [defile, setDefile] = useState(false);
   const [cache, setCache] = useState(false);
   const [centreOuvert, setCentreOuvert] = useState(false);
-  // Page qui s'ouvre sur une grande photo (accueil, pôles, soins, méthode, entreprises) : barre en clair tant qu'on n'a pas défilé.
+  // Page qui s'ouvre sur une grande photo ou un haut de page encre (accueil, pôles, soins, méthode, entreprises) : barre en clair tant qu'on n'a pas défilé.
   const [surPhoto, setSurPhoto] = useState(accueil);
   const dernierY = useRef(0);
   const burgerRef = useRef<HTMLButtonElement>(null);
@@ -53,7 +53,7 @@ export function Header({ links, centre, cta, telephone }: { links: Lien[]; centr
 
   useEffect(() => setOpen(false), [pathname]);
   useLayoutEffect(() => {
-    setSurPhoto(accueil || document.querySelector('main .e-hero:not(.e-hero--nu)') !== null);
+    setSurPhoto(accueil || document.querySelector('main .e-hero') !== null);
   }, [pathname, accueil]);
 
   useEffect(() => {

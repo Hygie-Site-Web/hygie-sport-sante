@@ -634,7 +634,7 @@ main .page-404 .hk-hero__title { font-size: calc(132 * var(--u)); line-height: 1
   .a-poles-m { display: grid; grid-template-columns: minmax(0, 1fr); gap: 54px; list-style: none; margin: 0; padding: 0; }
   .a-poles-m a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; color: var(--encre); }
   .a-poles-m li { min-width: 0; }
-  .a-poles-m__nom { font: 600 min(17vw, 96px) / 1 var(--font-titre); letter-spacing: -.012em; isolation: isolate; }
+  .a-poles-m__nom { font: 600 min(12vw, 96px) / 1 var(--font-titre); letter-spacing: -.012em; isolation: isolate; }
   .a-poles-m__nom span { position: relative; display: inline-block; }
   .a-poles-m__nom span::before { z-index: -1; }
   .a-poles-m .vu .a-poles-m__nom span::before { transform: scaleX(1); }
@@ -1399,3 +1399,181 @@ main .jr-corps .hk-quote { margin: 40px 0; padding: 0; border: 0; text-align: ce
 
 /* Liens du pied de page : 24 px de hauteur au moins pour le doigt */
 .pied2 address a { display: inline-block; padding-block: 2px; }
+
+/* ═════════════ Mouvement : peu, et au bon endroit ═════════════
+   Deux moments seulement : le rideau d'entrée (une fois par visite) et la pile des trois pôles de l'accueil.
+   Tout le reste est là d'emblée : pas d'apparition au défilement, pas de titre mot par mot, pas de zoom ni de parallaxe,
+   pas de compteur, pas de logo retracé dans le pied de page. Les retours au survol et au clic restent. */
+main .l > span, main .monte, main .section.obs .section__corps > *, main .section.obs .section__cadre,
+.e-hero__photo, .a-hero__photo, .a-hero .a-hero__chiffre, .a-pastille, .a-johan__carte, main .rdv2__panneau:not([hidden]) {
+  opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important;
+}
+.a-reperes i::after { transform: scaleX(1) !important; transition: none !important; }
+.w, .hk-hero__bas, .a-dire .entre, main .titre-hero .w { animation: none !important; }
+.hk-reveal { visibility: visible !important; animation: none !important; }
+.pied2__logo .t { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; animation: none !important; }
+.pied2__logo .p { transform: none !important; animation: none !important; }
+
+/* Défilés horizontaux (bilans de l'accueil, page Soins) : défilement natif, deux boutons sur ordinateur */
+.a-bilan { transform: translateY(calc(var(--dy, 0) * 1px)); transition: none; }
+@media (min-width: 1024px) {
+  .a-bilans { height: auto; margin-top: calc(14 * var(--v)); }
+  .a-bilans__fixe { position: static; height: auto; min-height: 0; }
+  .a-bilans__carte { height: auto; padding-block: calc(60 * var(--v)); }
+  .a-rail { height: auto; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: calc(40 * var(--v)) calc(70 * var(--v)); }
+  .a-rail::-webkit-scrollbar { display: none; }
+  .a-rail__piste { transform: none; will-change: auto; }
+  .a-bilan { scroll-snap-align: start; scroll-margin-left: calc(50 * var(--v)); }
+  .a-rail__piste:has(.a-bilan--legende) { padding-bottom: 76px; }
+}
+.a-fleches { display: flex; gap: 10px; margin-top: calc(28 * var(--v)); }
+.a-fleches button { display: grid; place-content: center; width: 52px; height: 52px; border: 1px solid var(--encre); border-radius: 50%; background: transparent; color: var(--encre); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.a-fleches svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.a-fleches button:hover:not(:disabled) { background: var(--encre); color: #fff; }
+.a-fleches button:disabled { border-color: var(--trait); color: var(--pale); cursor: default; }
+.a-bilans--encre .a-fleches button { border-color: #fff; color: #fff; }
+.a-bilans--encre .a-fleches button:hover:not(:disabled) { background: #fff; color: var(--encre); }
+.a-bilans--encre .a-fleches button:disabled { border-color: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.4); }
+@media (max-width: 1023px) { .a-fleches { display: none; } }
+
+/* Pages pôles : la liste des soins */
+.liste-soins { padding: calc(110 * var(--v)) calc(90 * var(--v)) calc(90 * var(--v)); }
+.liste-soins__grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(80 * var(--v)) calc(44 * var(--v)); }
+.liste-soins__lien { display: grid; align-content: start; gap: 8px; color: var(--encre); text-decoration: none; }
+.liste-soins__photo { position: relative; display: block; aspect-ratio: 4 / 5; margin-bottom: 14px; clip-path: url(#encoche); background: var(--encre); }
+.liste-soins__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.liste-soins__nom { font: 600 max(26px, calc(34 * var(--v))) / 1.1 var(--font-titre); letter-spacing: -0.01em; }
+.liste-soins__lien:hover .liste-soins__nom { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.liste-soins__sous { font-size: max(15px, calc(16 * var(--v))); font-weight: 600; }
+.liste-soins__texte { max-width: 34em; font-size: max(15.5px, calc(16 * var(--v))); line-height: 1.5; color: var(--doux); }
+.liste-soins__tous { margin: calc(70 * var(--v)) 0 0; }
+@media (max-width: 1023px) {
+  .liste-soins { padding: 56px 20px 40px; }
+  .liste-soins__grille { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .liste-soins__photo { max-width: 460px; }
+  .liste-soins__nom { font-size: 30px; }
+  .liste-soins__tous { margin-top: 44px; }
+}
+
+/* Rideau d'entrée déjà vu pendant la visite : jamais affiché (drapeau posé par layout.tsx avant le premier affichage) */
+html[data-entree="vue"] #entree { display: none !important; }
+
+/* Pages pôles, sur ordinateur : l'index des soins (noms en grand, photo qui change au survol), centré */
+.index-soins { display: none; }
+@media (min-width: 1024px) {
+  .liste-soins { padding: calc(120 * var(--v)) var(--b) calc(110 * var(--v)); }
+  .liste-soins__grille { display: none; }
+  .liste-soins__tous { max-width: calc(1120 * var(--v)); margin: calc(40 * var(--v)) auto 0; }
+  .index-soins { display: grid; grid-template-columns: minmax(0, 1fr) calc(420 * var(--v)); gap: calc(90 * var(--v)); align-items: center; max-width: calc(1120 * var(--v)); margin: 0 auto; }
+  .index-soins__noms { list-style: none; margin: 0; padding: 0; }
+  .index-soins__noms a { display: inline-block; padding: calc(4 * var(--v)) 0; font: 600 calc(var(--taille) * var(--v)) / 1.08 var(--font-titre); letter-spacing: -0.01em; color: var(--pale); text-decoration: none; transition: color 0.25s; }
+  .index-soins__noms a.est-actif, .index-soins__noms a:hover, .index-soins__noms a:focus-visible { color: var(--encre); }
+  .index-soins__fiche { min-height: calc(150 * var(--v)); max-width: calc(440 * var(--v)); margin-top: calc(38 * var(--v)); padding-top: calc(22 * var(--v)); border-top: 1px solid var(--trait); }
+  .index-soins__fiche b { display: block; margin-bottom: 8px; font-size: max(15px, calc(16 * var(--v))); font-weight: 600; }
+  .index-soins__fiche p { margin: 0; font-size: max(15px, calc(16 * var(--v))); line-height: 1.55; color: var(--doux); }
+  .index-soins__fiche .plus { display: inline-block; margin-top: 16px; }
+  .index-soins__photo { position: relative; display: block; aspect-ratio: 3 / 4; clip-path: url(#encoche); background: var(--encre); }
+  .index-soins__photo span { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
+  .index-soins__photo span.est-actif { opacity: 1; }
+  .index-soins__photo img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (prefers-reduced-motion: reduce) { .index-soins__photo span, .index-soins__noms a { transition: none; } }
+
+/* ═════════════ Téléphone : lisibilité et longueur des pages ═════════════ */
+.e-hero__t-court { display: none; }
+.ft-fiche__ouvrir { display: none; }
+@media (max-width: 1023px) {
+  /* Titre court d'Entreprises */
+  .e-hero__t-long { display: none; }
+  .e-hero__t-court { display: block; }
+
+  /* Hauts de page un peu moins hauts, photos moins hautes */
+  .e-hero:not(.e-hero--nu):not(.e-hero--court) { height: calc(82svh - 16px); min-height: 480px; }
+  main .apropos-photo, .a-poles-m__photo, .a-johan__photo, .liste-soins__photo { aspect-ratio: 1 / 1; }
+  .a-bilan { height: min(86vw, 360px); }
+  main .section { padding-top: 36px; padding-bottom: 38px; }
+
+  /* Accueil : la carte « praticiens » devient une pastille discrète */
+  .a-hero__chiffre { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 99px; }
+  .a-hero__chiffre > div { flex-direction: row; align-items: center; gap: 10px; padding: 0; }
+  .a-hero__chiffre strong { font-size: 22px; }
+  .a-tetes { margin: 0; }
+  .accueil .a-tetes img { width: 26px; height: 26px; margin-right: -8px; }
+  .a-hero__chiffre p { font-size: 14px; color: var(--encre); }
+  .a-hero__chiffre p b { display: inline; font-size: 14px; }
+  .a-hero__chiffre p b::after { content: " "; }
+  .accueil .a-hero__chiffre .rond { display: none; }
+
+  /* Praticiens : une carte par ligne, photo à gauche, bouton large */
+  main .praticiens, main .section__corps > .praticiens, main .rdv2 .praticiens, main .e-lecture__texte .praticiens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  main .praticien { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 8px; }
+  main .praticien__portrait, main .praticiens--compactes .praticien__portrait { aspect-ratio: 4 / 5; }
+  main .praticien__corps { padding: 4px 4px 2px 0; }
+  main .praticien__nom { font-size: 20px; }
+  main .praticien__role { font-size: 14px; }
+  main .praticien__specialites { font-size: 13.5px; }
+  main .praticien__action { padding-top: 12px; }
+  main .praticien__action .hk-btn { min-height: 46px; padding: 12px 16px; font-size: 15px; letter-spacing: 0; }
+  main .praticien__initiales { font-size: 34px; }
+
+  /* Petits textes : 13 px au moins */
+  .a-poles-m__photo .verre { font-size: 14px; }
+  .a-poles-m__photo .verre b { font-size: 17px; }
+  .a-bilan__nom span, .a-bilan__legende span { font-size: 14px; }
+  main .hk-form__note, main .athlete__discipline, main .athletes__disc, main .athletes__credits, main .athletes__credits a { font-size: 13.5px; }
+  .ft-table th, .ft-mesures th, .ft-fiche__infos dt, .ft-fiche__code, .ft-unite { font-size: 13px; }
+  main small, .rdv2 small { font-size: 13.5px; }
+  .jm-tete__ligne, .jm-une__cat, .jm-carte__cat { font-size: 13px; }
+
+  /* Bilans : fiches repliées, on touche pour ouvrir */
+  .ft-fiche { position: relative; }
+  .ft-fiche__ouvrir { display: block; position: absolute; inset: 0 0 auto 0; height: 96px; border: 0; background: transparent; cursor: pointer; }
+  .ft-fiche__ouvrir::after { content: "+"; position: absolute; right: 4px; top: 30px; display: grid; place-content: center; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--encre); font: 400 22px/1 var(--font-sans); color: var(--encre); }
+  .ft-fiche__ouvrir[aria-expanded="true"]::after { content: "–"; }
+  .ft-fiche .ft-fiche__tete h2 { padding-right: 46px; }
+  .ft-fiche[data-replie] .ft-fiche__corps, .ft-fiche[data-replie] .ft-fiche__tete p, .ft-fiche[data-replie] .ft-fiche__photo { display: none; }
+  .ft-fiche[data-replie] { padding-bottom: 6px; }
+
+  /* Pied de page : contact, adresse et horaires d'abord, en grand ; navigation repliée */
+  .pied2__grille { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .pied2__grille > div:first-child { grid-column: auto; }
+  .pied2__col--contact { order: 1; }
+  .pied2__col--horaires { order: 2; }
+  .pied2__col--nav { order: 3; }
+  .pied2__col--marque { order: 4; }
+  .pied2__titre { font-size: 14px; }
+  .pied2__col--contact .pied2__liste { font-size: 19px; line-height: 1.6; color: #fff; }
+  .pied2__col--contact a { display: inline-block; padding-block: 6px; }
+  .pied2__col--horaires .pied2__liste { font-size: 16.5px; }
+  .pied2__repli > summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-block: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer; list-style: none; font-size: 16px; }
+  .pied2__repli > summary::-webkit-details-marker { display: none; }
+  .pied2__repli > summary::after { content: "+"; font-size: 22px; font-weight: 400; }
+  .pied2__repli[open] > summary::after { content: "–"; }
+  .pied2__repli .pied2__liste { margin-top: 14px; font-size: 16.5px; }
+  .pied2__nav li + li { margin-top: 8px; }
+}
+@media (min-width: 1024px) {
+  .pied2__repli > summary { list-style: none; pointer-events: none; }
+  .pied2__repli > summary::-webkit-details-marker { display: none; }
+}
+
+/* Téléphone, suite : photos de section plus basses, sportifs en défilé, derniers petits textes */
+@media (max-width: 1023px) {
+  main .apropos-photo, main .apropos-photo--paysage { aspect-ratio: 4 / 3; }
+  main .section__cadre { height: auto; }
+  main .athletes__liste { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 6px; }
+  main .athletes__liste::-webkit-scrollbar { display: none; }
+  main .athletes__liste > .athlete { flex: 0 0 62%; scroll-snap-align: start; }
+  .a-sportifs > li > span { font-size: 13px; }
+  .rdv2__tel small { font-size: 13.5px; }
+  .ft-choix__bilan b { font-size: 13px; }
+}
+@media (max-width: 1023px) {
+  main .section__cadre { aspect-ratio: 1 / 1; max-width: 280px; }
+  main .hk-grid { gap: 10px; }
+  main .hk-card { padding: 20px 20px 22px; }
+}
+
+/* Fiches de soins, sur téléphone : l'encadré « l'essentiel » répète l'en-tête (nom, tarif, réservation) et la barre du bas
+   propose déjà d'appeler ; il n'est utile que sur ordinateur, où il reste à côté du texte. */
+@media (max-width: 1023px) { .e-lecture__repere { display: none; } }

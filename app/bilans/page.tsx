@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { RepliBilans } from '@/components/bilans/RepliBilans';
 import { IndexBilans } from '@/components/bilans/IndexBilans';
 import { PhotoImg } from '@/components/Photo';
 import { bilanPar, lignesTarifsBilans, texteBilanEntree } from '@/content/bilans';
@@ -115,6 +116,7 @@ export default function Bilans() {
       {/* Les fiches */}
       <div className="ft-fiches">
         <IndexBilans codes={fiches.map((f) => ({ code: f.code, nom: f.soin.nom }))} />
+        <RepliBilans />
         <div className="ft-fiches__liste">
           {fiches.map((f) => (
             <section key={f.code} id={`fiche-${f.code.toLowerCase()}`} className="ft-fiche" aria-labelledby={`titre-${f.code}`}>
@@ -126,54 +128,63 @@ export default function Bilans() {
                   <h2 id={`titre-${f.code}`}>{f.soin.nom}</h2>
                   <p>{f.soin.chapo}</p>
                 </div>
+                <button
+                  type="button"
+                  className="ft-fiche__ouvrir"
+                  aria-expanded="true"
+                  aria-controls={`corps-${f.code}`}
+                  aria-label={`Détail : ${f.soin.nom}`}
+                />
                 {f.soin.photo ? (
                   <figure className="ft-fiche__photo">
                     <PhotoImg photo={photos[f.soin.photo]} decorative sizes="(max-width: 1023px) 40vw, 18vw" />
                   </figure>
                 ) : null}
               </div>
-              <table className="ft-mesures">
-                <caption className="sr-only">Ce que mesure le {f.soin.nom.toLowerCase()}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Mesure</th>
-                    <th scope="col">Unité</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {f.mesures.map((m) => (
-                    <tr key={m.mesure}>
-                      <td>{m.mesure}</td>
-                      <td className={m.unite === 'observation' ? 'ft-unite ft-unite--obs' : 'ft-unite'}>{m.unite}</td>
+              <div className="ft-fiche__corps" id={`corps-${f.code}`}>
+                <table className="ft-mesures">
+                  <caption className="sr-only">Ce que mesure le {f.soin.nom.toLowerCase()}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Mesure</th>
+                      <th scope="col">Unité</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-              <dl className="ft-fiche__infos">
-                <div>
-                  <dt>Outil</dt>
-                  <dd>{f.outil}</dd>
+                  </thead>
+                  <tbody>
+                    {f.mesures.map((m) => (
+                      <tr key={m.mesure}>
+                        <td>{m.mesure}</td>
+                        <td className={m.unite === 'observation' ? 'ft-unite ft-unite--obs' : 'ft-unite'}>{m.unite}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <dl className="ft-fiche__infos">
+                  <div>
+                    <dt>Outil</dt>
+                    <dd>{f.outil}</dd>
+                  </div>
+                  <div>
+                    <dt>Durée et tarif</dt>
+                    <dd>{f.soin.carte.meta}</dd>
+                  </div>
+                  <div>
+                    <dt>Sécurité sociale</dt>
+                    <dd>Non pris en charge</dd>
+                  </div>
+                </dl>
+                <div className="ft-fiche__actions">
+                  <a
+                    className="hk-btn hk-btn--solid"
+                    href={f.soin.action.href}
+                    {...(f.soin.action.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <span className="hk-btn__label">{f.soin.action.label}</span>
+                  </a>
+                  <Link className="ft-fiche__plus" href={cheminSoin(f.soin)}>
+                    Fiche complète
+                  </Link>
                 </div>
-                <div>
-                  <dt>Durée et tarif</dt>
-                  <dd>{f.soin.carte.meta}</dd>
-                </div>
-                <div>
-                  <dt>Sécurité sociale</dt>
-                  <dd>Non pris en charge</dd>
-                </div>
-              </dl>
-              <div className="ft-fiche__actions">
-                <a
-                  className="hk-btn hk-btn--solid"
-                  href={f.soin.action.href}
-                  {...(f.soin.action.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <span className="hk-btn__label">{f.soin.action.label}</span>
-                </a>
-                <Link className="ft-fiche__plus" href={cheminSoin(f.soin)}>
-                  Fiche complète
-                </Link>
               </div>
             </section>
           ))}

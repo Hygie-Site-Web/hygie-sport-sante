@@ -6,13 +6,15 @@ import { LogoTrace } from './LogoTrace';
 
 /* Rideau d'entrée : sur fond encre, le logo se trace trait par trait, les trois points apparaissent, courte pause,
    puis le rideau se lève (encre, puis jaune) et découvre la page, dont le titre monte mot par mot. 4,5 s en tout.
-   Joué à chaque chargement du site (rechargement compris), jamais lors de la navigation entre les pages.
+   Joué une fois par visite (onglet) : un rechargement ou un retour plus tard dans la même visite ne le rejoue pas
+   (drapeau en sessionStorage, lu avant le premier affichage par le script de layout.tsx). Jamais entre les pages.
    Tout est en CSS (hygie.css, « Rideau d'entrée ») : sans JavaScript, le rideau se lève quand même.
    Coupé si le visiteur a choisi de réduire les animations. */
 
 const LEVEE = 3400; // ms : début de la levée du rideau (délai de hk-rideau dans hygie.css)
 const RETRAIT = 5800; // ms : retrait du rideau, quand le titre de la première page a fini d'entrer
 export const RIDEAU_LEVE = 'hygie:rideau-leve';
+export const CLE_VISITE = 'hygie:entree-vue';
 
 let dejaJoue = false;
 
@@ -31,7 +33,14 @@ export function Entree() {
     if (!present) return;
     dejaJoue = true;
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let dejaVu = false;
+    try {
+      dejaVu = sessionStorage.getItem(CLE_VISITE) === '1';
+      sessionStorage.setItem(CLE_VISITE, '1');
+    } catch {
+      /* stockage indisponible : le rideau joue */
+    }
+    if (!el || dejaVu || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       signalerLevee();
       setPresent(false);
       return;

@@ -121,6 +121,7 @@ export default function EntreprisesPage() {
       <Entete
         id="titre-entreprises"
         titre="Prévenir les TMS de vos équipes, mesure à l’appui"
+        titreCourt="Prévenir les TMS de vos équipes"
         photo={photos.coachEcoute}
         chapo={
           <>

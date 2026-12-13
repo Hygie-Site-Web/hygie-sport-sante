@@ -4,75 +4,58 @@ import { photos, type PhotoKey } from '@/content/images';
 import { PhotoImg } from '../Photo';
 import { Diagonale } from './Icones';
 import { TitreLignes } from './Entete';
+import { IndexSoins } from './IndexSoins';
 
 export type ElementPile = { href: string; nom: string; sous?: string; texte?: string; photo?: PhotoKey };
 
-/* Scène « pile » de l'accueil, pour une liste courte (les soins d'un pôle) : la page se fige, les noms en très grand à gauche,
-   la pile de cartes à encoche à droite ; en défilant, on passe d'un élément au suivant (Mouvement.tsx).
-   Le texte de l'élément en cours s'affiche sous les noms. Sur téléphone, les éléments sont simplement l'un sous l'autre. */
-export function ScenePile({ items, pastille, tous }: { items: ElementPile[]; pastille?: [string, string]; tous?: { label: string; href: string } }) {
-  const plusLong = Math.max(...items.map((i) => i.nom.length));
-  const taille = Math.min(128, Math.round(1650 / plusLong), Math.round(430 / items.length) + 10);
+/* Soins d'une page pôle. Sur ordinateur : l'index (IndexSoins), noms en grand et photo qui change au survol.
+   Sur téléphone : une liste, photo à encoche, nom, détail et texte. La scène pilotée par le défilement reste propre à l'accueil. */
+export function ScenePile({ items, tous }: { items: ElementPile[]; pastille?: [string, string]; tous?: { label: string; href: string } }) {
   return (
-    <section className="a-poles a-poles--page accueil" style={{ '--nb': items.length, '--taille': taille } as CSSProperties} aria-label="Les soins">
-      <div className="a-poles__fixe obs">
-        {pastille ? (
-          <p className="a-pastille" aria-hidden="true">
-            <b>{pastille[0]}</b>
-            <span>{pastille[1]}</span>
-          </p>
-        ) : null}
-        <div className="a-noms">
-          {items.map((p) => (
-            <Link href={p.href} key={p.href}>
-              <span>{p.nom}</span>
-            </Link>
-          ))}
-        </div>
-        <div className="a-fiche" aria-hidden="true">
-          {items.map((p) => (
-            <div key={p.href}>
-              {p.sous ? <b>{p.sous}</b> : null}
-              {p.texte ? <p>{p.texte}</p> : null}
-              <span className="plus">Découvrir</span>
-            </div>
-          ))}
-        </div>
-        <div className="a-pile">
-          {items.map((p) => (
-            <Link className="a-carte" href={p.href} key={p.href} tabIndex={-1} aria-hidden="true">
-              <div className="a-carte__forme">{p.photo ? <PhotoImg photo={photos[p.photo]} decorative sizes="(max-width: 1023px) 80vw, 28vw" /> : null}</div>
-            </Link>
-          ))}
-        </div>
-        {tous ? (
-          <div className="a-poles__tous">
-            <Link className="plus" href={tous.href}>
-              {tous.label}
-            </Link>
-          </div>
-        ) : null}
-      </div>
-
-      <ul className="a-poles-m">
+    <section className="liste-soins" aria-label="Les soins">
+      <IndexSoins items={items} />
+      <ul className="liste-soins__grille">
         {items.map((p) => (
-          <li key={p.href} className="obs">
-            <Link href={p.href}>
-              <span className="a-poles-m__nom">
-                <span>{p.nom}</span>
-              </span>
+          <li key={p.href}>
+            <Link className="liste-soins__lien" href={p.href}>
               {p.photo ? (
-                <span className="a-poles-m__photo">
-                  <PhotoImg photo={photos[p.photo]} decorative sizes="92vw" />
+                <span className="liste-soins__photo">
+                  <PhotoImg photo={photos[p.photo]} decorative sizes="(max-width: 1023px) 92vw, 30vw" />
                 </span>
               ) : null}
-              {p.sous ? <span className="a-poles-m__legende">{p.sous}</span> : null}
-              {p.texte ? <span className="a-poles-m__texte">{p.texte}</span> : null}
+              <span className="liste-soins__nom">{p.nom}</span>
+              {p.sous ? <span className="liste-soins__sous">{p.sous}</span> : null}
+              {p.texte ? <span className="liste-soins__texte">{p.texte}</span> : null}
             </Link>
           </li>
         ))}
       </ul>
+      {tous ? (
+        <p className="liste-soins__tous">
+          <Link className="plus" href={tous.href}>
+            {tous.label}
+          </Link>
+        </p>
+      ) : null}
     </section>
+  );
+}
+
+/* Deux boutons pour faire défiler un défilé horizontal (.a-bilans) d'une carte, sur ordinateur (Mouvement.tsx) */
+export function FlechesRail() {
+  return (
+    <div className="a-fleches">
+      <button type="button" className="a-fleches__prec" aria-label="Carte précédente">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M10 3 5 8l5 5" />
+        </svg>
+      </button>
+      <button type="button" className="a-fleches__suiv" aria-label="Carte suivante">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m6 3 5 5-5 5" />
+        </svg>
+      </button>
+    </div>
   );
 }
 
@@ -122,6 +105,7 @@ export function SceneRail({
               <i />
               <small>{items.length}</small>
             </div>
+            <FlechesRail />
           </div>
           <div className="a-rail">
             <div className="a-rail__piste">

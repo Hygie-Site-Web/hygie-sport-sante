@@ -49,9 +49,12 @@ export function Entete({
   surtitre,
   children,
   court,
+  titreCourt,
 }: {
   id: string;
   titre: string;
+  /** Version courte du titre, affichée sur téléphone à la place du titre complet */
+  titreCourt?: string;
   chapo?: ReactNode;
   photo?: Photo | null;
   surtitre?: ReactNode;
@@ -74,9 +77,20 @@ export function Entete({
               {surtitre}
             </p>
           ) : null}
-          <h1 id={id}>
-            <TitreLignes texte={titre} max={long ? 22 : 15} />
-          </h1>
+          {titreCourt ? (
+            <h1 id={id} aria-label={titre}>
+              <span className="e-hero__t-long" aria-hidden="true">
+                <TitreLignes texte={titre} max={long ? 22 : 15} />
+              </span>
+              <span className="e-hero__t-court" aria-hidden="true">
+                <TitreLignes texte={titreCourt} max={15} />
+              </span>
+            </h1>
+          ) : (
+            <h1 id={id}>
+              <TitreLignes texte={titre} max={long ? 22 : 15} />
+            </h1>
+          )}
         </div>
         <div className="e-hero__texte">
           {chapo ? (

@@ -13,7 +13,7 @@ export function Athletes() {
   return (
     <div className="athletes">
       {avecPhoto.length ? (
-        <ul className="athletes__liste">
+        <ul className="athletes__liste" tabIndex={0} aria-label="Sportifs suivis par Hygie">
           {avecPhoto.map((a) =>
             a.photo ? (
               <li className="athlete" key={a.nom}>

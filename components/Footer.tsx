@@ -4,9 +4,11 @@ import { liensLegaux, navigationPied } from '@/content/navigation';
 import { ChangerCentre } from './ChangerCentre';
 import { IconeReseau } from './IconesReseaux';
 import { LogoTrace } from './LogoTrace';
+import { Repli } from './ui/Repli';
 
 /* Pied de page : bloc encre arrondi. « Rendez-vous chez » puis le logo en grand, qui se trace à l'arrivée
-   (traits, puis les trois points), et le bouton de rendez-vous. Dessous : quatre colonnes d'informations. */
+   et le bouton de rendez-vous. Dessous : quatre colonnes d'informations. Sur téléphone, le contact, l'adresse et les horaires
+   passent en premier, en grand ; la navigation est repliée. */
 export function Footer() {
   const annee = new Date().getFullYear();
   return (
@@ -21,7 +23,7 @@ export function Footer() {
         </Link>
       </div>
       <div className="pied2__grille">
-        <div>
+        <div className="pied2__col pied2__col--marque">
           <p className="pied2__texte">
             Santé, sport et récupération au même endroit, à Avon. Un parcours personnalisé, encadré par des professionnels de la santé et du sport.
           </p>
@@ -36,7 +38,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="pied2__col pied2__col--horaires">
           <p className="pied2__titre">Horaires</p>
           <p className="pied2__liste">
             {site.horaires.map((h) => (
@@ -62,17 +64,18 @@ export function Footer() {
           </p>
           <ChangerCentre />
         </div>
-        <div>
-          <p className="pied2__titre">Navigation</p>
-          <ul className="pied2__liste pied2__nav">
-            {navigationPied.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
+        <div className="pied2__col pied2__col--nav">
+          <Repli className="pied2__repli" titreClassName="pied2__titre" titre="Navigation">
+            <ul className="pied2__liste pied2__nav">
+              {navigationPied.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </Repli>
         </div>
-        <div>
+        <div className="pied2__col pied2__col--contact">
           <p className="pied2__titre">Contact</p>
           <address className="pied2__liste pied2__nav">
             <a href={site.telephone.lien}>{site.telephone.affichage}</a>

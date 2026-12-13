@@ -5,6 +5,7 @@ import { Preuves } from '@/components/accueil/Preuves';
 import { ContactForm } from '@/components/ContactForm';
 import { JsonLd } from '@/components/JsonLd';
 import { PhotoImg } from '@/components/Photo';
+import { FlechesRail } from '@/components/scenes/Scenes';
 import Image from 'next/image';
 
 import { athletes } from '@/content/athletes';
@@ -252,6 +253,7 @@ export default function Accueil() {
                 <i />
                 <small>{bilans.length}</small>
               </div>
+              <FlechesRail />
             </div>
             <div className="a-rail">
               <div className="a-rail__piste">

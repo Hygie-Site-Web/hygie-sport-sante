@@ -13,26 +13,21 @@ const palier = (x: number, dernier: number) => {
   return dernier <= 0 ? 0 : k + f * f * (3 - 2 * f);
 };
 
-function compter(el: HTMLElement) {
-  const fin = Number(el.dataset.compte);
-  const depart = Number(el.dataset.depart ?? 0);
-  const t0 = performance.now();
-  const pas = (t: number) => {
-    const p = borne((t - t0) / 1600);
-    const e = 1 - Math.pow(1 - p, 4);
-    el.textContent = String(Math.round(depart + (fin - depart) * e));
-    if (p < 1) requestAnimationFrame(pas);
-  };
-  requestAnimationFrame(pas);
-}
-
 type Pile = { el: HTMLElement; noms: HTMLElement[]; bandes: HTMLElement[]; cartes: HTMLElement[]; fiches: HTMLElement[]; actif: number; cc: number };
-type Rail = { el: HTMLElement; rail: HTMLElement; piste: HTMLElement; cartes: HTMLElement[]; avance: HTMLElement | null; numero: HTMLElement | null };
+type Rail = {
+  el: HTMLElement;
+  rail: HTMLElement;
+  cartes: HTMLElement[];
+  avance: HTMLElement | null;
+  numero: HTMLElement | null;
+  prec: HTMLButtonElement | null;
+  suiv: HTMLButtonElement | null;
+};
 
-/* Mouvements du site, sur toutes les pages : arrivée du haut de page, apparitions au défilement (.obs → .vu), compteurs,
-   scènes fixes pilotées par le défilement (pile de cartes : .a-poles ; piste horizontale : .a-bilans), parallaxes ([data-p]),
-   fond qui suit la ligne survolée (.a-liste). Tout part du balisage rendu côté serveur :
-   sans script, ou si le visiteur réduit les animations, les pages restent lisibles (voir refonte.css). */
+/* Mouvements du site, volontairement peu nombreux : en dehors du rideau d'entrée, une seule scène pilotée par le défilement,
+   la pile des trois pôles de l'accueil (.a-poles), sur ordinateur. Les défilés horizontaux (.a-bilans) se font au doigt,
+   à la molette ou avec leurs deux boutons ; le fond suit la ligne survolée (.a-liste). Le contenu est visible d'emblée :
+   pas d'apparition au défilement, pas de compteur, pas de parallaxe. Sans script, les pages restent lisibles. */
 export function Mouvement() {
   const pathname = usePathname();
 
@@ -49,10 +44,7 @@ export function Mouvement() {
     const hero = racine.querySelector<HTMLElement>('.a-hero, .e-hero, .e-contact, .rdv2__tete');
     const lancer = () => {
       if (!hero) return;
-      hero.classList.add('pret');
-      const n = hero.querySelector<HTMLElement>('[data-compte]');
-      if (n && anime) delais.push(window.setTimeout(() => compter(n), 900));
-      delais.push(window.setTimeout(() => hero.classList.add('libre'), 2600));
+      hero.classList.add('pret', 'libre');
     };
     if (document.getElementById('entree') && document.documentElement.dataset.rideau !== 'leve') {
       window.addEventListener(RIDEAU_LEVE, lancer, { once: true });
@@ -62,32 +54,7 @@ export function Mouvement() {
       delais.push(window.setTimeout(lancer, 120));
     }
 
-    /* 2. Apparitions */
-    const io = new IntersectionObserver(
-      (entrees) => {
-        for (const e of entrees) {
-          if (!e.isIntersecting || e.target.classList.contains('vu')) continue;
-          e.target.classList.add('vu');
-          if (anime) e.target.querySelectorAll<HTMLElement>('[data-compte]').forEach((c) => !c.closest('.a-hero, .e-hero') && compter(c));
-          io.unobserve(e.target);
-        }
-      },
-      { threshold: 0.01, rootMargin: '0px 0px -12% 0px' },
-    );
-    $$('.obs').forEach((el) => io.observe(el));
-    fins.push(() => io.disconnect());
-
-    /* 3. Souris : léger relief */
-    const souris = (e: MouseEvent) => {
-      racine.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-      racine.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
-    };
-    if (anime) {
-      window.addEventListener('mousemove', souris, { passive: true });
-      fins.push(() => window.removeEventListener('mousemove', souris));
-    }
-
-    /* 4. Scènes */
+    /* 2. Scènes */
     const piles: Pile[] = $$('.a-poles', racine).map((el) => ({
       el,
       noms: $$('.a-noms > *', el),
@@ -99,23 +66,20 @@ export function Mouvement() {
     }));
     const rails: Rail[] = $$('.a-bilans', racine).flatMap((el) => {
       const rail = el.querySelector<HTMLElement>('.a-rail');
-      const piste = el.querySelector<HTMLElement>('.a-rail__piste');
-      return rail && piste
+      return rail
         ? [
             {
               el,
               rail,
-              piste,
               cartes: $$('.a-bilan', el),
               avance: el.querySelector<HTMLElement>('.a-avance'),
               numero: el.querySelector<HTMLElement>('.a-avance__n'),
+              prec: el.querySelector<HTMLButtonElement>('.a-fleches__prec'),
+              suiv: el.querySelector<HTMLButtonElement>('.a-fleches__suiv'),
             },
           ]
         : [];
     });
-    const paralls = $$('[data-p]', racine);
-    let yPrec = window.scrollY;
-    let inc = 0;
     let image = 0;
 
     const activer = (p: Pile, i: number) => {
@@ -153,17 +117,9 @@ export function Mouvement() {
 
     const boucle = () => {
       image = requestAnimationFrame(boucle);
+      if (!large.matches) return;
       const h = window.innerHeight;
       const v = window.innerWidth / 1440;
-      if (hero) hero.style.setProperty('--s', String(borne(window.scrollY / h)));
-      for (const el of paralls) {
-        const r = el.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < h) el.style.setProperty('--p', borne((h - r.top) / (h + r.height)).toFixed(3));
-      }
-      if (!large.matches) return;
-      const dy = window.scrollY - yPrec;
-      yPrec = window.scrollY;
-      inc += (borne(dy * 0.12, -4, 4) - inc) * 0.12;
 
       for (const p of piles) {
         const r = p.el.getBoundingClientRect();
@@ -200,29 +156,46 @@ export function Mouvement() {
           st.pointerEvents = Math.abs(d) < 0.5 ? 'auto' : 'none';
         });
       }
-
-      for (const s of rails) {
-        const r = s.el.getBoundingClientRect();
-        if (r.bottom <= 0 || r.top >= h) continue;
-        const p = scene(s.el);
-        const max = Math.max(0, s.piste.scrollWidth - s.rail.clientWidth);
-        s.piste.style.setProperty('--x', (-p * max).toFixed(1));
-        s.avance?.style.setProperty('--p', p.toFixed(4));
-        if (s.numero) s.numero.textContent = String(Math.min(s.cartes.length, 1 + Math.floor(p * s.cartes.length)));
-        if (anime) s.cartes.forEach((b, n) => b.style.setProperty('--inc', (inc * (n % 2 ? -1 : 1)).toFixed(2)));
-      }
     };
     image = requestAnimationFrame(boucle);
 
-    /* Clavier : une carte de scène qui reçoit le focus fait défiler la page jusqu'à elle */
+    /* Défilés horizontaux : défilement natif ; la jauge et le numéro suivent, les deux boutons avancent d'une carte */
+    rails.forEach((s) => {
+      const pas = () => {
+        const [a, b] = s.cartes;
+        return a && b ? b.offsetLeft - a.offsetLeft : s.rail.clientWidth * 0.8;
+      };
+      const suivre = () => {
+        const max = s.rail.scrollWidth - s.rail.clientWidth;
+        const x = s.rail.scrollLeft;
+        s.avance?.style.setProperty('--p', (max > 0 ? borne(x / max) : 0).toFixed(4));
+        const n = s.cartes.length;
+        if (s.numero) s.numero.textContent = String(x >= max - 2 ? n : Math.min(n, 1 + Math.round(x / pas())));
+        if (s.prec) s.prec.disabled = x <= 2;
+        if (s.suiv) s.suiv.disabled = x >= max - 2;
+      };
+      const avancer = (sens: number) => () => s.rail.scrollBy({ left: sens * pas(), behavior: anime ? 'smooth' : 'auto' });
+      const prec = avancer(-1);
+      const suiv = avancer(1);
+      suivre();
+      s.rail.addEventListener('scroll', suivre, { passive: true });
+      s.prec?.addEventListener('click', prec);
+      s.suiv?.addEventListener('click', suiv);
+      fins.push(() => {
+        s.rail.removeEventListener('scroll', suivre);
+        s.prec?.removeEventListener('click', prec);
+        s.suiv?.removeEventListener('click', suiv);
+      });
+    });
+
+    /* Clavier : une carte de la pile qui reçoit le focus fait défiler la page jusqu'à elle */
     const focusScene = (e: FocusEvent) => {
       if (!large.matches) return;
       const cible = e.target as HTMLElement;
       const pile = piles.find((p) => p.el.contains(cible));
-      const rail = rails.find((r) => r.el.contains(cible));
-      const scene = pile?.el ?? rail?.el;
-      if (!scene) return;
-      const liste = pile ? pile.cartes : (rail as Rail).cartes;
+      if (!pile) return;
+      const scene = pile.el;
+      const liste = pile.cartes;
       const i = liste.findIndex((c) => c === cible || c.contains(cible));
       if (i < 0) return;
       const r = scene.getBoundingClientRect();
@@ -232,7 +205,7 @@ export function Mouvement() {
     racine.addEventListener('focusin', focusScene);
     fins.push(() => racine.removeEventListener('focusin', focusScene));
 
-    /* 5. Listes : le fond suit la ligne survolée */
+    /* 3. Listes : le fond suit la ligne survolée */
     $$('.a-liste', racine).forEach((liste) => {
       $$('.a-article', liste).forEach((a, i) => {
         const dessus = () => {

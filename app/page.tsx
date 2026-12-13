@@ -281,16 +281,8 @@ export default function Accueil() {
           <div className="a-johan__carte">
             <h3>Fondateur d’Hygie</h3>
             <div>
-              <strong>
-                <span data-compte="2012" data-depart="1990">
-                  2012
-                </span>
-              </strong>
-              <span>
-                Étiopathe
-                <br />
-                depuis
-              </span>
+              <span>Étiopathe depuis</span>
+              <strong>2012</strong>
             </div>
             <Link href="/methodologie" aria-label="Découvrir la méthode">
               <svg viewBox="0 0 18 18" aria-hidden="true">

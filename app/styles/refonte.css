@@ -493,7 +493,7 @@ main .page-404 .hk-hero__title { font-size: calc(132 * var(--u)); line-height: 1
 /* 4. Johan */
 .a-johan { margin: calc(26 * var(--v)) var(--b) 0; background: var(--encre); color: #fff; border-radius: var(--r); padding: calc(14 * var(--v)); display: grid; grid-template-columns: 1fr 1fr; min-height: calc(600 * var(--v)); }
 .a-johan__photo { position: relative; border-radius: calc(20 * var(--v)); overflow: hidden; background: #E9E9E5; }
-.accueil .a-johan__photo > img { position: absolute; inset: 0; object-position: 50% 12% !important; transform: scale(calc(1.16 - var(--p, 0) * 0.16)); }
+.accueil .a-johan__photo > img { position: absolute; inset: 0; object-position: 50% 12% !important; }
 .a-johan__carte { position: absolute; left: calc(26 * var(--v)); bottom: calc(26 * var(--v)); width: calc(356 * var(--v)); background: #F3F3F0; color: var(--encre); border-radius: calc(26 * var(--v)); padding: calc(14 * var(--v)); }
 .vu .a-johan__carte { transform: none; }
 .a-johan__carte h3 { font-size: calc(21 * var(--v)); font-weight: 600; padding: calc(12 * var(--v)) calc(16 * var(--v)) calc(16 * var(--v)); }
@@ -768,7 +768,7 @@ main .section--encre .hk-field__input { border-color: rgba(255, 255, 255, 0.35);
 main .section--encre :focus-visible { outline-color: #fff; }
 /* Photo de section : la forme à encoche, qui se redresse et dézoome en défilant */
 .section__cadre { position: relative; aspect-ratio: 3 / 4; max-width: calc(380 * var(--u)); margin-left: auto; clip-path: url(#encoche); background: var(--creme); }
-.section__cadre img, main .section__cadre .hk-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; transform: scale(calc(1.24 - var(--p, 0.5) * 0.24)); }
+.section__cadre img, main .section__cadre .hk-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; }
 main .hk-row.section > .section__photo { position: sticky; top: calc(96 * var(--u)); }
 /* Lignes de liste : un fond clair au survol */
 main .liste__item, main .mesures__item, main .objectifs__item, main .faq__item, main .athletes__ligne { position: relative; isolation: isolate; }
@@ -1569,3 +1569,16 @@ html[data-entree="vue"] #entree { display: none !important; }
 /* Fiches de soins, sur téléphone : l'encadré « l'essentiel » répète l'en-tête (nom, tarif, réservation) et la barre du bas
    propose déjà d'appeler ; il n'est utile que sur ordinateur, où il reste à côté du texte. */
 @media (max-width: 1023px) { .e-lecture__repere { display: none; } }
+
+/* Accueil, Johan : le portrait entier sur un fond de la couleur du studio, bords fondus ; la carte ne cache plus le visage */
+.a-johan__photo { background: #F8F8F7; }
+.accueil .a-johan__photo > img { inset: 0 auto 0 50%; width: auto !important; height: 100% !important; max-width: none; transform: translateX(-50%) !important; object-fit: contain; object-position: 50% 100% !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+.a-johan__carte { width: calc(300 * var(--v)); }
+.a-johan__carte div { justify-content: space-between; }
+.a-johan__carte div > span { order: 0; }
+@media (max-width: 1023px) {
+  .a-johan__photo { aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; }
+  .accueil .a-johan__photo > img { position: relative; inset: auto; display: block; width: 100% !important; height: auto !important; aspect-ratio: 4 / 5; border-radius: 16px; transform: none !important; object-fit: cover; object-position: 50% 0 !important; -webkit-mask-image: none; mask-image: none; }
+  .a-johan__carte { position: relative; left: auto; right: auto; bottom: auto; width: auto; margin-top: 8px; }
+}
+

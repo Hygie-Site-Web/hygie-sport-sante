@@ -97,7 +97,7 @@ const essai: Action = { label: 'Réserver l’essai', href: LIEN_ESSAI };
 const v = aRenseigner;
 
 /* Détail d'une ligne de tableau : le texte, puis la durée si elle est renseignée */
-const avecDuree = (texte: string, duree: string) => [texte, duree].filter(Boolean).join(' · ');
+const avecDuree = (texte: string, duree: string) => [texte, duree].filter(Boolean).join(', ');
 
 export const soins: Soin[] = [
   /* ---------------- Santé ---------------- */
@@ -107,7 +107,7 @@ export const soins: Soin[] = [
     nom: 'Kinésithérapie',
     carte: {
       extrait: 'Rééducation fonctionnelle et post-opératoire, kinésithérapie du sport, santé de la femme.',
-      meta: '11 kinésithérapeutes · Doctolib',
+      meta: '11 kinésithérapeutes, rendez-vous sur Doctolib',
     },
     chapo:
       'Onze kinésithérapeutes consultent au centre, chacun avec ses spécialités, du sport à la santé de la femme. Choisissez le vôtre et réservez directement sur Doctolib.',
@@ -169,7 +169,7 @@ export const soins: Soin[] = [
     nom: 'Étiopathie',
     carte: {
       extrait: 'Rechercher l’origine mécanique d’une douleur et la traiter par des gestes manuels précis, sans médicament.',
-      meta: '1 étiopathe · Réservation en ligne',
+      meta: '1 étiopathe, réservation en ligne',
     },
     chapo:
       'L’étiopathie recherche la cause mécanique de vos douleurs pour la traiter à la main, sans médicament. Le plus souvent, peu de séances sont nécessaires.',
@@ -239,7 +239,7 @@ export const soins: Soin[] = [
     nom: 'Orthoptie',
     carte: {
       extrait: 'Dépistage, bilans orthoptiques et neurovisuels, rééducation, renouvellement de lunettes, suivi après commotion.',
-      meta: '1 orthoptiste · Doctolib',
+      meta: '1 orthoptiste, rendez-vous sur Doctolib',
     },
     chapo:
       'L’orthoptiste dépiste et rééduque les troubles de la vision, du nourrisson de 9 mois à l’adulte. Au centre, elle accompagne aussi les sportifs après une commotion.',
@@ -436,7 +436,7 @@ export const soins: Soin[] = [
     nom: 'Sport-santé',
     carte: {
       extrait: 'Renforcement, mobilité et prévention des chutes, adaptés à votre état de santé.',
-      meta: 'Groupes de 4 · 2 séances par semaine',
+      meta: 'Groupes de 4, 2 séances par semaine',
     },
     chapo:
       'Deux séances par semaine en groupe de quatre pour renforcer votre corps, gagner en mobilité et prévenir les chutes. Un programme pensé pour le bien-être au quotidien.',
@@ -510,7 +510,7 @@ export const soins: Soin[] = [
     nom: 'Cross training',
     carte: {
       extrait: 'Force, endurance et mobilité en petit groupe, une séance par semaine sur un créneau réservé.',
-      meta: '60 € par mois · 6 personnes au plus',
+      meta: '60 € par mois, 6 personnes au plus',
     },
     chapo:
       'Une séance par semaine sur un créneau réservé, à six au plus. Force, endurance et mobilité progressent ensemble, sans négliger la prévention des blessures.',
@@ -600,7 +600,7 @@ export const soins: Soin[] = [
     nom: 'Pressothérapie',
     carte: {
       extrait: 'Des bottes gonflables compressent les jambes par vagues, du pied vers la cuisse, pour des jambes plus légères.',
-      meta: '20 € · 30 min',
+      meta: '20 €, 30 min',
     },
     chapo:
       'Trente minutes allongé, les jambes dans des bottes qui se gonflent par vagues. La compression stimule la circulation et laisse une sensation de jambes légères.',
@@ -802,7 +802,7 @@ export const soins: Soin[] = [
     nom: 'Bilan isocinétique',
     carte: {
       extrait: 'La référence pour mesurer la force de vos muscles à vitesse constante, préparer un retour au sport ou suivre une rééducation.',
-      meta: '80 € · 1 h 30',
+      meta: '80 €, 1 h 30',
     },
     chapo:
       'Le bilan isocinétique mesure la force de vos muscles pendant un mouvement à vitesse constante. C’est l’examen de référence pour décider d’un retour au sport, notamment après une rupture du ligament croisé.',
@@ -903,7 +903,7 @@ export const soins: Soin[] = [
     nom: 'Bilan des forces musculaires',
     carte: {
       extrait: 'Mesurer votre force et vos asymétries, membres supérieurs et inférieurs, avec les équipements VALD des clubs professionnels.',
-      meta: 'Dès 80 € · 1 h',
+      meta: 'Dès 80 €, 1 h',
     },
     chapo:
       'Mesurez votre force et vos asymétries pour vous entraîner plus juste. Nous utilisons les capteurs VALD et KINVENT, présents dans les clubs professionnels et les centres de rééducation.',
@@ -940,7 +940,7 @@ export const soins: Soin[] = [
       },
       {
         t: 'p',
-        texte: 'Tarifs : bilan complet (supérieurs et inférieurs) 120 € · 1 h ; bilan partiel (supérieurs ou inférieurs) 80 € · 1 h.',
+        texte: 'Tarifs : bilan complet (supérieurs et inférieurs) 120 €, 1 h ; bilan partiel (supérieurs ou inférieurs) 80 €, 1 h.',
       },
       { t: 'h2', texte: 'Questions fréquentes' },
       {
@@ -964,7 +964,7 @@ export const soins: Soin[] = [
     nom: 'Bilan fonctionnel',
     carte: {
       extrait: 'Un diagnostic de votre mobilité, de vos forces et de votre équilibre pour bouger mieux, plus fort et plus longtemps.',
-      meta: '60 € · 1 h',
+      meta: '60 €, 1 h',
     },
     chapo:
       'Un état des lieux pour bouger mieux, plus fort et plus longtemps. Que vous repreniez une activité, perdiez en mobilité ou cherchiez la performance, il révèle ce qui vous limite.',
@@ -1084,7 +1084,7 @@ export const soins: Soin[] = [
     nom: 'Bilan aérobie',
     carte: {
       extrait: 'Un masque relié à l’analyseur métabolique PNOE mesure l’oxygène que vous consommez et le CO2 que vous rejetez pendant un effort progressif.',
-      meta: [v.prix.aerobie, v.durees.aerobie].filter(Boolean).join(' · ') || SUR_DEMANDE,
+      meta: [v.prix.aerobie, v.durees.aerobie].filter(Boolean).join(', ') || SUR_DEMANDE,
     },
     chapo:
       'Un masque relié à l’analyseur métabolique PNOE mesure l’oxygène que vous consommez et le CO2 que vous rejetez pendant un effort progressif. On en déduit vos seuils et vos zones d’entraînement réelles, au lieu de formules théoriques.',

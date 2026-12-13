@@ -59,7 +59,7 @@ export async function AvisGoogle() {
           <p className="avis__note">
             <Etoiles note={fiche.rating} />
             <strong>{formatNote.format(fiche.rating)}</strong>
-            <span> sur 5{fiche.userRatingCount ? ` · ${fiche.userRatingCount} avis` : ''}</span>
+            <span> sur 5{fiche.userRatingCount ? `, ${fiche.userRatingCount} avis` : ''}</span>
           </p>
         ) : null}
         {fiche.googleMapsUri ? (
@@ -83,7 +83,7 @@ export async function AvisGoogle() {
               ) : (
                 a.authorAttribution.displayName
               )}
-              {a.relativePublishTimeDescription ? <span> · {a.relativePublishTimeDescription}</span> : null}
+              {a.relativePublishTimeDescription ? <span>, {a.relativePublishTimeDescription}</span> : null}
             </p>
           </li>
         ))}

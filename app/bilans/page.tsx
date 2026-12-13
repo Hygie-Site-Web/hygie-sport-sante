@@ -43,10 +43,6 @@ export default function Bilans() {
     <div className="ft">
       {/* En-tête de la fiche */}
       <header className="ft-tete">
-        <div className="ft-meta" aria-hidden="true">
-          <span>Hygie · Bilans physiologiques</span>
-          <span>{fiches.length} bilans · Avon (77)</span>
-        </div>
         <div className="ft-tete__corps">
           <h1>Mesurer avant d’entraîner</h1>
           <p className="ft-tete__chapo">{pole.chapo}</p>
@@ -69,7 +65,7 @@ export default function Bilans() {
                 <th scope="col">Bilan</th>
                 <th scope="col">Outil</th>
                 <th scope="col">Mesures</th>
-                <th scope="col">Durée · tarif</th>
+                <th scope="col">Durée et tarif</th>
                 <th scope="col">
                   <span className="sr-only">Fiche</span>
                 </th>
@@ -109,7 +105,6 @@ export default function Bilans() {
                 <Link className="ft-choix__bilan" href={s.id === 'entree' ? b.fiche : `#fiche-${s.code.toLowerCase()}`}>
                   <b>{s.code}</b>
                   {b.nom.replace(/ \(.*\)$/, '').replace(', complet', '')}
-                  <Fleche />
                 </Link>
               </li>
             );
@@ -160,7 +155,7 @@ export default function Bilans() {
                   <dd>{f.outil}</dd>
                 </div>
                 <div>
-                  <dt>Durée · tarif</dt>
+                  <dt>Durée et tarif</dt>
                   <dd>{f.soin.carte.meta}</dd>
                 </div>
                 <div>
@@ -177,7 +172,7 @@ export default function Bilans() {
                   <span className="hk-btn__label">{f.soin.action.label}</span>
                 </a>
                 <Link className="ft-fiche__plus" href={cheminSoin(f.soin)}>
-                  Fiche complète <Fleche />
+                  Fiche complète
                 </Link>
               </div>
             </section>

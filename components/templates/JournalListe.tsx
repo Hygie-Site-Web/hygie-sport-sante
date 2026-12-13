@@ -20,7 +20,7 @@ export function JournalListe({ categorie }: { categorie?: Categorie }) {
         <div className="jm-tete__ligne">
           <span>Hygie Sport Santé &amp; Performance</span>
           <span>
-            {liste.length} article{liste.length > 1 ? 's' : ''} · mis à jour le {dateLongue(tous[0].date)}
+            {liste.length} article{liste.length > 1 ? 's' : ''}, mis à jour le {dateLongue(tous[0].date)}
           </span>
         </div>
         <h1 className="jm-titre">
@@ -68,7 +68,7 @@ export function JournalListe({ categorie }: { categorie?: Categorie }) {
                 <h2>{a.titre}</h2>
                 <p className="jm-extrait">{a.chapo}</p>
                 <p className="jm-signe">
-                  {a.auteur.nom} · <time dateTime={a.date}>{dateLongue(a.date)}</time>
+                  {a.auteur.nom}, <time dateTime={a.date}>{dateLongue(a.date)}</time>
                 </p>
               </Link>
             </article>
@@ -112,7 +112,7 @@ function Une({ a }: { a: Article }) {
           </figure>
         ) : null}
         <div className="jm-une__texte">
-          <p className="jm-rubrique">À la une · {categories[a.categorie]}</p>
+          <p className="jm-rubrique">À la une, {categories[a.categorie].toLowerCase()}</p>
           <h2>{a.titre}</h2>
           <p className="jm-une__chapo">{a.chapo}</p>
           <p className="jm-auteur">
@@ -121,7 +121,7 @@ function Une({ a }: { a: Article }) {
             </span>
             <span>
               <b>{a.auteur.nom}</b>
-              <time dateTime={a.date}>{dateLongue(a.date)}</time> · {tempsDeLecture(a)} min de lecture
+              <time dateTime={a.date}>{dateLongue(a.date)}</time>, {tempsDeLecture(a)} min de lecture
             </span>
           </p>
           <span className="jm-lire">

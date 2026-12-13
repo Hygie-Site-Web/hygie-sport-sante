@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { photos, type PhotoKey } from '@/content/images';
 import { PhotoImg } from '../Photo';
-import { Diagonale, Fleche } from './Icones';
+import { Diagonale } from './Icones';
 import { TitreLignes } from './Entete';
 
 export type ElementPile = { href: string; nom: string; sous?: string; texte?: string; photo?: PhotoKey };
@@ -34,9 +34,7 @@ export function ScenePile({ items, pastille, tous }: { items: ElementPile[]; pas
             <div key={p.href}>
               {p.sous ? <b>{p.sous}</b> : null}
               {p.texte ? <p>{p.texte}</p> : null}
-              <span className="plus">
-                Découvrir <Fleche />
-              </span>
+              <span className="plus">Découvrir</span>
             </div>
           ))}
         </div>
@@ -44,17 +42,13 @@ export function ScenePile({ items, pastille, tous }: { items: ElementPile[]; pas
           {items.map((p) => (
             <Link className="a-carte" href={p.href} key={p.href} tabIndex={-1} aria-hidden="true">
               <div className="a-carte__forme">{p.photo ? <PhotoImg photo={photos[p.photo]} decorative sizes="(max-width: 1023px) 80vw, 28vw" /> : null}</div>
-              <div className="a-carte__nom verre">
-                <b>{p.nom}</b>
-                {p.sous ? <span>{p.sous}</span> : null}
-              </div>
             </Link>
           ))}
         </div>
         {tous ? (
           <div className="a-poles__tous">
             <Link className="plus" href={tous.href}>
-              {tous.label} <Fleche />
+              {tous.label}
             </Link>
           </div>
         ) : null}
@@ -70,13 +64,9 @@ export function ScenePile({ items, pastille, tous }: { items: ElementPile[]; pas
               {p.photo ? (
                 <span className="a-poles-m__photo">
                   <PhotoImg photo={photos[p.photo]} decorative sizes="92vw" />
-                  {p.sous ? (
-                    <span className="verre">
-                      <b>{p.sous}</b>
-                    </span>
-                  ) : null}
                 </span>
               ) : null}
+              {p.sous ? <span className="a-poles-m__legende">{p.sous}</span> : null}
               {p.texte ? <span className="a-poles-m__texte">{p.texte}</span> : null}
             </Link>
           </li>
@@ -124,7 +114,7 @@ export function SceneRail({
             ) : null}
             {lien ? (
               <Link className="plus monte" style={n(4)} href={lien.href}>
-                {lien.label} <Fleche />
+                {lien.label}
               </Link>
             ) : null}
             <div className="a-avance" aria-hidden="true">
@@ -136,11 +126,13 @@ export function SceneRail({
           <div className="a-rail">
             <div className="a-rail__piste">
               {items.map((b) => (
-                <Link className="a-bilan" href={b.href} key={b.href}>
-                  <div className="a-bilan__forme">
-                    {b.photo ? <PhotoImg photo={photos[b.photo]} decorative sizes="(max-width: 1023px) 70vw, 30vw" /> : null}
+                <Link className="a-bilan a-bilan--legende" href={b.href} key={b.href}>
+                  <div className="a-bilan__ombre">
+                    <div className="a-bilan__forme">
+                      {b.photo ? <PhotoImg photo={photos[b.photo]} decorative sizes="(max-width: 1023px) 70vw, 30vw" /> : null}
+                    </div>
                   </div>
-                  <div className="a-bilan__nom verre">
+                  <div className="a-bilan__legende">
                     <b>{b.nom}</b>
                     {b.detail ? <span>{b.detail}</span> : null}
                   </div>

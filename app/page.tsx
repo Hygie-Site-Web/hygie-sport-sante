@@ -23,11 +23,6 @@ export const metadata: Metadata = {
 
 const n = (i: number) => ({ '--n': i }) as CSSProperties;
 
-const Fleche = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M2 8h11M9 4l4 4-4 4" />
-  </svg>
-);
 const Diagonale = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true">
     <path d="M4 12 12 4M5 4h7v7" />
@@ -59,9 +54,9 @@ const poles: Array<{ href: string; nom: string; extrait: string; photo: PhotoKey
 ];
 
 const bilans: Array<{ href: string; nom: string; detail: string; photo: PhotoKey }> = [
-  { href: '/bilans/isocinetique', nom: 'Bilan isocinétique', detail: '80 € · 1 h 30', photo: 'bilanIsocinetique' },
-  { href: '/bilans/forces-musculaires', nom: 'Forces musculaires', detail: 'Dès 80 € · 1 h', photo: 'bilanForces' },
-  { href: '/bilans/fonctionnel', nom: 'Bilan fonctionnel', detail: '60 € · 1 h', photo: 'bilanFonctionnel' },
+  { href: '/bilans/isocinetique', nom: 'Bilan isocinétique', detail: '80 €, 1 h 30', photo: 'bilanIsocinetique' },
+  { href: '/bilans/forces-musculaires', nom: 'Forces musculaires', detail: 'Dès 80 €, 1 h', photo: 'bilanForces' },
+  { href: '/bilans/fonctionnel', nom: 'Bilan fonctionnel', detail: '60 €, 1 h', photo: 'bilanFonctionnel' },
   { href: '/bilans/sauts-force-vitesse', nom: 'Sauts et profil force-vitesse', detail: '80 € par bilan', photo: 'bilanSauts' },
   { href: '/bilans/aerobie', nom: 'Bilan aérobie', detail: 'Sur demande', photo: 'bilanAerobie' },
 ];
@@ -207,7 +202,7 @@ export default function Accueil() {
           </div>
           <div className="a-poles__tous">
             <Link className="plus" href="/soins">
-              Voir tous les soins <Fleche />
+              Voir tous les soins
             </Link>
           </div>
         </div>
@@ -250,7 +245,7 @@ export default function Accueil() {
                 travail.
               </p>
               <Link className="plus monte" style={n(4)} href="/bilans">
-                Voir les bilans et les tarifs <Fleche />
+                Voir les bilans et les tarifs
               </Link>
               <div className="a-avance" aria-hidden="true">
                 <span className="a-avance__n">1</span>
@@ -349,7 +344,7 @@ export default function Accueil() {
                 <li key={a.nom} tabIndex={0}>
                   <Image src={a.photo.src} alt="" width={116} height={116} sizes="58px" style={{ objectPosition: a.photo.position }} />
                   <span>
-                    {a.nom} · {a.discipline}
+                    {a.nom}, {a.discipline}
                   </span>
                 </li>
               ) : null,
@@ -373,7 +368,7 @@ export default function Accueil() {
           <div>
             <p>Conseils, décryptages et retours de terrain de l’équipe.</p>
             <Link className="plus" href="/journal">
-              Lire le journal <Fleche />
+              Lire le journal
             </Link>
           </div>
         </div>

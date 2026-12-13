@@ -67,7 +67,7 @@ export default function EntreprisesContactPage() {
               Johan Pereira
             </h3>
             <p className="courant" style={{ marginTop: '6px' }}>
-              Fondateur d’Hygie · Étiopathe &amp; Préparateur physique
+              Fondateur d’Hygie, étiopathe et préparateur physique
             </p>
 
             <div style={{ marginTop: '28px', display: 'flex', flexDirection: 'column', gap: '14px' }}>

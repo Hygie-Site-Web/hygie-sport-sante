@@ -18,10 +18,11 @@
   --noir-article: #000000;
   --focus: var(--encre);
 
-  /* Familles (les variables --font-anton, --font-hanken, --font-jetbrains viennent de next/font) */
-  --font-display: var(--font-anton), Anton, Impact, "Arial Narrow", sans-serif;
-  --font-texte: "Alliance No.2", var(--font-hanken), "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* Deux familles, tirées du logo (variables --font-quicksand et --font-source fournies par next/font, voir app/fonts.ts) */
+  --font-titre: var(--font-quicksand), "Quicksand", "Avenir Next Rounded", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-titre);
+  --font-texte: var(--font-source), "Source Sans 3", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-texte);
 
   /* Unité fluide : 1 px de conception */
   --u: calc(100vw / 1280);

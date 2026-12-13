@@ -24,10 +24,10 @@ export default function MentionsLegales() {
       <h2>Éditeur du site</h2>
       <p>
         {m.raisonSociale}, {m.formeJuridique} au capital de <AC valeur={m.capital} /> €, exploitant l’enseigne {site.nom}. Siège social : {site.adresse.rue},{' '}
-        {site.adresse.codePostal} {site.adresse.ville}, France. SIRET : <AC valeur={m.siret} /> · RCS Melun <AC valeur={m.rcs} />. TVA intracommunautaire : FR
+        {site.adresse.codePostal} {site.adresse.ville}, France. SIRET : <AC valeur={m.siret} />, RCS Melun <AC valeur={m.rcs} />. TVA intracommunautaire : FR
         <AC valeur={m.tva} />.
         <br />
-        Téléphone : <a href={site.telephone.lien}>{site.telephone.affichage}</a> · E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
+        Téléphone : <a href={site.telephone.lien}>{site.telephone.affichage}</a>, E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
 
       <h2>Directeur de la publication</h2>

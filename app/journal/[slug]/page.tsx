@@ -68,7 +68,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
             </span>
             <span>
               <b>{a.auteur.nom}</b>
-              <time dateTime={a.date}>{dateLongue(a.date)}</time> · {tempsDeLecture(a)} min de lecture
+              <time dateTime={a.date}>{dateLongue(a.date)}</time>, {tempsDeLecture(a)} min de lecture
             </span>
           </p>
         </header>

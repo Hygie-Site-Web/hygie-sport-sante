@@ -66,7 +66,7 @@ export function Athletes() {
               <a href={c.licenceUrl} rel="noopener noreferrer" target="_blank">
                 {c.licence}
               </a>
-              ){i < credits.length - 1 ? ' · ' : '.'}
+              ){i < credits.length - 1 ? ', ' : '.'}
             </span>
           ))}
         </p>

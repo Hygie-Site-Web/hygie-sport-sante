@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './styles/tokens.css';
 import './styles/hygie.css';
 import './styles/refonte.css';
-import { anton, bodoni, hanken, jetbrains } from './fonts';
+import { texte, titre } from './fonts';
 import { Audience } from '@/components/Audience';
 import { BarreMobile } from '@/components/BarreMobile';
 import { Entree } from '@/components/Entree';
@@ -48,7 +48,7 @@ const menuAvecSoins = menu.map((l) => ({ ...l, enfants: soinsDu(poleDe[l.href]).
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${anton.variable} ${hanken.variable} ${jetbrains.variable} ${bodoni.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${titre.variable} ${texte.variable}`} suppressHydrationWarning>
       <body>
         <CentreProvider>
           {/* En tête du document : le rideau couvre la page dès le premier affichage */}

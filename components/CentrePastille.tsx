@@ -79,7 +79,7 @@ export function CentrePastille({ onOuvert }: { onOuvert?: (ouvert: boolean) => v
                   <span className="centre__radio" aria-hidden="true" />
                   <span className="centre__texte">
                     <b>{c.nom}</b>
-                    <span>{c.statut === 'ouvert' ? 'Ouvert · face à la gare' : 'En construction · ouverture prochaine'}</span>
+                    <span>{c.statut === 'ouvert' ? 'Ouvert, face à la gare' : 'En construction, ouverture prochaine'}</span>
                   </span>
                 </button>
               </li>

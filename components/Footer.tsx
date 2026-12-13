@@ -58,7 +58,7 @@ export function Footer() {
             <br />
             <strong>Bondoufle</strong> (En construction)
             <br />
-            Bondoufle (91) · Grand Paris Sud
+            Bondoufle (91), Grand Paris Sud
           </p>
           <ChangerCentre />
         </div>

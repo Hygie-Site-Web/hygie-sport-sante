@@ -25,7 +25,7 @@ export function CartesPraticiens({ discipline, compacte, titreNiveau = 'h3' }: {
   if (centre === 'bondoufle') {
     return (
       <div className="praticiens-attente">
-        <p className="praticiens-attente__statut">Bondoufle · En construction</p>
+        <p className="praticiens-attente__statut">Bondoufle, en construction</p>
         <p className="praticiens-attente__titre">Praticiens en cours de constitution</p>
         <p className="praticiens-attente__texte">
           L’équipe du centre de Bondoufle est en cours de recrutement pour l’ouverture. Les profils et les plannings de consultation seront affichés ici très
@@ -58,7 +58,7 @@ export function CartesPraticiens({ discipline, compacte, titreNiveau = 'h3' }: {
               <Titre className="praticien__nom">{p.nom}</Titre>
               <p className="praticien__role">
                 {p.fonction}
-                {p.langues?.length ? <span className="praticien__langues"> · {p.langues.join(', ')}</span> : null}
+                {p.langues?.length ? <span className="praticien__langues">, {p.langues.join(', ')}</span> : null}
               </p>
               {!compacte && p.parcours ? <p className="praticien__parcours">{p.parcours}</p> : null}
               {p.specialites.length ? (

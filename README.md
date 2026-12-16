@@ -119,12 +119,12 @@ Pages : accueil, méthode, soins et les trois pôles (Santé, Sport, Récupérat
 Avant la bascule :
 
 1. Passer l'équipe Vercel en **Pro** : le plan Hobby est réservé à un usage non commercial.
-2. Créer le compte **Resend** au nom d'Hygie, ajouter le domaine, saisir ses lignes DNS dans Wix (*Domaines → Gérer les enregistrements DNS*), attendre *Verified*.
+2. Créer le compte **Resend** au nom d'Hygie, ajouter le domaine, saisir ses trois lignes DNS dans Wix (*Domaines → Gérer les enregistrements DNS*), attendre *Verified*. Aucun accès à la boîte Gmail n'est nécessaire : il suffit que Johan invite le développeur sur le site Wix avec le rôle « Gestionnaire de domaine ». Pour tester sans voir sa boîte, mettre d'abord sa propre adresse dans `CONTACT_TO`, puis `contact@hygiesportsante.fr`, et faire confirmer la réception par Hygie.
 3. Renseigner les variables d'environnement dans Vercel, puis redéployer.
 
 Le jour de la bascule :
 
-1. Capturer la zone DNS actuelle dans Wix (MX, TXT : SPF, Brevo, vérification Google). **Ne jamais supprimer les lignes MX ni TXT.** Ajouter seulement Resend dans la ligne SPF existante.
+1. Capturer la zone DNS actuelle dans Wix (MX, TXT : SPF, Brevo, vérification Google). **Ne jamais supprimer les lignes MX ni TXT du domaine** : elles font fonctionner la boîte Gmail. Resend n'y touche pas : ses lignes vont sur le sous-domaine `send` (MX et TXT) et sur `resend._domainkey` (DKIM).
 2. Vercel, *Settings → Domains* : ajouter `hygiesportsante.fr` et `www.hygiesportsante.fr` (le second en adresse principale).
 3. Wix : remplacer les lignes A et CNAME du site Wix par celles que Vercel affiche.
 4. Attendre la propagation ; Vercel active HTTPS tout seul.

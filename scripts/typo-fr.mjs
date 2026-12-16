@@ -15,6 +15,7 @@ const EXCLUS = [
   path.join('app', 'layout.tsx'), // tracé SVG de la forme à encoche : une espace insécable le casse
   path.join('components', 'RevealObserver.tsx'),
   path.join('components', 'LogoTrace.tsx'),
+  path.join('components', 'LogoNet.tsx'), // tracés du logo : mêmes coordonnées que LogoTrace
   path.join('components', 'IconesReseaux.tsx'),
 ];
 const NBSP = '\u00A0';

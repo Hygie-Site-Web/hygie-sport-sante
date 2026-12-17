@@ -7,7 +7,7 @@ import type { Action, Bloc } from './types';
 import type { PhotoKey } from './images';
 import { bilanPar, texteBilanEntree } from './bilans';
 import { site } from './site';
-import { aRenseigner, LIBELLE_ESSAI, LIEN_ESSAI, SUR_DEMANDE, siRenseigne } from './valeurs';
+import { aRenseigner, SUR_DEMANDE, siRenseigne } from './valeurs';
 
 export type Pole = 'sante' | 'sport' | 'recuperation' | 'bilans';
 
@@ -84,17 +84,18 @@ export type Soin = {
   proches: string[];
 };
 
-/* Le site ne prend aucune réservation : la séance d'essai (Moovexis) est la porte d'entrée de toutes les séances
-   de sport et de récupération, et des bilans sans agenda en ligne. L'appel au centre reste proposé en second. */
-const essai: Action = { label: LIBELLE_ESSAI, href: LIEN_ESSAI };
-const appel: Action = { label: `Appeler le ${site.telephone.affichage}`, href: site.telephone.lien, variant: 'contour' };
-const essaiEtAppel = { t: 'actions' as const, items: [{ ...essai, variant: 'solid' as const }, appel] };
+/* Rendez-vous par l'accueil (pressothérapie, massages, nutrition, réathlétisation, bilan aérobie) : le site ne prend aucune réservation */
+const appelAccueil: Action = { label: `Appeler le ${site.telephone.affichage}`, href: site.telephone.lien };
+const appelBloc: Bloc = { t: 'actions', items: [{ label: 'Appeler l’accueil', href: site.telephone.lien, variant: 'solid' }] };
 
 const bilanAction = (id: string, label = 'Réserver le bilan'): Action => {
   const b = bilanPar(id);
-  if (b.reservation === LIEN_ESSAI) return essai;
-  return b.reservation.startsWith('tel:') ? { ...appel, variant: undefined } : { label, href: b.reservation };
+  return b.reservation.startsWith('tel:') ? appelAccueil : { label, href: b.reservation };
 };
+
+/* Séance d'essai (Moovexis, lien dans content/valeurs.ts) : réservée aux pages de sport, présentée après le sujet de la page, dans un bloc à part.
+   Son contenu (validé par Hygie) : une heure, offerte et sans engagement, pour faire connaissance, parler de vos objectifs et tester la méthode. */
+const essai = (titre: string, texte: string): Bloc => ({ t: 'essai', titre, texte });
 
 const v = aRenseigner;
 
@@ -358,7 +359,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Une à trois séances individuelles par semaine avec un préparateur physique, construites à partir de votre bilan. Votre première séance d’une heure est offerte.',
-    action: essai,
+    action: { label: 'Voir les formules', href: '#formules' },
     photo: 'coachPompes',
     seo: {
       title: 'Coaching sportif individuel à Avon, dès 140 € par mois',
@@ -376,7 +377,7 @@ export const soins: Soin[] = [
         t: 'p',
         texte: 'Reprise après une blessure, prévention, perte de poids, performance ou autonomie au quotidien : la méthode s’adapte à votre objectif.',
       },
-      { t: 'h2', texte: 'Nos formules' },
+      { t: 'h2', texte: 'Nos formules', id: 'formules' },
       {
         t: 'tarifs',
         items: [
@@ -399,12 +400,7 @@ export const soins: Soin[] = [
           'Un lien direct avec les kinés et l’étiopathe du centre en cas de douleur',
         ],
       },
-      { t: 'h2', texte: 'Séance d’essai' },
-      {
-        t: 'p',
-        texte: 'Votre première séance d’une heure est gratuite et sans engagement : faire connaissance, parler de vos objectifs, tester la méthode.',
-      },
-      essaiEtAppel,
+      essai('Commencez par une séance d’essai', 'Avant de construire votre programme, prenons le temps de nous rencontrer.'),
       { t: 'h2', texte: 'Vos préparateurs' },
       {
         t: 'p',
@@ -442,7 +438,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Deux séances par semaine en groupe de quatre pour renforcer votre corps, gagner en mobilité et prévenir les chutes. Un programme pensé pour le bien-être au quotidien.',
-    action: essai,
+    action: { label: 'Voir le déroulé', href: '#deroule' },
     photo: 'senior',
     seo: {
       title: 'Sport-santé et activité physique adaptée à Avon · Hygie',
@@ -462,7 +458,7 @@ export const soins: Soin[] = [
         texte:
           'Les personnes qui reprennent une activité, avancent en âge ou vivent avec une maladie chronique. Les séances s’adaptent à votre état de santé, y compris dans le cadre du sport sur ordonnance. Hygie est partenaire de la Maison Sport-Santé de Fontainebleau.',
       },
-      { t: 'h2', texte: 'Le déroulé' },
+      { t: 'h2', texte: 'Le déroulé', id: 'deroule' },
       {
         t: 'ol',
         items: [
@@ -476,7 +472,7 @@ export const soins: Soin[] = [
         t: 'p',
         texte: [...siRenseigne(v.prix.sportSante, (prix) => `${prix} par mois.`), 'Contactez-nous pour les prochains créneaux.'].join(' '),
       },
-      essaiEtAppel,
+      essai('Reprendre à votre rythme', 'Une première séance pour découvrir la méthode et l’encadrement, sans pression.'),
       { t: 'h2', texte: 'Questions fréquentes' },
       {
         t: 'faq',
@@ -516,7 +512,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Une séance par semaine sur un créneau réservé, à six au plus. Force, endurance et mobilité progressent ensemble, sans négliger la prévention des blessures.',
-    action: essai,
+    action: { label: 'Voir la formule', href: '#formule' },
     photo: 'kettlebell',
     seo: {
       title: 'Cross training en petit groupe à Avon, 60 € par mois',
@@ -531,12 +527,12 @@ export const soins: Soin[] = [
       },
       { t: 'h2', texte: 'Pour qui' },
       { t: 'p', texte: 'Du débutant au confirmé, et pour préparer un Hyrox. Chaque mouvement se décline à votre niveau.' },
-      { t: 'h2', texte: 'Formule' },
+      { t: 'h2', texte: 'Formule', id: 'formule' },
       {
         t: 'tarifs',
         items: [{ nom: 'Forfait cross training', detail: '1 séance par semaine sur un créneau réservé, 6 personnes au plus', prix: '60 € / mois' }],
       },
-      essaiEtAppel,
+      essai('Essayez avant de vous engager', 'Venez découvrir notre façon de travailler : le rythme des séances, les mouvements, le suivi du coach.'),
       { t: 'p', texte: 'À lire dans le journal : [le CrossFit, une discipline complète](/journal/crossfit) et [se préparer au Hyrox](/journal/hyrox).' },
       { t: 'h2', texte: 'Questions fréquentes' },
       {
@@ -567,7 +563,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'La rééducation vous rend la fonction ; la réathlétisation vous rend le terrain. Nous faisons le lien entre les deux, avec des critères de reprise mesurés.',
-    action: essai,
+    action: appelAccueil,
     photo: 'sprintDepart',
     seo: {
       title: 'Réathlétisation et retour au sport à Avon · Hygie',
@@ -591,6 +587,7 @@ export const soins: Soin[] = [
         texte: 'Les sportifs amateurs comme professionnels, après une rupture du ligament croisé, une lésion musculaire, une entorse grave ou une opération.',
       },
       { t: 'p', texte: 'Tarif : sur devis, selon la durée du protocole.' },
+      essai('Un premier rendez-vous pour faire le point', 'Parlons de votre blessure, de votre sport et de votre objectif de reprise avant de construire le protocole.'),
     ],
     proches: ['/sante/kinesitherapie', '/bilans/isocinetique', '/sport/coaching-individuel'],
   },
@@ -606,7 +603,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Trente minutes allongé, les jambes dans des bottes qui se gonflent par vagues. La compression stimule la circulation et laisse une sensation de jambes légères.',
-    action: essai,
+    action: appelAccueil,
     photo: 'pressotherapie',
     seo: {
       title: 'Pressothérapie à Avon : 20 € la séance de 30 minutes',
@@ -646,7 +643,7 @@ export const soins: Soin[] = [
           { nom: 'Carte de 10 séances', detail: '30 min par séance', prix: v.prix.pressotherapie.carte10 },
         ],
       },
-      essaiEtAppel,
+      appelBloc,
       { t: 'h2', texte: 'Questions fréquentes' },
       {
         t: 'faq',
@@ -679,7 +676,7 @@ export const soins: Soin[] = [
       meta: 'Sur rendez-vous',
     },
     chapo: 'Malika Pereira propose des massages de bien-être, du plus profond au plus doux. Chaque séance s’adapte à vos tensions et à vos objectifs.',
-    action: essai,
+    action: appelAccueil,
     photo: 'massage',
     seo: {
       title: 'Massages bien-être à Avon : deep tissue, drainage · Hygie',
@@ -721,8 +718,8 @@ export const soins: Soin[] = [
           'Ces massages sont des soins de bien-être, sans visée thérapeutique. Pour une rééducation ou un drainage prescrit, adressez-vous aux kinésithérapeutes du centre.',
       },
       { t: 'h2', texte: 'Prendre rendez-vous' },
-      { t: 'p', texte: `Pour commencer, réservez votre séance d’essai : nous faisons le point ensemble avant de vous proposer un massage. Vous pouvez aussi appeler l’accueil au ${site.telephone.affichage}.` },
-      essaiEtAppel,
+      { t: 'p', texte: `Sur rendez-vous, par l’accueil au ${site.telephone.affichage}.` },
+      appelBloc,
       { t: 'h2', texte: 'Questions fréquentes' },
       {
         t: 'faq',
@@ -747,7 +744,7 @@ export const soins: Soin[] = [
       meta: 'Sur rendez-vous',
     },
     chapo: 'Une alimentation adaptée à vos besoins, construite à votre rythme. L’accompagnement est personnalisé et s’inscrit dans une démarche de prévention.',
-    action: essai,
+    action: appelAccueil,
     photo: 'nutrition',
     seo: {
       title: 'Conseil en nutrition à Avon · Hygie',
@@ -780,10 +777,10 @@ export const soins: Soin[] = [
           'Le premier rendez-vous fait le point sur vos habitudes, votre activité, votre sommeil et vos objectifs. Les suivants ajustent le plan, à votre rythme.',
       },
       ...tarifNutrition(),
-      /* Section déjà en place, absente des textes du site : la séance d'essai d'abord, l'accueil en second */
+      /* Section déjà en place, absente des textes du site : rendez-vous par l'accueil */
       { t: 'h2', texte: 'Prendre rendez-vous' },
-      { t: 'p', texte: `Le conseil en nutrition est assuré par Malika Pereira. Pour commencer, réservez votre séance d’essai, ou appelez l’accueil du centre au ${site.telephone.affichage}.` },
-      essaiEtAppel,
+      { t: 'p', texte: `Le conseil en nutrition est assuré par Malika Pereira, sur rendez-vous par l’accueil du centre, au ${site.telephone.affichage}.` },
+      appelBloc,
       { t: 'h2', texte: 'Questions fréquentes' },
       {
         t: 'faq',

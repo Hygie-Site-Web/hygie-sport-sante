@@ -61,13 +61,14 @@ Le site n'a **aucun formulaire** et n'envoie **aucun e-mail ni SMS**. Chaque bou
 
 | Demande | Destination |
 | --- | --- |
-| Séance d'essai, porte d'entrée de toute la clientèle | Moovexis, `https://app.moovexis.fr/essai` (`aRenseigner.liens.essai`, constante `LIEN_ESSAI`) ; Moovexis envoie lui-même les confirmations |
-| Coaching, cross training, sport-santé, réathlétisation, pressothérapie, massages, nutrition, bilan aérobie, bilan d'entrée | La séance d'essai en premier, l'appel au centre en second |
-| Bilans isocinétique, forces musculaires, fonctionnel, sauts, force-vitesse | Calendly de Johan Pereira (`content/bilans.ts`) |
+| Séance d'essai de sport (une heure, offerte et sans engagement) | Moovexis, `https://app.moovexis.fr/essai` (`aRenseigner.liens.essai`, constante `LIEN_ESSAI`) ; Moovexis envoie lui-même les confirmations |
+| Coaching, cross training, sport-santé, réathlétisation | La page parle d'abord de son sujet (bouton du haut : formules, déroulé, appel), puis propose la séance d'essai dans un bloc à part (`essai` dans `content/soins.ts`, rendu par `components/EssaiBloc.tsx`) |
+| Pressothérapie, massages, nutrition, bilan aérobie | Appel à l'accueil (pas de séance d'essai) |
+| Bilans isocinétique, forces musculaires, fonctionnel, sauts, force-vitesse | Calendly de Johan Pereira (`content/bilans.ts`) ; le bilan d'entrée du coaching passe par la séance d'essai |
 | Praticiens de santé | Leur propre agenda : Doctolib, Calendly ou téléphone (`content/praticiens.ts`) |
 | Contact, entreprises, clubs | Téléphone et lien e-mail (`components/Joindre.tsx`), qui ouvre la messagerie du visiteur |
 
-La page `/rendez-vous` suit cet ordre : séance d'essai (mise en avant), bilans, praticiens, puis coordonnées. `npm run controle` signale toute page qui contiendrait un formulaire, un appel à `/api/` ou un ancien lien `?motif=` / `?objet=`.
+La page `/rendez-vous` propose trois onglets, un seul ouvert à la fois (`components/Reservation.tsx`) : Séance d'essai (ouvert par défaut), Bilans, Praticiens ; puis les coordonnées. `npm run controle` signale toute page qui contiendrait un formulaire, un appel à `/api/` ou un ancien lien `?motif=` / `?objet=`.
 
 ## Variables d'environnement
 
@@ -100,7 +101,7 @@ scripts/             contrôle, typographie, redirections, place-id
 
 Pages : accueil, méthode, soins et les trois pôles (Santé, Sport, Récupération) avec leurs fiches, bilans et leurs fiches, entreprises (avec contact et questions), clubs, rendez-vous, journal, contact, mentions légales et confidentialité. 46 pages publiques générées en statique.
 
-Les sections de `/rendez-vous` ont des ancres : `#essai`, `#bilans`, `#praticiens`, `#contact`.
+Les onglets de `/rendez-vous` s'ouvrent par l'ancre de l'adresse : `#essai`, `#bilans`, `#praticiens`.
 
 **Polices** (`app/fonts.ts`, fichiers dans `app/fonts/`). Deux familles tirées du logo : Quicksand pour les titres, Source Sans 3 pour le texte, chargées localement. Variables CSS : `--font-titre`, `--font-texte`.
 

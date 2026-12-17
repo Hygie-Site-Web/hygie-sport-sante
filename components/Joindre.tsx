@@ -55,7 +55,7 @@ export function Joindre({
       </a>
       {essai ? (
         <div className="joindre__essai">
-          <p>Une séance de sport ou de récupération ? Tout commence par la séance d’essai.</p>
+          <p>Envie de commencer le sport chez Hygie ? Tout commence par une séance d’essai, une heure offerte.</p>
           <Button href={LIEN_ESSAI} variant="solid">
             {LIBELLE_ESSAI}
           </Button>

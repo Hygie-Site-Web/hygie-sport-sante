@@ -29,7 +29,7 @@ Objectif : que https://www.hygiesportsante.fr affiche le nouveau site (Next.js, 
 2. Ouvrir le projet relié à `dodo77757/hygie-sport-sante` (Settings → Git doit afficher ce dépôt). Noter son nom et son adresse en `.vercel.app`.
 3. Onglet **Deployments** : le dernier déploiement **Production** de la branche `main` doit être **Ready**. Comparer son message de commit avec le dernier commit visible sur https://github.com/dodo77757/hygie-sport-sante/commits/main : ils doivent correspondre.
 4. **Si le déploiement est marqué « Blocked »** (message du type « commit author is not a member of the team ») : s'arrêter. Expliquer à Johan que Vercel bloque les mises à jour envoyées par un développeur qui n'est pas membre de l'équipe ; la solution (inviter le développeur dans l'équipe, ce qui ajoute un siège payant, ou autre) se décide avec Sacha. Ne rien ajouter ni payer sans l'accord explicite de Johan.
-5. Ouvrir l'adresse `.vercel.app` du projet et vérifier : l'accueil s'affiche ; la page `/rendez-vous` montre en premier « La séance d'essai » et son bouton mène à `https://app.moovexis.fr/essai` ; la page `/contact` s'affiche.
+5. Ouvrir l'adresse `.vercel.app` du projet et vérifier : l'accueil s'affiche ; la page `/rendez-vous` s'ouvre sur l'onglet « Séance d'essai », dont le bouton mène à `https://app.moovexis.fr/essai` ; la page `/contact` s'affiche.
 
 ## Étape 2 · Déclarer l'adresse définitive du site
 

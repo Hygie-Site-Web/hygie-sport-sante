@@ -24,4 +24,6 @@ export type Bloc =
   | { t: 'tarifs'; items: Tarif[] }
   | { t: 'praticiens'; discipline: Discipline }
   | { t: 'actions'; items: Action[] }
+  /** Séance d'essai (pages de sport) : un bloc à part, après le sujet de la page */
+  | { t: 'essai'; titre: string; texte: string }
   | { t: 'faq'; items: { q: string; r: string }[] };

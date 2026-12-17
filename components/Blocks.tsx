@@ -6,6 +6,7 @@ import { CartesPraticiens } from './CartesPraticiens';
 import { ListeTarifs } from './Lists';
 import { Button } from './ui/Button';
 import { Quote } from './ui/Primitives';
+import { EssaiBloc } from './EssaiBloc';
 
 /* Transforme [libellé](/lien) en liens. */
 export function TexteRiche({ texte }: { texte: string }) {
@@ -112,6 +113,8 @@ export function Blocks({ blocs }: { blocs: Bloc[] }) {
                 ))}
               </div>
             );
+          case 'essai':
+            return <EssaiBloc key={i} titre={b.titre} texte={b.texte} />;
           case 'faq':
             return (
               <div key={i} className="faq">

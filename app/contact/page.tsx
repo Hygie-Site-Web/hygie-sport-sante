@@ -56,7 +56,7 @@ export default function Contact() {
           <div className="orienter">
             <p className="orienter__titre">Prendre rendez-vous</p>
             <div className="orienter__essai">
-              <p>Séances de sport et de récupération : tout commence par la séance d’essai, pour faire le point sur vos objectifs.</p>
+              <p>Coaching, cross training, sport-santé : commencez par une séance d’essai, une heure offerte pour faire connaissance.</p>
               <Button href={LIEN_ESSAI} variant="solid">
                 {LIBELLE_ESSAI}
               </Button>
@@ -75,7 +75,7 @@ export default function Contact() {
             <Link className="orienter__ligne" href="/rendez-vous#praticiens">
               <span>
                 <strong>Praticiens de santé</strong>
-                <small>Kinésithérapeutes, étiopathe, orthoptiste</small>
+                <small>Kinésithérapeutes, étiopathe, orthoptiste, massages</small>
               </span>
               <span className="rond rond--vide" aria-hidden="true">
                 <svg viewBox="0 0 16 16">

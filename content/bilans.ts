@@ -1,6 +1,7 @@
 /* Les bilans physiologiques : tableau des tarifs (textes du site, 25 septembre 2026) et réservation en ligne.
    Liens propres à renseigner dans content/valeurs.ts ; sans lien propre, un bilan garde son lien actuel (Calendly de Johan Pereira).
    Durée ou prix vides : la durée n'affiche rien, le prix affiche « Sur demande ». */
+import { site } from './site';
 import { aRenseigner, LIEN_ESSAI } from './valeurs';
 
 export type Bilan = {
@@ -71,12 +72,12 @@ export const bilans: Bilan[] = [
     fiche: '/bilans/sauts-force-vitesse',
   },
   {
-    /* Pas de réservation en ligne : le bouton mène à la séance d'essai */
+    /* Pas encore de lien de réservation : le bouton appelle l'accueil */
     id: 'aerobie',
     nom: 'Bilan aérobie PNOE',
     duree: aRenseigner.durees.aerobie,
     prix: aRenseigner.prix.aerobie,
-    reservation: liens.aerobie || LIEN_ESSAI,
+    reservation: liens.aerobie || site.telephone.lien,
     fiche: '/bilans/aerobie',
   },
 ];
@@ -111,7 +112,7 @@ export function lignesTarifsBilans() {
   return [...bilans, bilanEntree].map((b) => ({
     nom: b.nom,
     detail: b.duree || undefined,
-    note: parEssai(b.reservation) ? 'Pas d’agenda en ligne : nous le programmons avec vous lors de la séance d’essai.' : undefined,
+    note: parEssai(b.reservation) ? 'Il se programme avec votre préparateur, après la séance d’essai.' : undefined,
     prix: b.prix,
     action: { label: libelleBilan(b.reservation), href: b.reservation },
   }));

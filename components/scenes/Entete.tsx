@@ -63,8 +63,10 @@ export function Entete({
   court?: boolean;
 }) {
   const long = titre.length > 34;
+  /* Un mot très long (« Pressothérapie ») ne doit jamais sortir de la carte : la taille du titre baisse */
+  const motLong = !long && Math.max(...titre.split(/\s+/).map((m) => m.length)) >= 12;
   return (
-    <section className={['e-hero', court && 'e-hero--court', long && 'e-hero--long', !photo && 'e-hero--nu'].filter(Boolean).join(' ')} aria-labelledby={id}>
+    <section className={['e-hero', court && 'e-hero--court', long && 'e-hero--long', motLong && 'e-hero--mot-long', !photo && 'e-hero--nu'].filter(Boolean).join(' ')} aria-labelledby={id}>
       {photo ? (
         <div className="e-hero__photo">
           <PhotoImg photo={photo} preload quality={85} sizes="100vw" />

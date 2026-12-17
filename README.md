@@ -84,7 +84,7 @@ En local dans `.env.local` (jamais envoyé sur GitHub) ; en ligne dans Vercel, *
 ## Structure du code
 
 ```
-app/                 pages (App Router), une route serveur et les styles
+app/                 pages (App Router) et styles ; aucune route serveur
   layout.tsx         en-tête, pied de page, polices, script de l'écran d'entrée, forme à encoche des photos (SVG #encoche)
   fonts.ts           les deux polices
   styles/            tokens.css (variables), hygie.css (base), refonte.css (mise en page actuelle)

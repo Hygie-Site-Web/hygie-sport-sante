@@ -2,6 +2,7 @@
    Retirés : l'article sur la cryothérapie et le billet d'attente « Nouveau sur Hygie ». */
 import type { Bloc } from './types';
 import type { PhotoKey } from './images';
+import { LIEN_ESSAI } from './valeurs';
 
 export type Categorie = 'methode' | 'bilans' | 'sport' | 'recuperation' | 'entreprises';
 
@@ -431,7 +432,7 @@ export const articles: Article[] = [
       },
       {
         t: 'p',
-        texte: 'Réservez votre [séance d’essai](/rendez-vous?motif=sport&objet=essai). Vous êtes un club ? Découvrez [nos offres pour les clubs](/clubs).',
+        texte: `Réservez votre [séance d’essai](${LIEN_ESSAI}). Vous êtes un club ? Découvrez [nos offres pour les clubs](/clubs).`,
       },
     ],
   },
@@ -566,7 +567,7 @@ export const articles: Article[] = [
           'gagner en autonomie pour continuer à progresser seul',
         ],
       },
-      { t: 'p', texte: 'Envie de commencer ? Votre [première séance est offerte](/rendez-vous?motif=sport&objet=essai).' },
+      { t: 'p', texte: `Envie de commencer ? Votre [première séance est offerte](${LIEN_ESSAI}).` },
     ],
   },
 ];

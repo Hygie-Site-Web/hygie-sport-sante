@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { ContactForm } from '@/components/ContactForm';
+import Link from 'next/link';
 import { PlanAcces } from '@/components/PlanAcces';
 import { ContactGabarit } from '@/components/templates/ContactGabarit';
 import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Primitives';
 import { site } from '@/content/site';
+import { LIBELLE_ESSAI, LIEN_ESSAI } from '@/content/valeurs';
 
 /* Textes : « Hygie — Textes du site, page par page » (25 septembre 2026), page Contact. */
 export const metadata: Metadata = {
@@ -51,7 +52,39 @@ export default function Contact() {
             </p>
           </>
         }
-        colonne4={<ContactForm type="contact" />}
+        colonne4={
+          <div className="orienter">
+            <p className="orienter__titre">Prendre rendez-vous</p>
+            <div className="orienter__essai">
+              <p>Séances de sport et de récupération : tout commence par la séance d’essai, pour faire le point sur vos objectifs.</p>
+              <Button href={LIEN_ESSAI} variant="solid">
+                {LIBELLE_ESSAI}
+              </Button>
+            </div>
+            <Link className="orienter__ligne" href="/rendez-vous#bilans">
+              <span>
+                <strong>Bilans physiologiques</strong>
+                <small>Choisissez votre créneau en ligne</small>
+              </span>
+              <span className="rond rond--vide" aria-hidden="true">
+                <svg viewBox="0 0 16 16">
+                  <path d="M4 12 12 4M5 4h7v7" />
+                </svg>
+              </span>
+            </Link>
+            <Link className="orienter__ligne" href="/rendez-vous#praticiens">
+              <span>
+                <strong>Praticiens de santé</strong>
+                <small>Kinésithérapeutes, étiopathe, orthoptiste</small>
+              </span>
+              <span className="rond rond--vide" aria-hidden="true">
+                <svg viewBox="0 0 16 16">
+                  <path d="M4 12 12 4M5 4h7v7" />
+                </svg>
+              </span>
+            </Link>
+          </div>
+        }
       />
 
       {/* Plan d'accès : titre, adresse, carte */}
@@ -62,15 +95,6 @@ export default function Contact() {
         <PlanAcces />
       </Section>
 
-      {/* Réserver directement : titre, texte, bouton */}
-      <Section titre="Réserver en ligne" titreId="titre-rdv-contact">
-        <Reveal as="p" className="courant texte-colonne">
-          Kinésithérapeutes, étiopathe, orthoptiste et bilans se réservent en ligne, sans attendre notre réponse.
-        </Reveal>
-        <Button href="/rendez-vous" variant="solid">
-          Prendre rendez-vous
-        </Button>
-      </Section>
     </>
   );
 }

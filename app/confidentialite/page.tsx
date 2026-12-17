@@ -27,10 +27,10 @@ export default function Confidentialite() {
 
       <h2>Données collectées</h2>
       <p>
-        Nous ne collectons que les données que vous saisissez dans nos formulaires : nom, e-mail, téléphone, le cas échéant le nom de votre entreprise ou de
-        votre club, l’objet de votre demande, le créneau souhaité et votre message.
+        Ce site ne comporte aucun formulaire : il ne vous demande aucune donnée personnelle. Lorsque vous nous appelez ou nous écrivez, nous utilisons les
+        coordonnées que vous nous transmettez pour vous répondre.
       </p>
-      <p>N’indiquez pas d’informations médicales dans ces formulaires : elles seront échangées directement avec le praticien.</p>
+      <p>N’indiquez pas d’informations médicales dans un e-mail : elles seront échangées directement avec le praticien.</p>
 
       <h2>Finalités et base légale</h2>
       <p>
@@ -42,7 +42,6 @@ export default function Confidentialite() {
       <p>L’équipe d’Hygie. Vos données ne sont ni vendues, ni louées, ni cédées. Prestataires techniques :</p>
       <ul>
         <li>Hébergement du site : Vercel Inc. (États-Unis)</li>
-        <li>Envoi des e-mails du formulaire : Resend, Inc. (États-Unis)</li>
       </ul>
       <p>Transferts hors UE encadrés par les clauses contractuelles types de la Commission européenne ou le cadre de protection des données UE-États-Unis.</p>
 
@@ -54,7 +53,7 @@ export default function Confidentialite() {
 
       <h2>Services de réservation</h2>
       <p>
-        Les rendez-vous avec les praticiens et les bilans se prennent sur Doctolib ou Calendly. En suivant ces liens, vous quittez notre site : ces services
+        La séance d’essai se réserve sur Moovexis, les bilans sur Calendly, et les rendez-vous avec les praticiens sur Doctolib ou Calendly. En suivant ces liens, vous quittez notre site : ces services
         traitent vos données selon leur propre politique de confidentialité.
       </p>
 
@@ -87,8 +86,7 @@ export default function Confidentialite() {
 
       <h2>Sécurité</h2>
       <p>
-        Le site est servi en HTTPS. Les formulaires sont protégés contre les envois automatisés et vos données ne sont accessibles qu’aux personnes qui en ont
-        besoin.
+        Le site est servi en HTTPS. Les données que vous nous transmettez ne sont accessibles qu’aux personnes qui en ont besoin.
       </p>
     </div>
   );

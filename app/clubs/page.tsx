@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { ContactForm } from '@/components/ContactForm';
+import { Joindre } from '@/components/Joindre';
 import { PhotoImg } from '@/components/Photo';
 import { ContactGabarit } from '@/components/templates/ContactGabarit';
 import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Primitives';
 import { photos } from '@/content/images';
-import { site } from '@/content/site';
 import { aRenseigner } from '@/content/valeurs';
 
 /* Textes : « Hygie — Textes du site, page par page » (25 septembre 2026), page Clubs.
@@ -29,14 +28,15 @@ export default function Clubs() {
         infos={
           <>
             <p>Bilans physiologiques, préparation physique et stages : nous accompagnons vos joueuses et vos joueurs toute l’année, au centre d’Avon.</p>
-            <p>
-              <a href={site.telephone.lien}>{site.telephone.affichage}</a>
-              <br />
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            </p>
           </>
         }
-        colonne4={<ContactForm type="club" submitLabel="Demander un devis" />}
+        colonne4={
+          <Joindre
+            titre="Demander un devis"
+            texte="Présentez-nous votre club, vos catégories et votre calendrier : nous revenons vers vous avec une proposition."
+            sujet="Club : demande de devis"
+          />
+        }
       />
 
       {/* Bilans de saison : titre, texte, prix, bouton, photo */}

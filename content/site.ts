@@ -61,7 +61,7 @@ export const site = {
     mediateur: null as string | null,
   },
   /** Date de la dernière mise à jour de la politique de confidentialité */
-  confidentialiteMiseAJour: '13 novembre 2026',
+  confidentialiteMiseAJour: '17 décembre 2026',
 } as const;
 
 export type CentreId = 'avon' | 'bondoufle';

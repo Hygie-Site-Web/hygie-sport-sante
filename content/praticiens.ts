@@ -62,7 +62,7 @@ export const disciplines: Record<Discipline, { nom: string; fiche?: string; note
 /* Réservation d'étiopathie de Johan Pereira (bouton « Consulter Johan » de la page Méthode) */
 export const RESERVATION_ETIOPATHIE_JOHAN = 'https://calendly.com/pereira-johan/etiopatheavon';
 
-/* Séance d'essai : son lien de réservation (content/valeurs.ts), sinon le formulaire de rappel */
+/* Séance d'essai : Moovexis (content/valeurs.ts) */
 const essai: Reservation = { type: 'essai', url: LIEN_ESSAI };
 
 export const praticiens: Praticien[] = [

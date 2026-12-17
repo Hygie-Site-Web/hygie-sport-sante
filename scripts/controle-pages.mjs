@@ -3,15 +3,13 @@
    - aucune trace de « [à compléter] » hors mentions légales, ni des notes de travail des textes du site
      (« À valider », « Proposition : », « texte actuel conservé »…), ni d'entité &nbsp; échappée ;
    - aucun lien interne vers une page absente ; les ancres des autres pages existent ;
-   - chaque ?motif= mène à un onglet de /rendez-vous, chaque ?objet= à une demande connue.
+   - aucun ?motif= ni ?objet= (supprimés avec les formulaires), aucun formulaire ni appel à /api/.
    Usage : node scripts/controle-pages.mjs (code de sortie 1 en cas d'erreur). */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const APP = path.join(RACINE, '.next', 'server', 'app');
-const ONGLETS = ['sante', 'bilans', 'sport', 'recuperation', 'pro'];
-const OBJETS = ['essai', 'coaching', 'sport-sante', 'cross-training', 'pressotherapie', 'autre'];
 const AUTRES = ['/sitemap.xml', '/robots.txt', '/icon.png', '/apple-icon.png', '/favicon.ico'];
 const INTERDITS = [
   ['[à compléter]', (route) => route !== '/mentions-legales'],
@@ -79,6 +77,7 @@ for (const [route, source] of [...html].sort()) {
   for (const [motif, concerne] of INTERDITS) {
     if (concerne(route) && sansScripts.includes(motif)) erreurs.push(`${route} : « ${motif} » présent`);
   }
+  if (/<form[\s>]/.test(sansScripts) || sansScripts.includes("/api/")) erreurs.push(`${route} : formulaire ou appel à /api/ présent (le site ne doit rien envoyer)`);
 
   for (const [, href] of sansScripts.matchAll(/href="(\/[^"]*)"/g)) {
     if (href.startsWith('//') || href.startsWith('/_next/')) continue;
@@ -92,10 +91,7 @@ for (const [route, source] of [...html].sort()) {
     }
     if (requete) {
       const params = new URLSearchParams(requete);
-      const m = params.get('motif');
-      const o = params.get('objet');
-      if (m && (cible !== '/rendez-vous' || !ONGLETS.includes(m))) erreurs.push(`${route} : ?motif=${m} ne correspond à aucun onglet (${lien})`);
-      if (o && !OBJETS.includes(o)) erreurs.push(`${route} : ?objet=${o} inconnu (${lien})`);
+      for (const cle of ['motif', 'objet']) if (params.has(cle)) erreurs.push(`${route} : ?${cle}= n'existe plus (${lien})`);
     }
     if (ancre && html.has(cible) && !html.get(cible).includes(`id="${ancre}"`)) avertissements.push(`${route} : ancre absente ${lien}`);
   }

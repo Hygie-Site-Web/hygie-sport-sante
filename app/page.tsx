@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { Preuves } from '@/components/accueil/Preuves';
-import { ContactForm } from '@/components/ContactForm';
+import { Joindre } from '@/components/Joindre';
 import { JsonLd } from '@/components/JsonLd';
 import { PhotoImg } from '@/components/Photo';
 import { FlechesRail } from '@/components/scenes/Scenes';
@@ -132,7 +132,7 @@ export default function Accueil() {
         <p className="a-hero__accroche monte" style={n(6)}>
           {site.accroche}
         </p>
-        <Link className="a-hero__chiffre" href="/rendez-vous" aria-label={`${nbPraticiens} praticiens sous le même toit : voir l’équipe`}>
+        <Link className="a-hero__chiffre" href="/rendez-vous#praticiens" aria-label={`${nbPraticiens} praticiens sous le même toit : voir l’équipe`}>
           <div>
             <strong>
               <span data-compte={nbPraticiens}>{nbPraticiens}</span>
@@ -385,7 +385,7 @@ export default function Accueil() {
       </section>
 
       {/* 7. Entreprises */}
-      <section className="a-pro obs" id="rappel-entreprises" aria-labelledby="titre-pro">
+      <section className="a-pro obs" id="entreprises" aria-labelledby="titre-pro">
         <div>
           <h2 id="titre-pro">
             <span className="l" style={n(0)}>
@@ -396,12 +396,12 @@ export default function Accueil() {
             </span>
           </h2>
           <p className="monte" style={n(2)}>
-            Séances collectives, bilans individuels et campagnes de prévention des troubles musculosquelettiques, au centre ou sur site. Laissez vos coordonnées
-            professionnelles : nous vous rappelons sous 48 h ouvrées.
+            Séances collectives, bilans individuels et campagnes de prévention des troubles musculosquelettiques, au centre ou sur site. Appelez-nous ou
+            écrivez-nous : nous vous répondons sous 48 h ouvrées.
           </p>
         </div>
         <div className="a-pro__form monte" style={n(3)}>
-          <ContactForm type="rappel" submitLabel="Être rappelé" compact />
+          <Joindre sujet="Entreprise : demande de présentation" />
         </div>
       </section>
     </div>

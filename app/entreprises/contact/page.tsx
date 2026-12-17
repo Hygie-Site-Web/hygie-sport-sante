@@ -2,7 +2,8 @@ import { Entete } from '@/components/scenes/Entete';
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { ContactForm } from '@/components/ContactForm';
+import { lienEmail } from '@/components/Joindre';
+import { Button } from '@/components/ui/Button';
 import { Cell, Row } from '@/components/ui/Row';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Primitives';
@@ -100,12 +101,20 @@ export default function EntreprisesContactPage() {
             </div>
           </div>
 
-          {/* Formulaire */}
+          {/* Demande par e-mail ou téléphone : le site n'a pas de formulaire */}
           <div style={{ background: 'var(--creme)', padding: '32px 28px', borderRadius: 'var(--rayon)' }}>
-            <h3 className="titre-bloc" style={{ marginBottom: '20px' }}>
+            <h3 className="titre-bloc" style={{ marginBottom: '14px' }}>
               Demander une présentation ou un devis
             </h3>
-            <ContactForm type="entreprise" submitLabel="Demander une présentation" />
+            <p className="courant">
+              Écrivez-nous en précisant le nombre de collaborateurs, les types de postes et les sites concernés, ou appelez directement Johan Pereira.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
+              <Button href={lienEmail('Entreprise : demande de présentation ou de devis')} variant="solid">
+                Écrire un e-mail
+              </Button>
+              <Button href={site.telephone.lien}>Appeler le {site.telephone.affichage}</Button>
+            </div>
           </div>
         </div>
       </Section>

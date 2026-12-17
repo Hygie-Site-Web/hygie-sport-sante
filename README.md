@@ -4,7 +4,7 @@ Site d'Hygie Sport Santé et Performance, 9 rue de la Petite Vitesse, 77210 Avon
 Next.js 16 (App Router), React 19, TypeScript. Aucune dépendance en dehors de Next et React.
 
 - Code : GitHub `dodo77757/hygie-sport-sante`, branche `main`.
-- Hébergement : Vercel, projet `hygie-sport-sante`. Chaque envoi sur `main` est mis en ligne automatiquement.
+- Hébergement : Vercel. Le projet de production est dans l'équipe Vercel Pro d'Hygie ; un projet d'aperçu `hygie-sport-sante` existe dans l'équipe du développeur. Chaque envoi sur `main` est mis en ligne automatiquement.
 - Adresse provisoire : https://hygie-sport-sante.vercel.app. Adresse définitive : https://www.hygiesportsante.fr (après la bascule, voir plus bas).
 
 Ce fichier est le guide technique. Le suivi de la passation (questions, contenus manquants, comptes) est dans le document « Hygie — Passation du site ».
@@ -23,7 +23,7 @@ npm run dev                     # http://localhost:3000
 | --- | --- |
 | `npm run build` puis `npm start` | Version de production, en local. |
 | `npm run typecheck` | Vérifie les types TypeScript. |
-| `npm run controle` | Après un build : titres (60 caractères au plus), descriptions (155 au plus), notes de travail oubliées, « [à compléter] » hors mentions légales, liens internes cassés, `?motif=` et `?objet=` inconnus. Code de sortie 1 en cas d'erreur. |
+| `npm run controle` | Après un build : titres (60 caractères au plus), descriptions (155 au plus), notes de travail oubliées, « [à compléter] » hors mentions légales, liens internes cassés, formulaires ou appels à `/api/`, anciens liens `?motif=` et `?objet=`. Code de sortie 1 en cas d'erreur. |
 | `npm run typo` | Typographie française dans les textes : espaces insécables (« : ; ? ! », guillemets, montants, heures, téléphones), apostrophes courbes. À lancer après chaque modification de texte. Sans risque si on le relance. |
 | `npm run redirections -- <adresse>` | Teste les anciennes adresses Wix sur un site en ligne, par exemple `npm run redirections -- https://www.hygiesportsante.fr`. |
 | `npm run place-id` | Avec `GOOGLE_PLACES_API_KEY`, retrouve l'identifiant de la fiche Google du centre. |
@@ -45,15 +45,29 @@ Tous les textes, prix et liens sont dans `content/`. On ne touche au code des pa
 | `athletes.ts` | Sportifs suivis par Johan Pereira, avec le crédit de chaque photo. |
 | `images.ts` | Photos : source, dimensions, cadrage (`position`), texte alternatif, couleur dominante, auteur. |
 | `redirections.ts` | Les 59 anciennes adresses Wix et leur nouvelle page. |
-| `navigation.ts`, `formulaires.ts` | Menu, pied de page, champs et motifs des formulaires. |
+| `navigation.ts` | Menu et pied de page. |
 
 Dans les textes, `[libellé](/adresse)` crée un lien.
 
-**Valeurs manquantes.** Un prix vide affiche « Sur demande » ; une durée vide n'affiche rien ; une phrase de tarif dont le prix est vide est masquée ; un lien de réservation vide se replie sur le formulaire de rappel ou sur l'agenda Calendly de Johan. Un prix se saisit avec son symbole : `'60 €'`.
+**Valeurs manquantes.** Un prix vide affiche « Sur demande » ; une durée vide n'affiche rien ; une phrase de tarif dont le prix est vide est masquée ; un lien de réservation de bilan vide se replie sur l'agenda Calendly de Johan, ou sur la séance d'essai. Un prix se saisit avec son symbole : `'60 €'`.
 
 **Photos.** Les photos actuelles viennent d'Unsplash (usage commercial libre, auteurs crédités automatiquement dans les mentions légales), en attendant la séance photo au centre. Pour remplacer une photo : déposer le fichier dans `assets/photos/` (au moins 1 600 px de large), l'importer dans `content/images.ts` à la place de l'entrée Unsplash, comme `johan-pereira.jpg`. Les fiches et articles désignent leur photo par sa clé (`photo: 'kine'`).
 
 **Documents.** `public/documents/` contient les deux PDF d'exemple Prevexis de la page Entreprises. Les fichiers actuels sont provisoires : les remplacer par les vrais rapports anonymisés, sous le même nom.
+
+## Réservations : le site oriente, il ne réserve pas
+
+Le site n'a **aucun formulaire** et n'envoie **aucun e-mail ni SMS**. Chaque bouton mène vers l'outil qui gère la réservation, ou vers les coordonnées d'Hygie.
+
+| Demande | Destination |
+| --- | --- |
+| Séance d'essai, porte d'entrée de toute la clientèle | Moovexis, `https://app.moovexis.fr/essai` (`aRenseigner.liens.essai`, constante `LIEN_ESSAI`) ; Moovexis envoie lui-même les confirmations |
+| Coaching, cross training, sport-santé, réathlétisation, pressothérapie, massages, nutrition, bilan aérobie, bilan d'entrée | La séance d'essai en premier, l'appel au centre en second |
+| Bilans isocinétique, forces musculaires, fonctionnel, sauts, force-vitesse | Calendly de Johan Pereira (`content/bilans.ts`) |
+| Praticiens de santé | Leur propre agenda : Doctolib, Calendly ou téléphone (`content/praticiens.ts`) |
+| Contact, entreprises, clubs | Téléphone et lien e-mail (`components/Joindre.tsx`), qui ouvre la messagerie du visiteur |
+
+La page `/rendez-vous` suit cet ordre : séance d'essai (mise en avant), bilans, praticiens, puis coordonnées. `npm run controle` signale toute page qui contiendrait un formulaire, un appel à `/api/` ou un ancien lien `?motif=` / `?objet=`.
 
 ## Variables d'environnement
 
@@ -62,9 +76,6 @@ En local dans `.env.local` (jamais envoyé sur GitHub) ; en ligne dans Vercel, *
 | Variable | Rôle | Sans elle |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Adresse publique (sitemap, liens canoniques, partage). | `https://www.hygiesportsante.fr` |
-| `RESEND_API_KEY` | Envoi des formulaires par e-mail via Resend. | Les formulaires affichent « envoi impossible » avec le téléphone et l'e-mail. |
-| `CONTACT_FROM` | Expéditeur, sur le domaine vérifié chez Resend. | `Site Hygie <site@hygiesportsante.fr>` |
-| `CONTACT_TO` | Destinataire des demandes. | `contact@hygiesportsante.fr` |
 | `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID` | Avis Google sur l'accueil (cache d'un jour, côté serveur). | Le bloc d'avis n'apparaît pas. |
 | `NEXT_PUBLIC_UMAMI_SRC` et `_ID`, ou `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Mesure d'audience sans cookie. | Aucun script chargé. |
 | `GOOGLE_SITE_VERIFICATION` | Vérification de la Search Console par balise. | Rien. |
@@ -75,7 +86,6 @@ En local dans `.env.local` (jamais envoyé sur GitHub) ; en ligne dans Vercel, *
 app/                 pages (App Router), une route serveur et les styles
   layout.tsx         en-tête, pied de page, polices, script de l'écran d'entrée, forme à encoche des photos (SVG #encoche)
   fonts.ts           les deux polices
-  api/contact/       route des formulaires : validation, piège à robots (champ caché, délai minimal), envoi Resend
   styles/            tokens.css (variables), hygie.css (base), refonte.css (mise en page actuelle)
   sitemap.ts, robots.ts
 components/          composants ; scenes/ (sections de l'accueil et des pôles), templates/ (gabarits de fiches,
@@ -90,7 +100,7 @@ scripts/             contrôle, typographie, redirections, place-id
 
 Pages : accueil, méthode, soins et les trois pôles (Santé, Sport, Récupération) avec leurs fiches, bilans et leurs fiches, entreprises (avec contact et questions), clubs, rendez-vous, journal, contact, mentions légales et confidentialité. 46 pages publiques générées en statique.
 
-`/rendez-vous?motif=sante|bilans|sport|recuperation|pro` ouvre l'onglet voulu ; `&objet=essai|coaching|sport-sante|cross-training|pressotherapie|autre` présélectionne la demande.
+Les sections de `/rendez-vous` ont des ancres : `#essai`, `#bilans`, `#praticiens`, `#contact`.
 
 **Polices** (`app/fonts.ts`, fichiers dans `app/fonts/`). Deux familles tirées du logo : Quicksand pour les titres, Source Sans 3 pour le texte, chargées localement. Variables CSS : `--font-titre`, `--font-texte`.
 
@@ -114,23 +124,9 @@ Pages : accueil, méthode, soins et les trois pôles (Santé, Sport, Récupérat
 
 ## Mise en ligne sur le vrai domaine
 
-État au 16 décembre 2026 : hygiesportsante.fr est enregistré via Wix (bureau d'enregistrement EPAG, serveurs de noms Wix, expiration le 26 avril 2027). La messagerie de `contact@` est chez Google Workspace (lignes MX `aspmx.l.google.com`). Le domaine peut rester chez Wix ; seules les lignes du site changent.
+La procédure complète, écrite pour être suivie pas à pas (y compris par un assistant), est dans [`docs/brancher-le-domaine.md`](docs/brancher-le-domaine.md).
 
-Avant la bascule :
-
-1. Passer l'équipe Vercel en **Pro** : le plan Hobby est réservé à un usage non commercial.
-2. Créer le compte **Resend** au nom d'Hygie, ajouter le domaine, saisir ses trois lignes DNS dans Wix (*Domaines → Gérer les enregistrements DNS*), attendre *Verified*. Aucun accès à la boîte Gmail n'est nécessaire : il suffit que Johan invite le développeur sur le site Wix avec le rôle « Gestionnaire de domaine ». Pour tester sans voir sa boîte, mettre d'abord sa propre adresse dans `CONTACT_TO`, puis `contact@hygiesportsante.fr`, et faire confirmer la réception par Hygie.
-3. Renseigner les variables d'environnement dans Vercel, puis redéployer.
-
-Le jour de la bascule :
-
-1. Capturer la zone DNS actuelle dans Wix (MX, TXT : SPF, Brevo, vérification Google). **Ne jamais supprimer les lignes MX ni TXT du domaine** : elles font fonctionner la boîte Gmail. Resend n'y touche pas : ses lignes vont sur le sous-domaine `send` (MX et TXT) et sur `resend._domainkey` (DKIM).
-2. Vercel, *Settings → Domains* : ajouter `hygiesportsante.fr` et `www.hygiesportsante.fr` (le second en adresse principale).
-3. Wix : remplacer les lignes A et CNAME du site Wix par celles que Vercel affiche.
-4. Attendre la propagation ; Vercel active HTTPS tout seul.
-5. Vérifier : `npm run redirections -- https://www.hygiesportsante.fr`, un envoi réel depuis chaque formulaire, la réception d'un e-mail ordinaire sur `contact@`.
-6. Search Console : soumettre `https://www.hygiesportsante.fr/sitemap.xml`. Fiche Google Business : vérifier l'adresse du site.
-7. Seulement ensuite, résilier le forfait Premium du site Wix, en gardant le domaine.
+En résumé : le domaine `hygiesportsante.fr` reste chez Wix (DNS gérés dans le compte Wix d'Hygie). On ajoute `www.hygiesportsante.fr` (adresse principale) et `hygiesportsante.fr` (redirigé en 308 vers `www`) au projet Vercel Pro d'Hygie, on déclare `NEXT_PUBLIC_SITE_URL=https://www.hygiesportsante.fr` puis on redéploie, et on remplace dans Wix uniquement les enregistrements A du domaine nu et le CNAME `www` par les valeurs affichées par Vercel. **Les enregistrements MX (Google Workspace) et TXT (SPF, Brevo, vérification Google) ne changent pas.** Les redirections des anciennes adresses Wix fonctionnent dès la bascule.
 
 ## Entretien
 

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Reservation } from '@/components/Reservation';
-import { ContactForm } from '@/components/ContactForm';
 import { CartesPraticiens } from '@/components/CartesPraticiens';
+import { Joindre } from '@/components/Joindre';
 import { ListeTarifs } from '@/components/Lists';
 import { TitreLignes } from '@/components/scenes/Entete';
 import { Button } from '@/components/ui/Button';
@@ -10,156 +9,88 @@ import type { CSSProperties, ReactNode } from 'react';
 import { lignesTarifsBilans } from '@/content/bilans';
 import { disciplines, type Discipline } from '@/content/praticiens';
 import { site } from '@/content/site';
-import { aRenseigner } from '@/content/valeurs';
+import { LIEN_ESSAI } from '@/content/valeurs';
 
-/* Textes : « Hygie — Textes du site, page par page » (25 septembre 2026), page Rendez-vous. */
+/* Page Prendre rendez-vous. Le site ne prend aucune réservation lui-même : il oriente vers les outils de réservation,
+   dans l'ordre voulu par Hygie.
+   1. La séance d'essai, porte d'entrée de toute la clientèle : Moovexis (choix du créneau, confirmations SMS et e-mail).
+   2. Les bilans : l'agenda en ligne de chaque bilan (Calendly) ; sans agenda, la séance d'essai.
+   3. Les praticiens de santé : leur propre agenda (Doctolib, Calendly) ou leur téléphone.
+   Puis les coordonnées pour toute autre demande. Aucun formulaire, aucun envoi d'e-mail. */
 export const metadata: Metadata = {
-  title: { absolute: 'Prendre rendez-vous : praticiens, bilans, séances · Hygie' },
-  description: 'Réservez en ligne un kiné, un étiopathe, l’orthoptiste ou un bilan au centre Hygie d’Avon. Séance d’essai sport offerte, rappel sous 48 h.',
+  title: { absolute: 'Rendez-vous : séance d’essai, bilans, praticiens · Hygie' },
+  description:
+    'Réservez votre séance d’essai au centre Hygie d’Avon en choisissant votre horaire en ligne. Bilans et praticiens de santé se réservent aussi en ligne.',
   alternates: { canonical: '/rendez-vous' },
 };
 
-/* Lien de réservation de la séance d'essai (content/valeurs.ts) : tant qu'il manque, le formulaire de rappel est l'action principale de l'onglet Sport */
-const lienEssai = aRenseigner.liens.essai;
+const fleche = (
+  <svg viewBox="0 0 16 16">
+    <path d="M4 12 12 4M5 4h7v7" />
+  </svg>
+);
 
-/* Un bloc du panneau : le titre et sa note à gauche, le contenu à droite */
-function Bloc({
+/* Un panneau : le titre et sa note à gauche, le contenu à droite */
+function Panneau({
+  id,
   titre,
-  niveau = 'h2',
   note,
   lien,
   children,
 }: {
+  id: string;
   titre: string;
-  niveau?: 'h2' | 'h3';
-  note?: ReactNode;
+  note: ReactNode;
   lien?: { label: string; href: string };
   children: ReactNode;
 }) {
-  const Titre = niveau;
   return (
-    <div className="rdv2-bloc">
-      <div className="rdv2-bloc__tete">
-        <Titre>{titre}</Titre>
-        {note ? <p>{note}</p> : null}
+    <section className="rdv3-bloc" id={id} aria-labelledby={`${id}-titre`}>
+      <div className="rdv3-bloc__tete">
+        <h2 id={`${id}-titre`}>{titre}</h2>
+        <p>{note}</p>
         {lien ? (
           <Link className="plus" href={lien.href}>
             {lien.label}
+            {fleche}
           </Link>
         ) : null}
       </div>
-      <div className="rdv2-bloc__corps">{children}</div>
+      <div className="rdv3-bloc__corps">{children}</div>
+    </section>
+  );
+}
+
+function GroupeDiscipline({ discipline }: { discipline: Discipline }) {
+  const d = disciplines[discipline];
+  return (
+    <div className="rdv2-bloc">
+      <div className="rdv2-bloc__tete">
+        <h3>{d.nom}</h3>
+        {d.note ? <p>{d.note}</p> : null}
+        {d.fiche ? (
+          <Link className="plus" href={d.fiche}>
+            En savoir plus
+          </Link>
+        ) : null}
+      </div>
+      <div className="rdv2-bloc__corps">
+        <CartesPraticiens discipline={discipline} compacte />
+      </div>
     </div>
   );
 }
 
-function GroupeDiscipline({ discipline, titre }: { discipline: Discipline; titre?: string }) {
-  const d = disciplines[discipline];
-  return (
-    <Bloc titre={titre ?? d.nom} note={d.note} lien={d.fiche ? { label: 'En savoir plus', href: d.fiche } : undefined}>
-      <CartesPraticiens discipline={discipline} compacte />
-    </Bloc>
-  );
-}
-
-const telephone = (
-  <a className="rdv-appel" href={site.telephone.lien}>
-    {site.telephone.affichage}
-  </a>
-);
+const etapes = [
+  { titre: 'Vous choisissez votre jour et votre horaire', texte: 'En ligne, parmi les créneaux disponibles du centre.' },
+  { titre: 'Vous recevez votre confirmation', texte: 'Par SMS ou par e-mail, dès la réservation.' },
+  {
+    titre: 'Nous faisons le point ensemble',
+    texte: 'Vos objectifs, vos douleurs éventuelles, vos antécédents : nous vous proposons ensuite le suivi qui vous correspond.',
+  },
+];
 
 export default function RendezVous() {
-  const panneaux = {
-    sante: (
-      <>
-        <GroupeDiscipline discipline="kinesitherapie" />
-        <GroupeDiscipline discipline="etiopathie" />
-        <GroupeDiscipline discipline="orthoptie" />
-      </>
-    ),
-    bilans: (
-      <Bloc
-        titre="Bilans physiologiques"
-        note="Réservation en ligne. Un doute sur le bilan à choisir ? Appelez-nous, nous vous orientons."
-        lien={{ label: 'Comparer les bilans', href: '/bilans' }}
-      >
-        <ListeTarifs fluide items={lignesTarifsBilans()} />
-      </Bloc>
-    ),
-    sport: (
-      <Bloc
-        niveau="h3"
-        titre="Votre première séance est offerte"
-        note="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement. Choisissez votre créneau :"
-      >
-        {lienEssai ? (
-          <div className="rdv2-actions">
-            <Button href={lienEssai} variant="solid">
-              Réserver ma séance d’essai
-            </Button>
-            <a className="lien" href="#rappel-essai">
-              Vous préférez être rappelé ? Laissez vos coordonnées
-            </a>
-          </div>
-        ) : null}
-        <div className="rdv2-form" id="rappel-essai">
-          <ContactForm type="rendez-vous" motif="essai" motifDepuisUrl submitLabel="Être rappelé" />
-        </div>
-        <div className="rdv2-cote">
-          {telephone}
-          <p className="etiquette">Nos formules</p>
-          <p>
-            <Link className="lien" href="/sport/coaching-individuel">
-              Coaching individuel
-            </Link>
-            <br />
-            <Link className="lien" href="/sport/sport-sante">
-              Sport-santé
-            </Link>
-            <br />
-            <Link className="lien" href="/sport/cross-training">
-              Cross training
-            </Link>
-          </p>
-        </div>
-      </Bloc>
-    ),
-    recuperation: (
-      <>
-        <Bloc titre="Pressothérapie" note="20 € la séance de 30 minutes. Un questionnaire de contre-indications est à remplir avant la première séance.">
-          <div className="rdv2-form">
-            <ContactForm type="rendez-vous" motif="pressotherapie" submitLabel="Être rappelé" />
-          </div>
-          <div className="rdv2-cote">{telephone}</div>
-        </Bloc>
-        <GroupeDiscipline discipline="bien-etre" />
-      </>
-    ),
-    pro: (
-      <Bloc
-        titre="Entreprises et clubs"
-        note="Séances pour vos équipes, bilans de saison, stages : décrivez votre projet, nous revenons vers vous avec un devis."
-      >
-        <div className="rdv2-duo">
-          <div>
-            <p className="etiquette">Entreprises</p>
-            <p>De 2 à plus de 25 collaborateurs, au centre ou sur site.</p>
-            <Button href="/entreprises/contact#formulaire" variant="solid">
-              Demander un devis
-            </Button>
-          </div>
-          <div>
-            <p className="etiquette">Clubs</p>
-            <p>Bilans de saison, stages et préparation physique.</p>
-            <Button href="/clubs#formulaire" variant="solid">
-              Demander un devis
-            </Button>
-          </div>
-        </div>
-      </Bloc>
-    ),
-  };
-
   return (
     <>
       <section className="rdv2__tete accueil" aria-labelledby="rendez-vous-titre">
@@ -167,8 +98,8 @@ export default function RendezVous() {
           <TitreLignes texte="Prendre rendez-vous" max={10} />
         </h1>
         <p className="rdv2__intro monte" style={{ '--n': 3 } as CSSProperties}>
-          Praticiens et bilans se réservent directement en ligne. Pour une séance de sport ou de récupération, appelez-nous ou laissez vos coordonnées : nous
-          vous rappelons.
+          Chez Hygie, tout commence par une séance d’essai : nous faisons le point avec vous avant de vous proposer quoi que ce soit. Les bilans et les
+          praticiens de santé se réservent aussi en ligne.
         </p>
         <a className="rdv2__tel monte" style={{ '--n': 4 } as CSSProperties} href={site.telephone.lien}>
           <span>
@@ -177,23 +108,62 @@ export default function RendezVous() {
             <small>{site.horairesPhrase.charAt(0).toUpperCase() + site.horairesPhrase.slice(1)}.</small>
           </span>
           <span className="rond" aria-hidden="true">
-            <svg viewBox="0 0 16 16">
-              <path d="M4 12 12 4M5 4h7v7" />
-            </svg>
+            {fleche}
           </span>
         </a>
       </section>
-      <Reservation
-        initial="sante"
-        choix={[
-          { id: 'sante', label: 'Praticiens de santé', detail: 'Kinésithérapie, étiopathie, orthoptie' },
-          { id: 'bilans', label: 'Bilans', detail: 'Bilans physiologiques' },
-          { id: 'sport', label: 'Séances de sport', detail: 'Première séance offerte' },
-          { id: 'recuperation', label: 'Récupération', detail: 'Pressothérapie, massages, nutrition' },
-          { id: 'pro', label: 'Entreprises et clubs', detail: 'Sur devis' },
-        ]}
-        panneaux={panneaux}
-      />
+
+      <div className="rdv3">
+        {/* 1. La séance d'essai, mise en avant */}
+        <section className="rdv3-essai" id="essai" aria-labelledby="essai-titre">
+          <div className="rdv3-essai__texte">
+            <p className="rdv3-essai__sur">Pour commencer</p>
+            <h2 id="essai-titre">La séance d’essai</h2>
+            <p className="rdv3-essai__chapo">
+              Une heure au centre pour faire connaissance et découvrir la méthode. C’est la première étape pour toutes nos séances : coaching individuel,
+              cross training, sport-santé, récupération. Offerte et sans engagement.
+            </p>
+            <Button href={LIEN_ESSAI} variant="solid" className="rdv3-essai__bouton">
+              Réserver ma séance d’essai
+            </Button>
+            <p className="rdv3-essai__note">Vous choisissez votre créneau sur Moovexis, notre outil de réservation.</p>
+          </div>
+          <div className="rdv3-essai__deroule">
+            <p className="rdv3-essai__titre-etapes">Comment ça se passe</p>
+            <ol className="rdv3-etapes">
+              {etapes.map((e) => (
+                <li key={e.titre}>
+                  <strong>{e.titre}</strong>
+                  <span>{e.texte}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 2. Les bilans */}
+        <Panneau
+          id="bilans"
+          titre="Les bilans"
+          note="Choisissez votre bilan et votre créneau directement en ligne. Un doute sur le bilan à choisir ? Appelez-nous, nous vous orientons."
+          lien={{ label: 'Comparer les bilans', href: '/bilans' }}
+        >
+          <ListeTarifs fluide items={lignesTarifsBilans()} />
+        </Panneau>
+
+        {/* 3. Les praticiens de santé */}
+        <Panneau id="praticiens" titre="Les praticiens" note="Chaque praticien gère son agenda : réservez directement sur sa page en ligne, ou par téléphone.">
+          <GroupeDiscipline discipline="kinesitherapie" />
+          <GroupeDiscipline discipline="etiopathie" />
+          <GroupeDiscipline discipline="orthoptie" />
+          <GroupeDiscipline discipline="bien-etre" />
+        </Panneau>
+
+        {/* Toute autre demande */}
+        <Panneau id="contact" titre="Une autre demande" note="Entreprises, clubs, questions : appelez-nous ou écrivez-nous, nous vous répondons rapidement.">
+          <Joindre />
+        </Panneau>
+      </div>
     </>
   );
 }

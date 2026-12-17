@@ -8,8 +8,8 @@
 
 export const aRenseigner = {
   liens: {
-    /** Réservation de la séance d'essai. Vide : les boutons d'essai mènent au formulaire de rappel (onglet sport des rendez-vous). */
-    essai: '',
+    /** Réservation de la séance d'essai, sur Moovexis (confirmations SMS et e-mail envoyées par Moovexis, pas par le site). */
+    essai: 'https://app.moovexis.fr/essai',
     /** Réservation des bilans. Vide : le bilan garde son lien actuel (content/bilans.ts). */
     bilans: {
       isocinetique: '',
@@ -18,7 +18,7 @@ export const aRenseigner = {
       sauts: '',
       forceVitesse: '',
       aerobie: '',
-      /** Bilan d'entrée. Vide : /rendez-vous?motif=sport&objet=coaching */
+      /** Bilan d'entrée. Vide : la séance d'essai (Moovexis) */
       entree: '',
     },
   },
@@ -57,5 +57,9 @@ export function siRenseigne<T>(valeur: string, rendu: (valeur: string) => T): T[
   return valeur ? [rendu(valeur)] : [];
 }
 
-/** Boutons de la séance d'essai (accueil, méthode, sport, coaching, cross training, rendez-vous) */
-export const LIEN_ESSAI = aRenseigner.liens.essai || '/rendez-vous?motif=sport&objet=essai';
+/** Séance d'essai : la porte d'entrée d'Hygie. Tous les boutons d'essai, et ceux des séances et bilans sans réservation en ligne, y mènent.
+    Le site ne prend aucune réservation lui-même : il renvoie vers Moovexis (essai), Calendly (bilans) ou Doctolib (praticiens). */
+export const LIEN_ESSAI = aRenseigner.liens.essai || '/rendez-vous';
+
+/** Libellé court des boutons d'essai */
+export const LIBELLE_ESSAI = 'Réserver la séance d’essai';

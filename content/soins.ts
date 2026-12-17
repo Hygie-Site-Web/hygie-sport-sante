@@ -96,6 +96,8 @@ const bilanAction = (id: string, label = 'Réserver le bilan'): Action => {
 /* Séance d'essai (Moovexis, lien dans content/valeurs.ts) : réservée aux pages de sport, présentée après le sujet de la page, dans un bloc à part.
    Son contenu (validé par Hygie) : une heure, offerte et sans engagement, pour faire connaissance, parler de vos objectifs et tester la méthode. */
 const essai = (titre: string, texte: string): Bloc => ({ t: 'essai', titre, texte });
+/* Repère des fiches de sport : mène au bloc de la séance d'essai, plus bas dans la page */
+const versEssai: Action = { label: 'Découvrir la séance d’essai', href: '#essai' };
 
 const v = aRenseigner;
 
@@ -359,7 +361,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Une à trois séances individuelles par semaine avec un préparateur physique, construites à partir de votre bilan. Votre première séance d’une heure est offerte.',
-    action: { label: 'Voir les formules', href: '#formules' },
+    action: versEssai,
     photo: 'coachPompes',
     seo: {
       title: 'Coaching sportif individuel à Avon, dès 140 € par mois',
@@ -438,7 +440,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Deux séances par semaine en groupe de quatre pour renforcer votre corps, gagner en mobilité et prévenir les chutes. Un programme pensé pour le bien-être au quotidien.',
-    action: { label: 'Voir le déroulé', href: '#deroule' },
+    action: versEssai,
     photo: 'senior',
     seo: {
       title: 'Sport-santé et activité physique adaptée à Avon · Hygie',
@@ -512,7 +514,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'Une séance par semaine sur un créneau réservé, à six au plus. Force, endurance et mobilité progressent ensemble, sans négliger la prévention des blessures.',
-    action: { label: 'Voir la formule', href: '#formule' },
+    action: versEssai,
     photo: 'kettlebell',
     seo: {
       title: 'Cross training en petit groupe à Avon, 60 € par mois',
@@ -563,7 +565,7 @@ export const soins: Soin[] = [
     },
     chapo:
       'La rééducation vous rend la fonction ; la réathlétisation vous rend le terrain. Nous faisons le lien entre les deux, avec des critères de reprise mesurés.',
-    action: appelAccueil,
+    action: versEssai,
     photo: 'sprintDepart',
     seo: {
       title: 'Réathlétisation et retour au sport à Avon · Hygie',

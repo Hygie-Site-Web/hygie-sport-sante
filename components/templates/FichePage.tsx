@@ -8,14 +8,16 @@ import { photos } from '@/content/images';
 import { cheminSoin, poles, soinParChemin, type Soin } from '@/content/soins';
 import { site } from '@/content/site';
 
-/* Fiche d'un soin ou d'un bilan : la carte photo en haut de page (titre, chapo, l'essentiel et l'action principale),
-   puis la lecture sur deux colonnes : à gauche, un repère qui reste à l'écran (l'essentiel, l'action, le pôle) ; à droite, le texte.
+/* Fiche d'un soin ou d'un bilan : la carte photo en haut de page, avec le seul titre (la page explique tout le reste),
+   puis la lecture sur deux colonnes : à gauche, un repère qui reste à l'écran (le pôle, le nom, l'essentiel, l'action) ; à droite, le texte.
+   Action du repère : si elle consiste à appeler, le numéro seul ; sinon le lien de réservation et, dessous, le numéro.
    En bas, les soins proches en grandes lignes. */
 export function FichePage({ soin }: { soin: Soin }) {
   const pole = poles[soin.pole];
   const photo = soin.photo ? photos[soin.photo] : null;
   const proches = soin.proches.map(soinParChemin).filter((s): s is Soin => Boolean(s));
   const url = `${site.url}${cheminSoin(soin)}`;
+  const appelSeul = soin.action.href.startsWith('tel:');
   const questions = soin.corps.flatMap((b) => (b.t === 'faq' ? b.items : []));
 
   return (
@@ -23,7 +25,6 @@ export function FichePage({ soin }: { soin: Soin }) {
       <Entete
         id="titre-fiche"
         titre={soin.nom}
-        chapo={soin.chapo}
         photo={photo}
         court
         surtitre={
@@ -32,12 +33,7 @@ export function FichePage({ soin }: { soin: Soin }) {
             {pole.etiquette}
           </Link>
         }
-      >
-        <Button href={soin.action.href} variant="jaune">
-          {soin.action.label}
-        </Button>
-        <span className="e-hero__cle">{soin.carte.meta}</span>
-      </Entete>
+      />
 
       <div className="e-lecture">
         <aside className="e-lecture__repere obs" aria-label="L’essentiel">
@@ -45,12 +41,21 @@ export function FichePage({ soin }: { soin: Soin }) {
             <p className="e-lecture__sur">{pole.etiquette}</p>
             <p className="e-lecture__nom">{soin.nom}</p>
             <p className="e-lecture__cle">{soin.carte.meta}</p>
-            <Button href={soin.action.href} variant="jaune" block>
-              {soin.action.label}
-            </Button>
-            <a className="e-lecture__tel" href={site.telephone.lien}>
-              {site.telephone.affichage}
-            </a>
+            {appelSeul ? (
+              <a className="e-lecture__appel" href={site.telephone.lien}>
+                <small>Sur rendez-vous, par téléphone</small>
+                <strong>{site.telephone.affichage}</strong>
+              </a>
+            ) : (
+              <>
+                <Button href={soin.action.href} variant="jaune" block>
+                  {soin.action.label}
+                </Button>
+                <a className="e-lecture__tel" href={site.telephone.lien}>
+                  {site.telephone.affichage}
+                </a>
+              </>
+            )}
           </div>
         </aside>
         <article className="e-lecture__texte">

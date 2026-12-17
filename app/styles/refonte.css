@@ -1669,3 +1669,9 @@ main .orienter__essai .hk-btn--solid:hover { background: #fff; color: var(--encr
 @media (max-width: 1023px) {
   .e-hero--mot-long h1 { font-size: min(9.2vw, 60px); }
 }
+
+/* Repère des fiches : quand l'action est un appel, le numéro seul, en grand */
+.e-lecture__appel { display: grid; gap: 6px; margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--trait); color: var(--encre); text-decoration: none; }
+.e-lecture__appel small { font-size: 13.5px; color: var(--doux); }
+.e-lecture__appel strong { font: 700 calc(34 * var(--v)) / 1 var(--font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.e-lecture__appel:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }

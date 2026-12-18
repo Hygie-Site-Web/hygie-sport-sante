@@ -16,19 +16,29 @@ Objectif : que https://www.hygiesportsante.fr affiche le nouveau site (Next.js, 
 
 ## Ce qui est déjà en place
 
-- Le code du site est sur GitHub : `dodo77757/hygie-sport-sante`, branche `main`. Hygie y a accès.
-- Hygie a créé, dans **son équipe Vercel Pro**, un projet relié à ce dépôt. C'est **ce projet-là** qui doit recevoir le domaine. Un autre projet, `hygie-sport-sante` dans l'équipe du développeur (« EDUCAMIE », plan gratuit), sert d'aperçu ; il ne doit **pas** recevoir le domaine.
+- Le code du site est sur GitHub : `dodo77757/hygie-sport-sante`, branche `main`. C'est le seul dépôt de référence. Il est **public** : c'est ce qui permet à Vercel de mettre en ligne les mises à jour du développeur sans qu'il soit membre de l'équipe Vercel d'Hygie. Il doit le rester (s'il devenait privé, Vercel bloquerait ses mises à jour). Le dépôt `HygieSportSantePerformance/hygie-sport-sante` est une ancienne copie : il ne sert pas.
+- Dans **l'équipe Vercel Pro d'Hygie**, le projet `hygie-sport-sante` doit être relié à `dodo77757/hygie-sport-sante` : c'est **ce projet-là** qui reçoit le domaine. Le doublon `hygie-sport-sante-dbsa` est à supprimer. Un autre projet, `hygie-sport-sante` dans l'équipe du développeur (« EDUCAMIE », plan gratuit), sert d'aperçu ; il ne doit **pas** recevoir le domaine.
 - Le domaine `hygiesportsante.fr` est enregistré chez Wix (bureau d'enregistrement EPAG), ses DNS sont gérés dans le compte Wix d'Hygie, et il expire le 26 avril 2027.
 - La messagerie `contact@hygiesportsante.fr` est chez Google Workspace.
 - Le site ne contient aucun formulaire et n'envoie aucun e-mail : il n'y a **rien à configurer pour les e-mails** (pas de Resend, pas de clé). La séance d'essai se réserve sur Moovexis (`https://app.moovexis.fr/essai`), les bilans sur Calendly, les praticiens sur Doctolib.
 - Les 59 anciennes adresses du site Wix (par exemple `/kiné`, `/bilan-isocinetique`, `/post/…`) redirigent déjà vers les nouvelles pages, en redirection permanente (308). C'est dans le code : rien à faire, cela fonctionne dès que le domaine pointe vers Vercel.
 
+## Étape 0 · Relier le projet Vercel d'Hygie au bon dépôt (une seule fois)
+
+Après accord de Johan, une action à la fois :
+
+1. Ouvrir https://vercel.com, choisir l'**équipe d'Hygie** (en haut à gauche).
+2. Projet `hygie-sport-sante` → **Settings → Git**. S'il est relié à `HygieSportSantePerformance/hygie-sport-sante` : **Disconnect**, puis **Connect Git Repository** → GitHub → choisir `dodo77757/hygie-sport-sante`, branche de production `main`.
+   Si ce dépôt n'apparaît pas dans la liste : s'arrêter et prévenir Sacha (il doit autoriser l'application Vercel sur ce dépôt depuis son compte GitHub).
+3. Une fois relié : **Deployments → Create Deployment** (ou **Redeploy** du dernier) sur la branche `main`, et attendre « Ready ».
+4. Projet `hygie-sport-sante-dbsa` → **Settings → General**, tout en bas → **Delete Project**. Il ne contient qu'une ancienne version et ferait construire le site deux fois.
+
 ## Étape 1 · Vérifier le projet Vercel d'Hygie
 
 1. Ouvrir https://vercel.com, choisir l'**équipe d'Hygie** (en haut à gauche), vérifier qu'elle est en plan **Pro** (Settings → Billing).
-2. Ouvrir le projet relié à `dodo77757/hygie-sport-sante` (Settings → Git doit afficher ce dépôt). Noter son nom et son adresse en `.vercel.app`.
+2. Ouvrir le projet `hygie-sport-sante` (Settings → Git doit afficher `dodo77757/hygie-sport-sante`). Noter son adresse en `.vercel.app`.
 3. Onglet **Deployments** : le dernier déploiement **Production** de la branche `main` doit être **Ready**. Comparer son message de commit avec le dernier commit visible sur https://github.com/dodo77757/hygie-sport-sante/commits/main : ils doivent correspondre.
-4. **Si le déploiement est marqué « Blocked »** (message du type « commit author is not a member of the team ») : s'arrêter. Expliquer à Johan que Vercel bloque les mises à jour envoyées par un développeur qui n'est pas membre de l'équipe ; la solution (inviter le développeur dans l'équipe, ce qui ajoute un siège payant, ou autre) se décide avec Sacha. Ne rien ajouter ni payer sans l'accord explicite de Johan.
+4. **Si le déploiement est marqué « Blocked »** (message du type « commit author is not a member of the team ») : s'arrêter. Cela arrive si le dépôt `dodo77757/hygie-sport-sante` est passé en privé. Prévenir Sacha. Ne pas inviter Sacha dans l'équipe Vercel, ne rien payer.
 5. Ouvrir l'adresse `.vercel.app` du projet et vérifier : l'accueil s'affiche ; la page `/rendez-vous` s'ouvre sur l'onglet « Séance d'essai », dont le bouton mène à `https://app.moovexis.fr/essai` ; la page `/contact` s'affiche.
 
 ## Étape 2 · Déclarer l'adresse définitive du site

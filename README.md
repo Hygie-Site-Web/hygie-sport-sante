@@ -3,7 +3,7 @@
 Site d'Hygie Sport Santé et Performance, 9 rue de la Petite Vitesse, 77210 Avon (LJ Concept SAS).
 Next.js 16 (App Router), React 19, TypeScript. Aucune dépendance en dehors de Next et React.
 
-- Code : GitHub `dodo77757/hygie-sport-sante`, branche `main`.
+- Code : GitHub `Hygie-Site-Web/hygie-sport-sante` (organisation du développeur, compte `dodo77757`), branche `main`. Dépôt public : le projet Vercel d'Hygie s'y relie et se met à jour à chaque envoi sur `main`.
 - Hébergement : Vercel. Le projet de production est dans l'équipe Vercel Pro d'Hygie ; un projet d'aperçu `hygie-sport-sante` existe dans l'équipe du développeur. Chaque envoi sur `main` est mis en ligne automatiquement.
 - Adresse provisoire : https://hygie-sport-sante.vercel.app. Adresse définitive : https://www.hygiesportsante.fr (après la bascule, voir plus bas).
 

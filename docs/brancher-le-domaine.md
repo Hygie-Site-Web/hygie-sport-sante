@@ -27,11 +27,13 @@ Objectif : que https://www.hygiesportsante.fr affiche le nouveau site (Next.js, 
 
 Après accord de Johan, une action à la fois :
 
-1. Ouvrir https://vercel.com, choisir l'**équipe d'Hygie** (en haut à gauche).
-2. Projet `hygie-sport-sante` → **Settings → Git**. S'il est relié à `HygieSportSantePerformance/hygie-sport-sante` : **Disconnect**, puis **Connect Git Repository** → GitHub → choisir `dodo77757/hygie-sport-sante`, branche de production `main`.
-   Si ce dépôt n'apparaît pas dans la liste : s'arrêter et prévenir Sacha (il doit autoriser l'application Vercel sur ce dépôt depuis son compte GitHub).
-3. Une fois relié : **Deployments → Create Deployment** (ou **Redeploy** du dernier) sur la branche `main`, et attendre « Ready ».
-4. Projet `hygie-sport-sante-dbsa` → **Settings → General**, tout en bas → **Delete Project**. Il ne contient qu'une ancienne version et ferait construire le site deux fois.
+1. Vérifier que Johan a accepté l'invitation de Sacha à collaborer sur `dodo77757/hygie-sport-sante` (mail de GitHub, ou https://github.com/dodo77757/hygie-sport-sante/invitations). Sans elle, Vercel ne propose pas ce dépôt.
+2. Ouvrir https://vercel.com, choisir l'**équipe d'Hygie** (en haut à gauche).
+3. Projet `hygie-sport-sante` → **Settings → Git**. S'il est relié à `HygieSportSantePerformance/hygie-sport-sante` : **Disconnect**, puis **Connect Git Repository** → GitHub → choisir `dodo77757/hygie-sport-sante`, branche de production `main`.
+   Si ce dépôt n'apparaît pas dans la liste : s'arrêter et prévenir Sacha (invitation non acceptée, ou application Vercel à autoriser sur ce dépôt depuis son compte GitHub).
+4. Une fois relié, Vercel lance en général tout seul un déploiement de la branche `main`. Sinon : **Deployments → Create Deployment**, branche `main`. Attendre « Ready ». Ne **pas** utiliser « Redeploy » sur un ancien déploiement « Initial commit » : ce serait l'ancienne copie.
+5. Vérifier avec **Visit** : la page `/rendez-vous` doit s'ouvrir sur l'onglet « Séance d'essai ».
+6. Projet `hygie-sport-sante-dbsa` → **Settings → General**, tout en bas → **Delete Project**. Il ne contient qu'une ancienne version et ferait construire le site deux fois.
 
 ## Étape 1 · Vérifier le projet Vercel d'Hygie
 

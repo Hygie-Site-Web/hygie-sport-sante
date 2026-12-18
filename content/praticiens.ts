@@ -50,7 +50,7 @@ export const disciplines: Record<Discipline, { nom: string; fiche?: string; note
   'bien-etre': {
     nom: 'Massages et nutrition',
     fiche: '/recuperation/massages',
-    note: 'Sur rendez-vous, par l’accueil au 01 84 74 34 20.',
+    note: 'Sur rendez-vous, par l’accueil.',
   },
   preparation: {
     nom: 'Préparation physique',
@@ -249,6 +249,26 @@ export const praticiens: Praticien[] = [
     photo: 'jeanEtienneBoilot',
     reservation: essai,
   },
+];
+
+/* Filtre par spécialité de la page de rendez-vous : chaque libellé regroupe des spécialités déclarées ci-dessus, à l'identique.
+   Un praticien apparaît sous un libellé s'il a au moins une de ces spécialités. Ajouter une spécialité à un praticien suffit
+   pour qu'il y figure ; une spécialité absente de cette liste reste affichée sur sa carte, sans filtre propre. */
+export const besoins: { label: string; specialites: string[] }[] = [
+  { label: 'Sport', specialites: ['Kiné du sport', 'Blessures sportives', 'Sportifs', 'Biomécanique du sport', 'Réathlétisation', 'Performance visuelle'] },
+  { label: 'Course à pied', specialites: ['Course à pied'] },
+  { label: 'Dos et cervicales', specialites: ['Dos et cervicales'] },
+  { label: 'Épaule', specialites: ['Épaule'] },
+  { label: 'Main et poignet', specialites: ['Main et poignet'] },
+  { label: 'Cheville', specialites: ['Cheville'] },
+  { label: 'Mâchoire', specialites: ['Mâchoire'] },
+  { label: 'Après une opération', specialites: ['Post-opératoire'] },
+  { label: 'Périnée et post-partum', specialites: ['Périnée', 'Post-partum', 'Santé de la femme'] },
+  { label: 'Enfants et adolescents', specialites: ['Enfants et adolescents'] },
+  { label: 'Vision', specialites: ['Bilan orthoptique', 'Bilan neurovisuel', 'Performance visuelle'] },
+  { label: 'Drainage', specialites: ['Drainage', 'Drainages lymphatiques'] },
+  { label: 'Ostéopathie', specialites: ['Ostéopathie'] },
+  { label: 'Nutrition', specialites: ['Nutrition'] },
 ];
 
 /** Praticiens affichés (sans ceux retirés de l'affichage) */

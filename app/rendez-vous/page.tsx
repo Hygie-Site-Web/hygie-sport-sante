@@ -1,24 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CartesPraticiens } from '@/components/CartesPraticiens';
-import { FAITS_ESSAI } from '@/components/EssaiBloc';
+import { ChoixPraticien } from '@/components/ChoixPraticien';
 import { Joindre } from '@/components/Joindre';
 import { ListeTarifs } from '@/components/Lists';
+import { PhotoImg } from '@/components/Photo';
 import { Reservation } from '@/components/Reservation';
-import { TitreLignes } from '@/components/scenes/Entete';
 import { Button } from '@/components/ui/Button';
-import type { CSSProperties, ReactNode } from 'react';
 import { lignesTarifsBilans } from '@/content/bilans';
-import { disciplines, type Discipline } from '@/content/praticiens';
-import { site } from '@/content/site';
+import { photos } from '@/content/images';
 import { LIEN_ESSAI } from '@/content/valeurs';
 
 /* Page Prendre rendez-vous. Le site ne prend aucune réservation lui-même : il oriente vers les outils de réservation.
-   Trois choix bien séparés, un seul panneau ouvert à la fois (ancres #essai, #bilans, #praticiens) :
-   1. La séance d'essai de sport, ouverte par défaut : Moovexis (choix du créneau, confirmations SMS et e-mail).
+   Le titre sur toute la largeur, les trois choix, puis un seul panneau ouvert à la fois (ancres #essai, #bilans, #praticiens) :
+   1. La séance d'essai de sport, ouverte par défaut : une photo sans rien dessus et, à côté, les repères et le lien Moovexis.
    2. Les bilans : l'agenda en ligne de chaque bilan (Calendly), ou l'accueil.
-   3. Les praticiens : leur propre agenda (Doctolib, Calendly) ou leur téléphone.
-   Puis les coordonnées pour toute autre demande. Aucun formulaire, aucun envoi d'e-mail. */
+   3. Les praticiens, filtrés par métier et par spécialité : leur propre agenda (Doctolib, Calendly) ou l'accueil.
+   Puis les coordonnées : le numéro du centre n'est écrit qu'à cet endroit (le pied de page le masque ici, voir refonte.css). */
 export const metadata: Metadata = {
   title: { absolute: 'Rendez-vous : séance d’essai, bilans, praticiens · Hygie' },
   description:
@@ -26,141 +23,71 @@ export const metadata: Metadata = {
   alternates: { canonical: '/rendez-vous' },
 };
 
-const fleche = (
-  <svg viewBox="0 0 16 16">
-    <path d="M4 12 12 4M5 4h7v7" />
-  </svg>
-);
-
-/* Un bloc de panneau : le titre et sa note, puis le contenu */
-function Bloc({ titre, note, lien, children }: { titre: string; note?: ReactNode; lien?: { label: string; href: string }; children: ReactNode }) {
-  return (
-    <div className="rdv2-bloc">
-      <div className="rdv2-bloc__tete">
-        <h2>{titre}</h2>
-        {note ? <p>{note}</p> : null}
-        {lien ? (
-          <Link className="plus" href={lien.href}>
-            {lien.label}
-          </Link>
-        ) : null}
-      </div>
-      <div className="rdv2-bloc__corps">{children}</div>
-    </div>
-  );
-}
-
-function GroupeDiscipline({ discipline }: { discipline: Discipline }) {
-  const d = disciplines[discipline];
-  return (
-    <div className="rdv2-bloc">
-      <div className="rdv2-bloc__tete">
-        <h3>{d.nom}</h3>
-        {d.note ? <p>{d.note}</p> : null}
-        {d.fiche ? (
-          <Link className="plus" href={d.fiche}>
-            En savoir plus
-          </Link>
-        ) : null}
-      </div>
-      <div className="rdv2-bloc__corps">
-        <CartesPraticiens discipline={discipline} compacte />
-      </div>
-    </div>
-  );
-}
-
-const etapes = [
-  { titre: 'Vous choisissez votre jour et votre horaire', texte: 'En ligne, parmi les créneaux disponibles du centre.' },
-  { titre: 'Vous recevez votre confirmation', texte: 'Par SMS ou par e-mail, dès la réservation.' },
-  { titre: 'Nous nous rencontrons au centre', texte: 'Pour faire connaissance, parler de vos objectifs et tester la méthode.' },
+const reperes = [
+  ['Pour qui', 'Coaching, cross training, sport-santé'],
+  ['Durée', 'Une heure'],
+  ['Prix', 'Offerte, sans engagement'],
+  ['Lieu', '9, rue de la Petite Vitesse, Avon'],
+  ['Confirmation', 'Par SMS ou par e-mail'],
 ];
 
 export default function RendezVous() {
   const panneaux = {
     essai: (
-      <div className="rdv-essai">
-        <p className="essai__sur">Pour commencer le sport chez Hygie</p>
-        <h2 className="rdv-essai__titre">Votre première séance est offerte</h2>
-        <p className="rdv-essai__texte">
-          Coaching individuel, cross training, sport-santé : avant de vous proposer un programme, nous prenons le temps de vous rencontrer.
-        </p>
-        <div className="essai__faits">
-          {FAITS_ESSAI.map((f) => (
-            <div key={f.fort}>
-              <strong>{f.fort}</strong>
-              <span>{f.detail}</span>
-            </div>
-          ))}
+      <section className="rdv4-essai" aria-labelledby="essai-titre">
+        <div className="rdv4-essai__photo">
+          <PhotoImg photo={photos.traineau} preload quality={85} sizes="(max-width: 1023px) 100vw, 64vw" />
         </div>
-        <ol className="rdv-etapes">
-          {etapes.map((e) => (
-            <li key={e.titre}>
-              <strong>{e.titre}</strong>
-              <span>{e.texte}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="essai__action">
-          <Button href={LIEN_ESSAI} variant="jaune" className="rdv-essai__bouton">
-            Réserver ma séance d’essai
+        <div className="rdv4-essai__corps">
+          <h2 id="essai-titre">Une séance d’essai pour faire connaissance, parler de vos objectifs et tester la méthode.</h2>
+          <dl>
+            {reperes.map(([nom, valeur]) => (
+              <div key={nom}>
+                <dt>{nom}</dt>
+                <dd>{valeur}</dd>
+              </div>
+            ))}
+          </dl>
+          <Button href={LIEN_ESSAI} variant="jaune">
+            Choisir mon créneau
           </Button>
-          <span className="rdv-essai__note">Sur Moovexis, notre outil de réservation.</span>
         </div>
-      </div>
+      </section>
     ),
     bilans: (
-      <Bloc
-        titre="Les bilans"
-        note="Choisissez votre bilan et votre créneau directement en ligne. Un doute sur le bilan à choisir ? Appelez-nous, nous vous orientons."
-        lien={{ label: 'Comparer les bilans', href: '/bilans' }}
-      >
-        <ListeTarifs fluide items={lignesTarifsBilans()} />
-      </Bloc>
+      <section className="rdv3-bloc" aria-labelledby="bilans-titre">
+        <div className="rdv3-bloc__tete">
+          <h2 id="bilans-titre">Les bilans</h2>
+          <p>
+            Un doute sur le bilan à choisir ? <a href="#contact">Appelez-nous</a>, nous vous orientons.
+          </p>
+          <Link className="plus" href="/bilans">
+            Comparer les bilans
+          </Link>
+        </div>
+        <div className="rdv3-bloc__corps rdv4-bilans">
+          <ListeTarifs fluide items={lignesTarifsBilans()} />
+        </div>
+      </section>
     ),
-    praticiens: (
-      <>
-        <GroupeDiscipline discipline="kinesitherapie" />
-        <GroupeDiscipline discipline="etiopathie" />
-        <GroupeDiscipline discipline="orthoptie" />
-        <GroupeDiscipline discipline="bien-etre" />
-      </>
-    ),
+    praticiens: <ChoixPraticien />,
   };
 
   return (
     <>
-      <section className="rdv2__tete accueil" aria-labelledby="rendez-vous-titre">
-        <h1 id="rendez-vous-titre">
-          <TitreLignes texte="Prendre rendez-vous" max={10} />
-        </h1>
-        <p className="rdv2__intro monte" style={{ '--n': 3 } as CSSProperties}>
-          Séance d’essai pour le sport, bilans, praticiens de santé : choisissez ce que vous souhaitez réserver. Chaque rendez-vous se prend en ligne, sur
-          l’agenda de celui qui vous reçoit.
-        </p>
-        <a className="rdv2__tel monte" style={{ '--n': 4 } as CSSProperties} href={site.telephone.lien}>
-          <span>
-            <small>Par téléphone</small>
-            <strong>{site.telephone.affichage}</strong>
-            <small>{site.horairesPhrase.charAt(0).toUpperCase() + site.horairesPhrase.slice(1)}.</small>
-          </span>
-          <span className="rond" aria-hidden="true">
-            {fleche}
-          </span>
-        </a>
-      </section>
-
+      <h1 className="rdv4__titre">
+        Prendre <span>rendez-vous</span>
+      </h1>
       <Reservation
         initial="essai"
         choix={[
-          { id: 'essai', label: 'Séance d’essai', detail: 'Sport : une heure offerte' },
-          { id: 'bilans', label: 'Bilans', detail: 'Réservation en ligne' },
-          { id: 'praticiens', label: 'Praticiens', detail: 'Kinés, étiopathe, orthoptiste, massages' },
+          { id: 'essai', label: 'Séance d’essai', panneau: panneaux.essai },
+          { id: 'bilans', label: 'Bilans', panneau: panneaux.bilans },
+          { id: 'praticiens', label: 'Praticiens', panneau: panneaux.praticiens },
         ]}
-        panneaux={panneaux}
       />
 
-      <div className="rdv3">
+      <div className="rdv3 rdv4__contact">
         <section className="rdv3-bloc" id="contact" aria-labelledby="contact-titre">
           <div className="rdv3-bloc__tete">
             <h2 id="contact-titre">Une autre demande</h2>

@@ -372,7 +372,7 @@ main .page-404 .hk-hero__title { font-size: calc(132 * var(--u)); line-height: 1
   .e-hero__photo { transform: translateY(calc(var(--s, 0) * 9%)) scale(1.14); transition: transform 2.4s var(--courbe-sortie); }
   .e-hero.pret .e-hero__photo { transform: translateY(calc(var(--s, 0) * 9%)) scale(1); }
   .e-hero.libre .e-hero__photo { transition: none; }
-  .e-hero h1 .l > span, .e-contact h1 .l > span, .rdv2__tete h1 .l > span { transition-delay: calc(0.25s + var(--n) * 0.12s); }
+  .e-hero h1 .l > span, .e-contact h1 .l > span { transition-delay: calc(0.25s + var(--n) * 0.12s); }
   main .section.obs .section__corps > *, main .section.obs .section__cadre { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--courbe-sortie), transform 1s var(--courbe-sortie); }
   main .section.obs .section__corps > :nth-child(1) { transition-delay: 0.15s; }
   main .section.obs .section__corps > :nth-child(2) { transition-delay: 0.25s; }
@@ -380,7 +380,6 @@ main .page-404 .hk-hero__title { font-size: calc(132 * var(--u)); line-height: 1
   main .section.obs .section__corps > :nth-child(n+4) { transition-delay: 0.45s; }
   main .section.obs .section__cadre { transition-delay: 0.3s; transform: translateY(70px) rotate(4deg); }
   main .section.obs.vu .section__corps > *, main .section.obs.vu .section__cadre { opacity: 1; transform: none; }
-  main .rdv2__panneau:not([hidden]) { animation: rf-monte 0.8s var(--courbe-sortie) both; }
   .a-hero__photo { transform: translateY(calc(var(--s, 0) * 9%)) scale(1.14); transition: transform 2.4s var(--courbe-sortie); }
   .a-hero.pret .a-hero__photo { transform: translateY(calc(var(--s, 0) * 9%)) scale(1); }
   .a-hero.libre .a-hero__photo { transition: none; }
@@ -840,53 +839,11 @@ main .e-lecture__texte .article > p:first-child { font-size: 21px; line-height: 
 
 /* Contact */
 .e-contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(50 * var(--v)); align-items: end; margin: 0 var(--b); padding: calc(var(--hauteur-header) + 70 * var(--v)) calc(36 * var(--v)) calc(40 * var(--v)); }
-.e-contact h1, .rdv2__tete h1 { font: 700 calc(112 * var(--v)) / 0.94 var(--font-titre); letter-spacing: -0.01em; text-transform: uppercase; }
+.e-contact h1 { font: 700 calc(112 * var(--v)) / 0.94 var(--font-titre); letter-spacing: -0.01em; text-transform: uppercase; }
 .e-contact__infos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(26 * var(--v)) calc(30 * var(--v)); margin-top: calc(50 * var(--v)); font-size: max(15px, calc(16.5 * var(--v))); line-height: 1.5; }
 .e-contact__infos a { text-decoration: underline; text-underline-offset: 3px; }
 .e-contact__infos .etiquette { display: inline-block; margin-bottom: 4px; }
 .e-contact__carte { padding: 34px; border-radius: 26px; background: #fff; scroll-margin-top: 100px; }
-
-/* Module de réservation */
-.rdv2__tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(20 * var(--v)) calc(50 * var(--v)); align-items: end; margin: 0 var(--b); padding: calc(var(--hauteur-header) + 70 * var(--v)) calc(36 * var(--v)) calc(46 * var(--v)); }
-.rdv2__tete h1 { grid-row: 1 / span 2; }
-.rdv2__intro { font-size: max(15.5px, calc(17.5 * var(--v))); line-height: 1.5; color: var(--doux); }
-.rdv2__tel { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: calc(22 * var(--v)) calc(22 * var(--v)) calc(22 * var(--v)) calc(28 * var(--v)); border-radius: calc(24 * var(--v)); background: #fff; color: var(--encre); }
-.rdv2__tel small { display: block; font-size: max(12.5px, calc(13.5 * var(--v))); color: var(--doux); }
-.rdv2__tel strong { display: block; margin: 4px 0 6px; font-size: calc(44 * var(--v)); line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.rdv2__tel:hover .rond { background: var(--jaune); color: var(--encre); transform: rotate(45deg) scale(1.08); }
-.rdv2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(14 * var(--v)); align-items: start; margin: 0 var(--b); }
-.rdv2__nav { position: sticky; top: calc(84 * var(--u)); padding: calc(34 * var(--v)) calc(20 * var(--v)) calc(30 * var(--v)) calc(36 * var(--v)); }
-.rdv2__question { margin-bottom: calc(26 * var(--v)); font: 600 max(14px, calc(15.5 * var(--v))) / 1.3 var(--font-sans); color: var(--doux); }
-.rdv2__choix { display: grid; justify-items: start; gap: calc(4 * var(--v)); }
-.rdv2__choix button { position: relative; display: block; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--gris-logo); transition: color 0.6s, transform 0.8s var(--courbe-sortie); }
-.rdv2__choix button > span { position: relative; display: inline-block; font: 600 min(calc(54 * var(--v)), 8.4vh) / 1.12 var(--font-titre); letter-spacing: -.012em; white-space: nowrap; isolation: isolate; }
-.rdv2__choix button > span::before { content: ""; position: absolute; z-index: -1; left: -0.05em; right: -0.07em; bottom: 0.13em; height: 0.36em; background: var(--jaune); transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--courbe-sortie); }
-.rdv2__choix button small { display: block; overflow: hidden; max-height: 0; opacity: 0; font: 500 max(13px, calc(14.5 * var(--v))) / 1.3 var(--font-sans); color: var(--doux); transition: max-height 0.6s var(--courbe-sortie), opacity 0.4s, margin 0.6s var(--courbe-sortie); }
-.rdv2__choix button:hover { color: #8E908C; }
-.rdv2__choix button.actif { color: var(--encre); transform: translateX(calc(14 * var(--v))); }
-.rdv2__choix button.actif > span::before { transform: scaleX(1); }
-.rdv2__choix button.actif small { max-height: 3em; opacity: 1; margin: 2px 0 calc(12 * var(--v)); }
-.rdv2__rang { display: flex; align-items: center; gap: calc(16 * var(--v)); margin-top: calc(34 * var(--v)); font: 600 calc(15 * var(--v)) / 1 var(--font-sans); font-variant-numeric: tabular-nums; }
-.rdv2__rang small { color: var(--pale); font-size: 1em; }
-.rdv2__rang i { position: relative; flex: 0 0 calc(190 * var(--v)); height: 3px; background: var(--trait); }
-.rdv2__rang i::after { content: ""; position: absolute; inset: 0; background: var(--encre); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.8s var(--courbe-sortie); }
-.rdv2__zone { scroll-margin-top: 80px; min-height: 70vh; }
-.rdv2__panneau { padding: calc(20 * var(--v)) calc(50 * var(--v)) calc(30 * var(--v)); border-radius: var(--r); background: #fff; }
-.rdv2-bloc { padding: calc(40 * var(--v)) 0 calc(44 * var(--v)); }
-.rdv2-bloc + .rdv2-bloc { border-top: 1px solid var(--trait); }
-.rdv2-bloc__tete { display: grid; gap: 10px; justify-items: start; margin-bottom: calc(28 * var(--v)); }
-.rdv2-bloc__tete :is(h2, h3) { font: 600 calc(38 * var(--v)) / 1.05 var(--font-sans); letter-spacing: -0.025em; }
-.rdv2-bloc__tete p { max-width: 34em; font-size: max(15px, calc(16 * var(--v))); line-height: 1.5; color: var(--doux); }
-.rdv2-bloc__tete .plus { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
-.rdv2-bloc__corps:has(.rdv2-form) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: calc(24 * var(--v)) calc(44 * var(--v)); align-items: start; }
-.rdv2-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 15px; }
-.rdv2-form { padding: 26px; border-radius: 22px; background: var(--creme); scroll-margin-top: 100px; }
-.rdv2-cote { display: grid; gap: 12px; justify-items: start; font-size: 15.5px; line-height: 1.7; }
-main .rdv2-cote .rdv-appel { font-size: calc(34 * var(--v)); }
-.rdv2-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.rdv2-duo > div { display: grid; gap: 12px; justify-items: start; align-content: start; padding: 26px; border-radius: 22px; background: var(--creme); font-size: 15.5px; line-height: 1.5; }
-main .rdv2 .praticiens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: none; }
-main .rdv2 .liste { border-top: 0; }
 
 @media (max-width: 1023px) {
   .e-hero { margin: 8px 8px 0; height: calc(100vh - 16px - 66px); height: calc(100svh - 16px - 66px - env(safe-area-inset-bottom, 0px)); min-height: 520px; }
@@ -901,7 +858,7 @@ main .rdv2 .liste { border-top: 0; }
   .e-hero__actions { margin-top: 16px; }
 
   main .hk-row.section { padding: calc(44 * var(--u)) calc(18 * var(--u)) calc(48 * var(--u)); }
-  main .hk-row.section > .section__tete, main .hk-row.section > .section__photo, .e-plus > div, .e-lecture__repere, .rdv2__nav { position: static; }
+  main .hk-row.section > .section__tete, main .hk-row.section > .section__photo, .e-plus > div, .e-lecture__repere { position: static; }
   main .section__tete .titre-section { font-size: calc(34 * var(--u)); }
   .section__cadre { max-width: 300px; margin: 8px auto 0 0; }
   main .liste__item::before, main .mesures__item::before, main .objectifs__item::before, main .faq__item::before { inset: 0 -8px; }
@@ -931,38 +888,19 @@ main .rdv2 .liste { border-top: 0; }
   main .e-lecture__texte .article > p:first-child { font-size: 18.5px; }
 
   .e-contact { grid-template-columns: minmax(0, 1fr); gap: 30px; margin: 0 8px; padding: calc(var(--hauteur-header) + 40px) 10px 20px; }
-  .e-contact h1, .rdv2__tete h1 { font-size: min(13.6vw, 84px); }
+  .e-contact h1 { font-size: min(13.6vw, 84px); }
   .e-contact__infos { margin-top: 28px; gap: 20px; }
   .e-contact__carte { margin: 0 -10px; padding: 24px 18px; border-radius: 22px; }
 
-  .rdv2__tete { grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0 8px; padding: calc(var(--hauteur-header) + 40px) 10px 24px; }
-  .rdv2__tete h1 { grid-row: auto; }
-  .rdv2__tel { margin: 0 -10px; padding: 18px 16px 18px 20px; border-radius: 20px; }
-  .rdv2__tel strong { font-size: 34px; }
-  .rdv2 { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 8px; }
-  .rdv2__nav { padding: 26px 10px 18px; }
-  .rdv2__question { margin-bottom: 16px; }
-  .rdv2__choix button > span { font-size: min(11vw, 64px); white-space: normal; }
-  .rdv2__choix button.actif { transform: translateX(6px); }
-  .rdv2__rang { display: none; }
-  .rdv2__zone { min-height: 0; }
-  .rdv2__panneau { padding: 6px 18px 14px; }
-  .rdv2-bloc { padding: 30px 0 32px; }
-  .rdv2-bloc__tete { margin-bottom: 20px; }
-  .rdv2-bloc__tete :is(h2, h3) { font-size: 28px; }
-  .rdv2-bloc__corps:has(.rdv2-form), .rdv2-duo { grid-template-columns: minmax(0, 1fr); }
-  .rdv2-form { margin: 0 -8px; padding: 20px 16px; }
-  main .rdv2-cote .rdv-appel { font-size: 30px; }
-  main .rdv2 .praticiens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
 }
 
 /* Cartes de praticiens dans le module de réservation et dans les fiches : une grille régulière */
-main .rdv2 .praticiens, main .e-lecture__texte .praticiens { display: grid; gap: 12px; }
+main .e-lecture__texte .praticiens { display: grid; gap: 12px; }
 main .e-lecture__texte .praticiens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-main .rdv2 .praticiens > .praticien, main .e-lecture__texte .praticiens > .praticien { width: auto; max-width: none; min-width: 0; }
+main .e-lecture__texte .praticiens > .praticien { width: auto; max-width: none; min-width: 0; }
 @media (max-width: 1023px) {
-  main .rdv2 .praticiens, main .e-lecture__texte .praticiens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  main .e-lecture__texte .praticiens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 @media (max-width: 1023px) {
   .a-poles--page .a-poles-m__nom { font-size: min(10.4vw, 72px); }
@@ -1030,7 +968,7 @@ main .hk-tag, main .hk-tag--jaune, main .hk-tag--bleu, main .hk-tag--gris {
 main .carte-pour { margin: 0 0 6px; font: 500 14px/1.3 var(--font-sans); color: var(--doux); }
 .e-hero__cle { padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 14.5px; color: rgba(255, 255, 255, 0.82); }
 main .praticien__specialites { display: block; margin-top: 6px; font: 400 12.5px/1.45 var(--font-sans); color: var(--doux); }
-main .praticien__specialites > li, main .rdv2 .praticien__specialites > li, main .section .praticien__specialites > li { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; }
+main .praticien__specialites > li, main .section .praticien__specialites > li { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; }
 main .praticien__specialites > li + li::before { content: ", "; }
 
 /* Cartes d'information dans les sections : une liste éditoriale (titre à gauche, texte à droite, filets), plus une grille 2 × 2 */
@@ -1110,7 +1048,7 @@ main .titre-hero .w { background: none; padding: 0; margin: 0; }
   main .titre-hero .w { animation: hk-mot 0.9s var(--courbe-sortie) calc(var(--retard-entree) + 0.1s + var(--i, 0) * 0.06s) both; }
 }
 .a-noms button::before, .a-noms a::before, .a-soins span::before, .a-poles-m__nom span::before,
-.rdv2__choix button > span::before, .menu2__pole::before { content: none; }
+.menu2__pole::before { content: none; }
 /* Les mots des soins en fond de la scène des pôles : en gris, le pôle actif en encre */
 .a-soins span { color: var(--pale); transition: color 0.8s var(--courbe-sortie); }
 .a-soins div.la span { color: var(--encre); }
@@ -1364,8 +1302,8 @@ main .jr-corps .hk-quote { margin: 40px 0; padding: 0; border: 0; text-align: ce
 
 /* Accessibilité : contrastes suffisants pour les textes gris */
 .a-article > span:first-child { color: var(--doux); }
-.a-noms button, .a-noms a, .rdv2__choix button { color: var(--pale); }
-.a-noms button:hover, .a-noms a:hover, .rdv2__choix button:hover { color: #6a6d6b; }
+.a-noms button, .a-noms a { color: var(--pale); }
+.a-noms button:hover, .a-noms a:hover { color: #6a6d6b; }
 .section__numero, main .section__numero, .a-confiance__marque { color: var(--pale); }
 
 /* ───────── Titres : Quicksand partout ─────────
@@ -1399,7 +1337,7 @@ main .jr-corps .hk-quote { margin: 40px 0; padding: 0; border: 0; text-align: ce
    Tout le reste est là d'emblée : pas d'apparition au défilement, pas de titre mot par mot, pas de zoom ni de parallaxe,
    pas de compteur, pas de logo retracé dans le pied de page. Les retours au survol et au clic restent. */
 main .l > span, main .monte, main .section.obs .section__corps > *, main .section.obs .section__cadre,
-.e-hero__photo, .a-hero__photo, .a-hero .a-hero__chiffre, .a-pastille, .a-johan__carte, main .rdv2__panneau:not([hidden]) {
+.e-hero__photo, .a-hero__photo, .a-hero .a-hero__chiffre, .a-pastille, .a-johan__carte {
   opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important;
 }
 .a-reperes i::after { transform: scaleX(1) !important; transition: none !important; }
@@ -1497,7 +1435,7 @@ html[data-entree="vue"] #entree { display: none !important; }
   .accueil .a-hero__chiffre .rond { display: none; }
 
   /* Praticiens : une carte par ligne, photo à gauche, bouton large */
-  main .praticiens, main .section__corps > .praticiens, main .rdv2 .praticiens, main .e-lecture__texte .praticiens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  main .praticiens, main .section__corps > .praticiens, main .e-lecture__texte .praticiens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   main .praticien { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 8px; }
   main .praticien__portrait, main .praticiens--compactes .praticien__portrait { aspect-ratio: 4 / 5; }
   main .praticien__corps { padding: 4px 4px 2px 0; }
@@ -1514,7 +1452,7 @@ html[data-entree="vue"] #entree { display: none !important; }
   .a-bilan__nom span, .a-bilan__legende span { font-size: 14px; }
   main .hk-form__note, main .athlete__discipline, main .athletes__disc, main .athletes__credits, main .athletes__credits a { font-size: 13.5px; }
   .ft-table th, .ft-mesures th, .ft-fiche__infos dt, .ft-fiche__code, .ft-unite { font-size: 13px; }
-  main small, .rdv2 small { font-size: 13.5px; }
+  main small { font-size: 13.5px; }
   .jm-tete__ligne, .jm-une__cat, .jm-carte__cat { font-size: 13px; }
 
   /* Bilans : fiches repliées, on touche pour ouvrir */
@@ -1557,7 +1495,6 @@ html[data-entree="vue"] #entree { display: none !important; }
   main .athletes__liste::-webkit-scrollbar { display: none; }
   main .athletes__liste > .athlete { flex: 0 0 62%; scroll-snap-align: start; }
   .a-sportifs > li > span { font-size: 13px; }
-  .rdv2__tel small { font-size: 13.5px; }
   .ft-choix__bilan b { font-size: 13px; }
 }
 @media (max-width: 1023px) {
@@ -1585,16 +1522,14 @@ html[data-entree="vue"] #entree { display: none !important; }
 
 /* ───────── Réservation sans formulaire (décembre 2026) ─────────
    Le site oriente vers les outils de réservation : séance d'essai (Moovexis), bilans (Calendly), praticiens (Doctolib).
-   Page Rendez-vous : trois onglets (séance d'essai, bilans, praticiens), puis les coordonnées.
-   La séance d'essai a partout la même signature : un bloc encre, des repères en trois colonnes, le bouton jaune. */
+   Page Rendez-vous : voir « Page Rendez-vous », en fin de fichier. Sur les pages de sport, la séance d'essai est un bloc encre
+   avec des repères en trois colonnes et le bouton jaune. */
 .rdv3 { display: grid; gap: calc(14 * var(--v)); margin: 0 var(--b); }
 .rdv3-bloc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: calc(50 * var(--v)); padding: calc(54 * var(--v)) calc(50 * var(--v)); border-radius: var(--r); background: #fff; scroll-margin-top: 90px; }
 .rdv3-bloc__tete { position: sticky; top: calc(110 * var(--u)); display: grid; gap: 14px; justify-items: start; align-self: start; }
 .rdv3-bloc__tete h2 { font: 700 calc(60 * var(--v)) / 0.98 var(--font-titre); letter-spacing: -0.01em; text-transform: uppercase; }
 .rdv3-bloc__tete p { max-width: 24em; font-size: max(15px, calc(16 * var(--v))); line-height: 1.5; color: var(--doux); }
 .rdv3-bloc__tete .plus { font-size: 15px; }
-.rdv3-bloc__corps > .rdv2-bloc:first-child { padding-top: 0; }
-.rdv3-bloc__corps > .rdv2-bloc:last-child { padding-bottom: 0; }
 main .rdv3 .liste { border-top: 0; }
 main .rdv3 .liste__note { margin-top: 4px; font-size: 14px; color: var(--doux); }
 main .rdv3 .praticiens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: none; }
@@ -1618,6 +1553,7 @@ main .joindre .rond, main .orienter .rond { width: 46px; height: 46px; font-size
 
 @media (max-width: 1023px) {
   .rdv3 { gap: 8px; margin: 0 8px; }
+  .rdv3-bloc { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 34px 18px 26px; border-radius: 22px; }
   .rdv3-bloc__tete { position: static; }
   .rdv3-bloc__tete h2 { font-size: min(10vw, 44px); }
   main .rdv3 .praticiens { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -1625,12 +1561,12 @@ main .joindre .rond, main .orienter .rond { width: 46px; height: 46px; font-size
   .joindre__ligne strong.joindre__email { font-size: 19px; }
 }
 
-/* Séance d'essai : bloc des pages de sport (EssaiBloc) et panneau de la page Rendez-vous */
+/* Séance d'essai : bloc des pages de sport (EssaiBloc) */
 main .essai { margin: 64px 0 44px; padding: 46px 46px 42px; border-radius: 26px; background: var(--encre); color: #fff; scroll-margin-top: 100px; }
 main .essai__sur, main .prose .essai .essai__sur { margin: 0 0 14px; font: 600 14px / 1.3 var(--font-sans); color: var(--jaune); }
-main .prose .essai .essai__titre, .rdv-essai__titre { margin: 0; font: 700 clamp(30px, 3.3vw, 46px) / 1 var(--font-titre); letter-spacing: -0.01em; text-transform: uppercase; color: #fff; }
+main .prose .essai .essai__titre { margin: 0; font: 700 clamp(30px, 3.3vw, 46px) / 1 var(--font-titre); letter-spacing: -0.01em; text-transform: uppercase; color: #fff; }
 main .prose .essai p { color: rgba(255, 255, 255, 0.8); }
-main .prose .essai .essai__texte, .rdv-essai__texte { max-width: 32em; margin: 18px 0 0; font-size: max(16.5px, calc(18 * var(--v))); line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
+main .prose .essai .essai__texte { max-width: 32em; margin: 18px 0 0; font-size: max(16.5px, calc(18 * var(--v))); line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
 .essai__faits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
 .essai__faits > div { display: grid; gap: 4px; align-content: start; padding: 18px 18px 0 0; }
 .essai__faits > div + div { padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
@@ -1638,19 +1574,8 @@ main .prose .essai .essai__texte, .rdv-essai__texte { max-width: 32em; margin: 1
 .essai__faits span { font-size: 14.5px; line-height: 1.4; color: rgba(255, 255, 255, 0.7); }
 main .prose .essai .essai__contenu { margin: 28px 0 0; font-size: 16.5px; line-height: 1.5; color: #fff; }
 .essai__action { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
-main .essai .hk-btn--jaune:hover, main .rdv-essai .hk-btn--jaune:hover { background: #fff; color: var(--encre); }
+main .essai .hk-btn--jaune:hover { background: #fff; color: var(--encre); }
 main .prose .essai .essai__tel { color: #fff; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
-.rdv2 { scroll-margin-top: 90px; }
-.rdv2__panneau:has(.rdv-essai) { background: var(--encre); color: #fff; }
-.rdv-essai { padding: calc(40 * var(--v)) 0 calc(30 * var(--v)); }
-.rdv-essai .essai__sur { margin: 0 0 14px; font: 600 max(14px, calc(15 * var(--v))) / 1.3 var(--font-sans); color: var(--jaune); }
-.rdv-etapes { counter-reset: etape; list-style: none; margin: 34px 0 0; padding: 0; }
-.rdv-etapes li { counter-increment: etape; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 0; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.rdv-etapes li::before { content: counter(etape); grid-row: span 2; font: 700 24px / 1 var(--font-titre); color: var(--jaune); }
-.rdv-etapes strong { font: 600 max(16.5px, calc(18.5 * var(--v))) / 1.25 var(--font-sans); color: #fff; }
-.rdv-etapes span { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
-main .rdv-essai__bouton { min-height: 56px; padding-inline: 30px; font-size: 16px; }
-.rdv-essai__note { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
 .orienter__essai { background: var(--encre); color: #fff; }
 main .orienter__essai .hk-btn--solid { background: var(--jaune); color: var(--encre); }
 main .orienter__essai .hk-btn--solid:hover { background: #fff; color: var(--encre); }
@@ -1660,8 +1585,7 @@ main .orienter__essai .hk-btn--solid:hover { background: #fff; color: var(--encr
   .essai__faits { grid-template-columns: minmax(0, 1fr); }
   .essai__faits > div, .essai__faits > div + div { grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 14px 0; border-left: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
   .essai__faits > div:last-child { border-bottom: 0; }
-  .rdv-essai { padding: 26px 0 18px; }
-  main .rdv-essai__bouton, main .essai .essai__action .hk-btn { width: 100%; justify-content: center; }
+  main .essai .essai__action .hk-btn { width: 100%; justify-content: center; }
 }
 
 /* Titres de fiche à mot très long (Pressothérapie, Réathlétisation) : la taille baisse pour rester dans la carte */
@@ -1675,3 +1599,127 @@ main .orienter__essai .hk-btn--solid:hover { background: #fff; color: var(--encr
 .e-lecture__appel small { font-size: 13.5px; color: var(--doux); }
 .e-lecture__appel strong { font: 700 calc(34 * var(--v)) / 1 var(--font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .e-lecture__appel:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* ───────── Page Rendez-vous (décembre 2026) ─────────
+   Le titre sur toute la largeur, les trois choix soulignés de jaune comme les métiers des praticiens, puis un seul panneau :
+   la séance d'essai (une photo nue, ses repères à côté), la liste des bilans, ou les praticiens et leurs filtres. */
+.rdv4__titre { padding: calc(98 * var(--v)) calc(62 * var(--v)) 0; font: 700 calc(112 * var(--v)) / 1 var(--font-titre); letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; }
+.rdv4__onglets { display: flex; gap: calc(44 * var(--v)); padding: calc(14 * var(--v)) calc(64 * var(--v)) calc(18 * var(--v)); }
+.rdv4__onglets button { position: relative; padding: 6px 0 9px; border: 0; background: none; color: var(--doux); font: 600 max(22px, calc(27 * var(--v))) / 1.2 var(--font-titre); cursor: pointer; transition: color 0.3s; }
+.rdv4__onglets button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--jaune); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--courbe-sortie); }
+.rdv4__onglets button:hover, .rdv4__onglets button[aria-selected="true"] { color: var(--encre); }
+.rdv4__onglets button[aria-selected="true"]::after { transform: none; }
+
+/* La séance d'essai : la photo n'a ni voile ni texte, les repères se lisent comme la liste des bilans */
+.rdv4-essai { display: grid; grid-template-columns: minmax(0, 1fr) calc(500 * var(--v)); gap: calc(14 * var(--v)); min-height: max(460px, calc(100vh - 306 * var(--v))); min-height: max(460px, calc(100svh - 306 * var(--v))); }
+.rdv4-essai__photo { position: relative; border-radius: var(--r); overflow: hidden; background: #404040; }
+.rdv4-essai__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rdv4-essai__corps { display: flex; flex-direction: column; align-items: flex-start; padding: calc(36 * var(--v)) calc(36 * var(--v)) calc(34 * var(--v)); border-radius: var(--r); background: #fff; }
+.rdv4-essai h2 { font: 600 max(21px, calc(25 * var(--v))) / 1.24 var(--font-titre); text-wrap: pretty; }
+.rdv4-essai dl { align-self: stretch; margin: auto 0 calc(26 * var(--v)); padding-top: calc(22 * var(--v)); }
+.rdv4-essai dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--trait); font-size: max(15px, calc(16 * var(--v))); line-height: 1.4; }
+.rdv4-essai dt { color: var(--doux); }
+.rdv4-essai dd { margin: 0; font-weight: 600; }
+main .rdv4-essai .hk-btn { height: 54px; padding: 0 28px; font-size: 16px; }
+
+.rdv4__contact { margin-top: calc(14 * var(--v)); }
+.rdv4-bloc { padding: calc(54 * var(--v)) calc(40 * var(--v)); border-radius: var(--r); background: #fff; }
+.rdv4-bloc h2 { font: 700 calc(60 * var(--v)) / 0.98 var(--font-titre); letter-spacing: -0.01em; text-transform: uppercase; }
+.rdv3-bloc__tete p a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Praticiens : filtres, portraits, repères de tarif */
+.choix__tete { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: calc(40 * var(--v)); align-items: start; }
+.choix__filtres { display: grid; gap: calc(22 * var(--v)); }
+.choix__metiers { display: flex; flex-wrap: wrap; gap: 6px calc(28 * var(--v)); }
+.choix__metiers button { position: relative; padding: 4px 0 8px; border: 0; background: none; color: var(--doux); font: 600 max(18px, calc(21 * var(--v))) / 1.2 var(--font-titre); cursor: pointer; transition: color 0.3s; }
+.choix__metiers button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--jaune); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--courbe-sortie); }
+.choix__metiers button:hover, .choix__metiers button[aria-pressed="true"] { color: var(--encre); }
+.choix__metiers button[aria-pressed="true"]::after { transform: none; }
+.choix__besoins { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix__besoins button { height: 40px; padding: 0 17px; border: 0; border-radius: 99px; background: var(--creme); color: var(--encre); font: 500 15px / 1 var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color 0.3s, color 0.3s; }
+.choix__besoins button:hover { background: #E4E5DF; }
+.choix__besoins button[aria-pressed="true"] { background: var(--encre); color: #fff; }
+.choix__compte { margin: calc(44 * var(--v)) 0 16px; font-size: 15px; color: var(--doux); font-variant-numeric: tabular-nums; }
+.choix__liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(44 * var(--v)) calc(16 * var(--v)); list-style: none; margin: 0; padding: 0; }
+.choix__carte { position: relative; display: grid; grid-template-rows: auto 1fr auto; }
+.choix__portrait { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #E4E5DF; font: 600 54px / 1 var(--font-titre); }
+.choix__portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.choix__corps { padding: 16px 4px 14px; }
+.choix__corps h3 { font: 600 max(20px, calc(23 * var(--v))) / 1.15 var(--font-titre); }
+.choix__fonction { margin-top: 5px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.choix__specialites { margin-top: 3px; font-size: 15px; line-height: 1.4; color: var(--doux); }
+.choix__lien { justify-self: start; display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 18px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.3); color: var(--encre); font: 600 15px / 1 var(--font-sans); text-decoration: none; transition: background-color 0.3s, box-shadow 0.3s; }
+.choix__lien::after { content: ""; position: absolute; inset: 0; border-radius: 22px; } /* toute la carte ouvre l'agenda */
+.choix__lien svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.choix__carte:hover .choix__lien { background: var(--jaune); box-shadow: none; }
+.choix__lien:focus-visible { outline: none; }
+.choix__lien:focus-visible::after { outline: 2px solid var(--encre); outline-offset: 4px; }
+.choix__notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px calc(16 * var(--v)); list-style: none; margin: calc(50 * var(--v)) 0 0; padding: calc(26 * var(--v)) 0 0; border-top: 1px solid var(--trait); }
+.choix__notes li { display: grid; gap: 4px; align-content: start; justify-items: start; padding-right: 14px; font-size: 15px; line-height: 1.45; color: var(--doux); }
+.choix__notes strong { font-weight: 600; color: var(--encre); }
+.choix__notes a { margin-top: 2px; color: var(--encre); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Le numéro du centre n'est écrit qu'une fois sur cette page, dans « Une autre demande » : le pied de page ne le répète pas,
+   ni le bouton qui ramènerait ici. */
+.page:has(.rdv4__titre) .pied2__cta, .page:has(.rdv4__titre) .pied2 address :is(a[href^="tel:"], a[href^="tel:"] + br) { display: none; }
+
+@media (max-width: 1023px) {
+  .rdv4__titre { padding: 92px 18px 0; font-size: min(12vw, 88px); line-height: 0.96; white-space: normal; }
+  .rdv4__titre span { display: block; white-space: nowrap; }
+  .rdv4__onglets { justify-content: space-between; gap: 12px; max-width: 460px; padding: 18px 18px 16px; }
+  .rdv4__onglets button { padding: 9px 0 10px; font-size: min(5vw, 21px); white-space: nowrap; }
+  .rdv4__contact { margin-top: 8px; }
+  .rdv4-essai { grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 0; }
+  .rdv4-essai__photo { aspect-ratio: 3 / 2; border-radius: 22px; }
+  .rdv4-essai__corps { padding: 24px 18px 18px; border-radius: 22px; }
+  .rdv4-essai h2 { font-size: 21px; }
+  .rdv4-essai dl { order: 2; margin: 14px 0 0; padding: 0; }
+  .rdv4-essai dl div { grid-template-columns: 104px minmax(0, 1fr); }
+  .rdv4-essai dl div:last-child { border-bottom: 0; }
+  main .rdv4-essai .hk-btn { align-self: stretch; margin-top: 18px; }
+  .rdv4-bloc { padding: 34px 18px 30px; border-radius: 22px; }
+  .rdv4-bloc h2 { font-size: min(10vw, 44px); }
+
+  /* Filtres : deux lignes qui défilent au doigt, bord à bord */
+  .choix__tete { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .choix__filtres { gap: 14px; min-width: 0; }
+  .choix__metiers, .choix__besoins { flex-wrap: nowrap; margin: 0 -18px; padding: 0 18px; overflow-x: auto; scrollbar-width: none; }
+  .choix__metiers::-webkit-scrollbar, .choix__besoins::-webkit-scrollbar { display: none; }
+  .choix__metiers { gap: 22px; }
+  .choix__metiers button { flex: none; padding: 10px 0 11px; font-size: 18px; white-space: nowrap; }
+  .choix__besoins button { flex: none; height: 44px; }
+  .choix__compte { margin: 20px 0 4px; }
+
+  /* Une ligne par praticien : toute la ligne ouvre l'agenda, sans bouton répété */
+  .choix__liste { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .choix__carte { grid-template-columns: 68px minmax(0, 1fr) 24px; grid-template-rows: auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+  .choix__portrait { aspect-ratio: 1; border-radius: 16px; font-size: 24px; }
+  .choix__corps { padding: 0; min-width: 0; }
+  .choix__corps h3 { font-size: 19px; }
+  .choix__fonction { margin-top: 2px; font-weight: 400; }
+  .choix__specialites { margin-top: 1px; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .choix__lien, .choix__carte:hover .choix__lien { justify-self: end; height: auto; padding: 0; background: none; box-shadow: none; }
+  .choix__outil { display: none; }
+  .choix__lien svg { width: 18px; height: 18px; }
+  .choix__lien::after { border-radius: 0; }
+  .choix__notes { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 26px; padding-top: 4px; border-top: 0; }
+
+  /* Bilans : même principe, la ligne entière ouvre l'agenda (l'agencement de cette liste sera repris plus tard) */
+  main .rdv4-bilans .liste__item { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 17px 0; }
+  main .rdv4-bilans .liste__nom { font-size: 18px; }
+  main .rdv4-bilans .liste__prix { font-size: 19px; }
+  main .rdv4-bilans .liste__fin { flex-wrap: nowrap; gap: 12px; }
+  main .rdv4-bilans .hk-btn, main .rdv4-bilans .hk-btn:hover { position: static; width: 18px; height: 18px; padding: 0; background: none; color: var(--encre); transform: none; }
+  main .rdv4-bilans .hk-btn::after { content: ""; position: absolute; inset: 0; }
+  main .rdv4-bilans .hk-btn::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; -webkit-mask: var(--picto) center / contain no-repeat; mask: var(--picto) center / contain no-repeat; --picto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M4 12 12 4M5 4h7v7'/%3E%3C/svg%3E"); }
+  main .rdv4-bilans .hk-btn[href^="tel:"]::before { --picto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3.2 2.6h2.4l1.2 3-1.5 1.1a8 8 0 0 0 4 4l1.1-1.5 3 1.2v2.4c0 .5-.4.9-.9.9A10.2 10.2 0 0 1 2.3 3.5c0-.5.4-.9.9-.9Z'/%3E%3C/svg%3E"); }
+  main .rdv4-bilans .hk-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ───────── Barre du téléphone : seulement quand elle sert ─────────
+   Rangée par défaut, elle revient quand on remonte et ne double jamais un bouton de réservation visible (BarreMobile.tsx). */
+.barre-mobile { transform: translateY(110%); visibility: hidden; transition: transform 0.45s var(--courbe-sortie), visibility 0s 0.45s; }
+.barre-mobile.is-visible { transform: none; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .barre-mobile, .rdv4__onglets button::after, .choix__metiers button::after { transition: none; }
+}

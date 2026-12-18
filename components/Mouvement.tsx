@@ -41,7 +41,7 @@ export function Mouvement() {
     const delais: number[] = [];
 
     /* 1. Haut de page : après le rideau d'entrée s'il est là */
-    const hero = racine.querySelector<HTMLElement>('.a-hero, .e-hero, .e-contact, .rdv2__tete');
+    const hero = racine.querySelector<HTMLElement>('.a-hero, .e-hero, .e-contact, .rdv4__titre');
     const lancer = () => {
       if (!hero) return;
       hero.classList.add('pret', 'libre');

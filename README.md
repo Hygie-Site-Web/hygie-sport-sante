@@ -68,7 +68,7 @@ Le site n'a **aucun formulaire** et n'envoie **aucun e-mail ni SMS**. Chaque bou
 | Praticiens de santé | Leur propre agenda : Doctolib, Calendly ou téléphone (`content/praticiens.ts`) |
 | Contact, entreprises, clubs | Téléphone et lien e-mail (`components/Joindre.tsx`), qui ouvre la messagerie du visiteur |
 
-La page `/rendez-vous` propose trois onglets, un seul ouvert à la fois (`components/Reservation.tsx`) : Séance d'essai (ouvert par défaut), Bilans, Praticiens ; puis les coordonnées. `npm run controle` signale toute page qui contiendrait un formulaire, un appel à `/api/` ou un ancien lien `?motif=` / `?objet=`.
+La page `/rendez-vous` porte le titre sur toute la largeur, puis trois onglets (`components/Reservation.tsx`) : Séance d'essai (ouvert par défaut), Bilans, Praticiens, un seul panneau ouvert à la fois. La séance d'essai montre une photo sans texte ni voile et, à côté, ses repères et le lien Moovexis. Les praticiens se filtrent par métier et par spécialité (`components/ChoixPraticien.tsx`) ; les libellés de spécialité sont dans `besoins` (`content/praticiens.ts`). Le numéro du centre n'est écrit qu'une fois sur cette page, dans « Une autre demande » : le pied de page l'y masque. `npm run controle` signale toute page qui contiendrait un formulaire, un appel à `/api/` ou un ancien lien `?motif=` / `?objet=`.
 
 ## Variables d'environnement
 
@@ -111,7 +111,7 @@ Les onglets de `/rendez-vous` s'ouvrent par l'ancre de l'adresse : `#essai`, `#b
 
 **Logo.** `LogoNet.tsx` (un tracé par lettre) dans l'en-tête et le pied de page ; `LogoTrace.tsx` seulement pour l'écran d'entrée.
 
-**Téléphone.** Sur téléphone, l'index des soins devient une liste simple, les fiches de bilans et la navigation du pied de page se replient (`ui/Repli.tsx`, `bilans/RepliBilans.tsx`), et une barre fixe en bas propose rendez-vous et appel (`BarreMobile.tsx`).
+**Téléphone.** Sur téléphone, l'index des soins devient une liste simple, les fiches de bilans et la navigation du pied de page se replient (`ui/Repli.tsx`, `bilans/RepliBilans.tsx`), et une barre en bas propose rendez-vous et appel (`BarreMobile.tsx`). Cette barre n'est pas permanente : elle revient quand on remonte, après le premier écran, et se range dès qu'un bouton de réservation est déjà visible. Sur `/rendez-vous`, elle n'existe pas et les listes (bilans, praticiens) n'ont pas de bouton répété : la ligne entière est le lien.
 
 **Référencement.** Titre, description et adresse canonique sur chaque page, `sitemap.xml`, `robots.txt`, image de partage, données structurées (centre, fil d'Ariane, questions fréquentes, articles). Les anciennes adresses Wix redirigent en 308 vers les nouvelles (`next.config.ts` lit `content/redirections.ts`, y compris les variantes accentuées).
 

@@ -20,9 +20,6 @@ export function Preuves({ preuves }: { preuves: Preuve[] }) {
 
   return (
     <>
-      <div className="a-confiance__marque" aria-hidden="true">
-        0{n + 1}
-      </div>
       <p className="a-dire" aria-live="polite">
         {mots(`${p.titre}.`, true)}
         {mots(p.texte, false)}

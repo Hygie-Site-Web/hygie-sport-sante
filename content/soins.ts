@@ -362,7 +362,7 @@ export const soins: Soin[] = [
     chapo:
       'Une à trois séances individuelles par semaine avec un préparateur physique, construites à partir de votre bilan. Votre première séance d’une heure est offerte.',
     action: versEssai,
-    photo: 'coachPompes',
+    photo: 'coachBarre',
     seo: {
       title: 'Coaching sportif individuel à Avon, dès 140 € par mois',
       description:

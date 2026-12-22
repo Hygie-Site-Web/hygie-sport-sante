@@ -31,6 +31,8 @@ const suiteParDefaut: Suite = {
 /* Page d'un pôle (Santé, Sport, Récupération) ou de tous les soins, dans la langue de l'accueil :
    la carte photo en haut de page, puis la scène des soins (pile de cartes pour un pôle, une piste par pôle pour tous les soins),
    le complément éventuel, et le bandeau « et ensuite » avec la prise de rendez-vous. */
+const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 export function PolePage({
   titre,
   chapo,
@@ -101,7 +103,7 @@ export function PolePage({
                   {reste.length ? (
                     <>
                       <b>{tete}</b>
-                      <span>{reste.join(' : ')}</span>
+                      <span>{majuscule(reste.join(' : '))}</span>
                     </>
                   ) : (
                     <span>{item}</span>

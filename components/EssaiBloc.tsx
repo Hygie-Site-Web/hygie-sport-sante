@@ -1,43 +1,29 @@
+import { PhotoImg } from '@/components/Photo';
 import { Button } from '@/components/ui/Button';
-import { site } from '@/content/site';
+import { photos } from '@/content/images';
 import { LIEN_ESSAI } from '@/content/valeurs';
 
-/* La séance d'essai, en bloc à part sur les pages de sport : elle vient après le sujet de la page, comme la suite du récit.
-   Ce qu'elle contient (validé par Hygie) : une heure, offerte et sans engagement, pour faire connaissance,
-   parler de vos objectifs et tester la méthode. Réservation sur Moovexis : le site n'envoie rien lui-même. */
+/* La séance d'essai, sur l'accueil et à la fin des fiches de sport, après le sujet de la page.
+   Une photo sans rien dessus et, à côté, un panneau jaune : une phrase, un texte, un bouton. Rien d'autre.
+   Contenu validé par Hygie : une heure, offerte et sans engagement, pour faire connaissance, parler de vos objectifs
+   et tester la méthode. Réservation sur Moovexis : le site n'envoie rien lui-même. */
+const CONTENU = 'Une heure, offerte et sans engagement, pour faire connaissance, parler de vos objectifs et tester la méthode.';
 
-export const FAITS_ESSAI = [
-  { fort: 'Une heure', detail: 'au centre, à Avon' },
-  { fort: 'Offerte', detail: 'et sans engagement' },
-  { fort: 'En ligne', detail: 'vous choisissez votre créneau' },
-];
-
-export const CONTENU_ESSAI = 'Une heure pour faire connaissance, parler de vos objectifs et tester la méthode.';
-
-export function EssaiBloc({ titre, texte, id = 'seance-essai' }: { titre: string; texte: string; id?: string }) {
+export function EssaiBloc({ titre, texte }: { titre: string; texte?: string }) {
   return (
-    <section className="essai" aria-labelledby={id} id="essai">
-      <p className="essai__sur">La séance d’essai</p>
-      <h2 id={id} className="essai__titre">
-        {titre}
-      </h2>
-      <p className="essai__texte">{texte}</p>
-      <div className="essai__faits">
-        {FAITS_ESSAI.map((f) => (
-          <div key={f.fort}>
-            <strong>{f.fort}</strong>
-            <span>{f.detail}</span>
-          </div>
-        ))}
+    <section className="essai" aria-labelledby="titre-essai" id="essai">
+      <div className="essai__photo">
+        <PhotoImg photo={photos.essaiEchange} sizes="(max-width: 1023px) 96vw, 58vw" />
       </div>
-      <p className="essai__contenu">{CONTENU_ESSAI}</p>
-      <div className="essai__action">
-        <Button href={LIEN_ESSAI} variant="jaune">
-          Réserver ma séance d’essai
-        </Button>
-        <a className="essai__tel" href={site.telephone.lien}>
-          ou appelez le {site.telephone.affichage}
-        </a>
+      <div className="essai__panneau">
+        <h2 id="titre-essai">{titre}</h2>
+        <div>
+          {texte ? <p>{texte}</p> : null}
+          <p>{CONTENU}</p>
+          <Button href={LIEN_ESSAI} variant="solid">
+            Réserver ma séance d’essai
+          </Button>
+        </div>
       </div>
     </section>
   );

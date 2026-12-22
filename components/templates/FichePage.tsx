@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Blocks } from '../Blocks';
+import { EssaiBloc } from '../EssaiBloc';
 import { JsonLd } from '../JsonLd';
 import { Button } from '../ui/Button';
 import { Entete } from '../scenes/Entete';
@@ -9,8 +10,9 @@ import { cheminSoin, poles, soinParChemin, type Soin } from '@/content/soins';
 import { site } from '@/content/site';
 
 /* Fiche d'un soin ou d'un bilan : la carte photo en haut de page, avec le seul titre (la page explique tout le reste),
-   puis la lecture sur deux colonnes : à gauche, un repère qui reste à l'écran (le pôle, le nom, l'essentiel, l'action) ; à droite, le texte.
+   puis la lecture sur deux colonnes : à gauche, un repère qui reste à l'écran (l'essentiel et l'action ; le nom est déjà sur la photo) ; à droite, le texte.
    Action du repère : si elle consiste à appeler, le numéro seul ; sinon le lien de réservation et, dessous, le numéro.
+   Fiches de sport : la séance d'essai, sur toute la largeur, après la lecture.
    En bas, les soins proches en grandes lignes. */
 export function FichePage({ soin }: { soin: Soin }) {
   const pole = poles[soin.pole];
@@ -18,6 +20,7 @@ export function FichePage({ soin }: { soin: Soin }) {
   const proches = soin.proches.map(soinParChemin).filter((s): s is Soin => Boolean(s));
   const url = `${site.url}${cheminSoin(soin)}`;
   const appelSeul = soin.action.href.startsWith('tel:');
+  const essai = soin.corps.find((b) => b.t === 'essai');
   const questions = soin.corps.flatMap((b) => (b.t === 'faq' ? b.items : []));
 
   return (
@@ -38,8 +41,6 @@ export function FichePage({ soin }: { soin: Soin }) {
       <div className="e-lecture">
         <aside className="e-lecture__repere obs" aria-label="L’essentiel">
           <div className="monte">
-            <p className="e-lecture__sur">{pole.etiquette}</p>
-            <p className="e-lecture__nom">{soin.nom}</p>
             <p className="e-lecture__cle">{soin.carte.meta}</p>
             {appelSeul ? (
               <a className="e-lecture__appel" href={site.telephone.lien}>
@@ -62,6 +63,8 @@ export function FichePage({ soin }: { soin: Soin }) {
           <Blocks blocs={soin.corps} />
         </article>
       </div>
+
+      {essai?.t === 'essai' ? <EssaiBloc titre={essai.titre} texte={essai.texte} /> : null}
 
       {proches.length ? (
         <section className="e-proches" aria-labelledby="soins-proches">

@@ -122,7 +122,7 @@ export default function EntreprisesPage() {
         id="titre-entreprises"
         titre="Prévenir les TMS de vos équipes, mesure à l’appui"
         titreCourt="Prévenir les TMS de vos équipes"
-        photo={photos.coachEcoute}
+        photo={photos.preventionPoignet}
         chapo={
           <>
             Hygie Sport Santé &amp; Performance réalise dans vos locaux des bilans biomécaniques individuels et vous remet un plan de prévention documenté,

@@ -142,7 +142,7 @@ export function Mouvement() {
           const d = i - p.cc;
           const st = c.style;
           if (d >= 0) {
-            st.setProperty('--ty', (d * 124).toFixed(2));
+            st.setProperty('--ty', (d * 190).toFixed(2)); // la carte suivante attend hors de l'écran : elle ne couvre pas les noms des soins
             st.setProperty('--rot', (8 + d * 16).toFixed(2));
             st.setProperty('--sc', '1');
             st.setProperty('--op', '1');

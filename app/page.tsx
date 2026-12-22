@@ -2,14 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { Preuves } from '@/components/accueil/Preuves';
+import { EssaiBloc } from '@/components/EssaiBloc';
 import { Joindre } from '@/components/Joindre';
 import { JsonLd } from '@/components/JsonLd';
 import { PhotoImg } from '@/components/Photo';
 import { FlechesRail } from '@/components/scenes/Scenes';
+import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
 
 import { athletes } from '@/content/athletes';
 import { imagePartage, photos, type PhotoKey } from '@/content/images';
+import { actionPrincipale } from '@/content/navigation';
 import { articlesTries, categories, dateLongue } from '@/content/journal';
 import { praticiensAffiches } from '@/content/praticiens';
 import { site } from '@/content/site';
@@ -129,9 +132,12 @@ export default function Accueil() {
         <div className="a-hero__photo">
           <PhotoImg photo={photos.coureuse} preload quality={85} sizes="100vw" />
         </div>
-        <p className="a-hero__accroche monte" style={n(6)}>
-          {site.accroche}
-        </p>
+        <div className="a-hero__accroche">
+          <p>{site.accroche}</p>
+          <Button href={actionPrincipale.href} variant="jaune">
+            {actionPrincipale.label}
+          </Button>
+        </div>
         <Link className="a-hero__chiffre" href="/rendez-vous#praticiens" aria-label={`${nbPraticiens} praticiens sous le même toit : voir l’équipe`}>
           <div>
             <strong>
@@ -227,7 +233,10 @@ export default function Accueil() {
         </ul>
       </section>
 
-      {/* 3. Bilans : scène fixe, les cartes défilent avec la page */}
+      {/* 3. La séance d'essai : la porte d'entrée du centre, après la présentation des pôles */}
+      <EssaiBloc titre="Votre première séance de sport est offerte" />
+
+      {/* 4. Bilans : scène fixe, les cartes défilent avec la page */}
       <section className="a-bilans" id="bilans" aria-labelledby="titre-bilans">
         <div className="a-bilans__fixe">
           <div className="a-bilans__carte obs">
@@ -274,7 +283,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 4. Johan Pereira */}
+      {/* 5. Johan Pereira */}
       <section className="a-johan obs" aria-labelledby="titre-johan">
         <div className="a-johan__photo">
           <PhotoImg photo={photos.johanPereira} sizes="(max-width: 1023px) 92vw, 48vw" />
@@ -327,7 +336,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 5. Ils nous font confiance */}
+      {/* 6. Ils nous font confiance */}
       <section className="a-confiance obs" id="confiance" aria-labelledby="titre-confiance">
         <h2 id="titre-confiance">Ils nous font confiance</h2>
         <Preuves preuves={preuves} />
@@ -351,7 +360,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 6. Journal */}
+      {/* 7. Journal */}
       <section className="a-journal obs" aria-labelledby="titre-journal">
         <div className="a-journal__tete">
           <h2 id="titre-journal">
@@ -384,7 +393,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 7. Entreprises */}
+      {/* 8. Entreprises */}
       <section className="a-pro obs" id="entreprises" aria-labelledby="titre-pro">
         <div>
           <h2 id="titre-pro">

@@ -95,6 +95,17 @@ export function Footer() {
             </Link>
           ))}
         </span>
+        <div className="pied2__credit">
+          <p>
+            Site fait par
+            <img src="/marque/forni-signe.svg" alt="" width={18} height={24} fetchPriority="low" />
+            Sacha Forni
+          </p>
+          <a href="https://www.instagram.com/forni.studio/" target="_blank" rel="noopener noreferrer" aria-label="forni.studio sur Instagram (nouvel onglet)">
+            <IconeReseau reseau="instagram" taille={18} />
+            <img src="/marque/forni-studio.svg" alt="" width={109} height={16} fetchPriority="low" />
+          </a>
+        </div>
       </div>
     </footer>
   );

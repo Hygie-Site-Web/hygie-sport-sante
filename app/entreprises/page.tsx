@@ -1,13 +1,8 @@
 import { Entete } from '@/components/scenes/Entete';
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { PhotoImg } from '@/components/Photo';
 import { Button } from '@/components/ui/Button';
-import { Cell, Row } from '@/components/ui/Row';
-import { Section } from '@/components/ui/Section';
-import { Reveal } from '@/components/ui/Primitives';
-import { Mots } from '@/components/ui/Mots';
 import { photos } from '@/content/images';
 import { site } from '@/content/site';
 
@@ -141,255 +136,188 @@ export default function EntreprisesPage() {
         </Button>
       </Entete>
 
-      {/* 2. Le constat */}
-      <Section titre="Le constat" titreId="titre-constat" sousTitre="Comprendre les signaux faibles" aere>
-        <Reveal as="h3" className="titre-bloc">
-          Les TMS ne préviennent pas avant de s’installer
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          Les troubles musculo-squelettiques restent la première cause de maladie professionnelle en France. Ils s’installent lentement : une posture compensée,
-          un déséquilibre, une raideur qu’on ne remarque plus… jusqu’à la douleur, puis l’arrêt.
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          Que vos collaborateurs portent des charges sur un chantier ou restent assis huit heures devant un écran, le risque existe. La sédentarité, elle aussi,
-          fragilise le dos, les épaules et l’équilibre.
-        </Reveal>
-        <Reveal as="p" className="chapo texte-colonne">
-          <span style={{ color: 'var(--bleu-fonce)' }}>
-            La bonne nouvelle : ces signaux faibles se mesurent. Et ce qui se mesure se corrige, bien avant la douleur.
-          </span>
-        </Reveal>
-      </Section>
+      {/* 2. Le constat : une affirmation, puis son explication */}
+      <section className="f-bloc f-nu f-constat" aria-labelledby="titre-constat">
+        <h2 id="titre-constat">Les TMS ne préviennent pas avant de s’installer</h2>
+        <div>
+          <p>
+            Les troubles musculo-squelettiques restent la première cause de maladie professionnelle en France. Ils s’installent lentement : une posture
+            compensée, un déséquilibre, une raideur qu’on ne remarque plus… jusqu’à la douleur, puis l’arrêt.
+          </p>
+          <p>
+            Que vos collaborateurs portent des charges sur un chantier ou restent assis huit heures devant un écran, le risque existe. La sédentarité, elle
+            aussi, fragilise le dos, les épaules et l’équilibre.
+          </p>
+          <p className="f-constat__fin">La bonne nouvelle : ces signaux faibles se mesurent. Et ce qui se mesure se corrige, bien avant la douleur.</p>
+        </div>
+      </section>
 
-      {/* 3. Notre approche */}
-      <Section
-        titre="Notre approche"
-        titreId="titre-approche"
-        sousTitre="Objectiver plutôt que déclarer"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.coachSquat} sizes="(max-width: 1023px) 92vw, 46vw" />}
-        aere
-      >
-        <Reveal as="h3" className="titre-bloc">
-          Des mesures objectives en plus du questionnaire
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          La plupart des démarches QVCT reposent sur du déclaratif. Nous allons plus loin : chaque salarié passe une courte batterie de tests sur plateforme de
-          force, qui mesure avec précision son équilibre, sa posture, sa force de préhension et ses compensations musculaires.
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          Nous croisons ensuite ces mesures avec les douleurs déclarées et le mode de vie (activité physique, poste de travail). Une gêne déclarée qui se
-          retrouve dans la mesure pèse davantage dans le profil de prévention : le résultat est fiable, et chaque salarié comprend d’où vient son profil.
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          <strong>Nous intervenons directement sur site, sans perturber l’organisation de vos équipes.</strong>
-        </Reveal>
-      </Section>
+      {/* 3. Notre approche : la mesure, en grand */}
+      <section className="f-duo f-blanc" aria-labelledby="titre-approche">
+        <div className="f-duo__photo">
+          <PhotoImg photo={photos.plateforme} sizes="(max-width: 1023px) 96vw, 42vw" />
+        </div>
+        <div className="f-duo__texte">
+          <h2 id="titre-approche">Notre approche</h2>
+          <h3>Des mesures objectives en plus du questionnaire</h3>
+          <p>
+            La plupart des démarches QVCT reposent sur du déclaratif. Nous allons plus loin : chaque salarié passe une courte batterie de tests sur plateforme
+            de force, qui mesure avec précision son équilibre, sa posture, sa force de préhension et ses compensations musculaires.
+          </p>
+          <p>
+            Nous croisons ensuite ces mesures avec les douleurs déclarées et le mode de vie (activité physique, poste de travail). Une gêne déclarée qui se
+            retrouve dans la mesure pèse davantage dans le profil de prévention : le résultat est fiable, et chaque salarié comprend d’où vient son profil.
+          </p>
+          <p>
+            <strong>Nous intervenons directement sur site, sans perturber l’organisation de vos équipes.</strong>
+          </p>
+        </div>
+      </section>
 
-      {/* 4. Le déroulé (CORRIGÉ : wrapper div pour éviter la colonne écrasée) */}
-      <Section id="deroule" titre="Le déroulé" titreId="titre-deroule" sousTitre="Une intervention en trois temps" aere>
-        <ol className="mesures">
-          {etapes.map((e, i) => (
-            <li className="mesures__item" key={e.titre}>
-              <span className="mesures__numero" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 className="titre-liste">{e.titre}</h3>
-                <p className="courant">{e.texte}</p>
-              </div>
+      {/* 4. Le déroulé, en trois colonnes */}
+      <section className="f-bloc f-nu f-etapes" id="deroule" aria-labelledby="titre-deroule">
+        <h2 id="titre-deroule">Le déroulé</h2>
+        <ol>
+          {etapes.map((e) => (
+            <li key={e.titre}>
+              <h3>{e.titre}</h3>
+              <p>{e.texte}</p>
             </li>
           ))}
         </ol>
-      </Section>
+      </section>
 
-      {/* 5. Ce que vous recevez */}
-      <Section titre="Ce que vous recevez" titreId="titre-recevez" sousTitre="Des livrables concrets pour chacun" aere>
-        <Reveal as="h3" className="titre-bloc">
-          Un résultat concret, pour chacun et pour l’entreprise
-        </Reveal>
-        <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
-          {/* Carte 1 : Pour chaque salarié */}
-          <div className="hk-card" style={{ padding: '32px 28px' }}>
-            <p className="carte-pour">Pour chaque salarié</p>
-            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
-              Profil de prévention individuel
-            </h3>
-            <ul className="puces courant" style={{ marginTop: '16px' }}>
-              <li>Un indice de risque TMS et un indice de sédentarité, notés de 1 à 10</li>
-              <li>Les explications de ce qui fait monter son score</li>
-              <li>Ses douleurs traduites en langage clair, zone par zone</li>
-              <li>Un programme personnalisé d’exercices illustrés : renforcement et étirements</li>
-            </ul>
+      {/* 5. Ce que vous recevez : un document pour le salarié, un pour la direction */}
+      <section className="f-recevez" aria-labelledby="titre-recevez">
+        <div className="f-bloc f-blanc f-recevez__tete">
+          <h2 id="titre-recevez">Ce que vous recevez</h2>
+          <h3>Un résultat concret, pour chacun et pour l’entreprise</h3>
+        </div>
+        <div className="f-bloc f-blanc">
+          <h3>Profil de prévention individuel</h3>
+          <p className="f-recevez__pour">Pour chaque salarié</p>
+          <ul>
+            <li>Un indice de risque TMS et un indice de sédentarité, notés de 1 à 10</li>
+            <li>Les explications de ce qui fait monter son score</li>
+            <li>Ses douleurs traduites en langage clair, zone par zone</li>
+            <li>Un programme personnalisé d’exercices illustrés : renforcement et étirements</li>
+          </ul>
+        </div>
+        <div className="f-bloc f-encre">
+          <h3>Rapport &amp; plan d’actions collectif</h3>
+          <p className="f-recevez__pour">Pour la direction et les RH</p>
+          <ul>
+            <li>Une synthèse collective anonymisée, jamais de résultat nominatif</li>
+            <li>Des priorités de prévention par grandes familles de postes</li>
+            <li>Des fiches d’exercices illustrées, prêtes à diffuser</li>
+            <li>Un plan d’actions daté, à intégrer à votre document unique (DUERP)</li>
+            <li>La traçabilité de votre démarche : ce qui a été mesuré, proposé et mis en place</li>
+          </ul>
+        </div>
+        <div className="f-bloc f-blanc f-exemples">
+          <div>
+            <h3>Voyez par vous-même</h3>
+            <p>Deux documents réels, anonymisés, issus d’une campagne en entreprise sur des postes de bureau.</p>
           </div>
-
-          {/* Carte 2 : Pour la direction et les RH */}
-          <div className="hk-card" style={{ padding: '32px 28px' }}>
-            <p className="carte-pour">Pour la direction et les RH</p>
-            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
-              Rapport &amp; plan d’actions collectif
-            </h3>
-            <ul className="puces courant" style={{ marginTop: '16px' }}>
-              <li>Une synthèse collective anonymisée, jamais de résultat nominatif</li>
-              <li>Des priorités de prévention par grandes familles de postes</li>
-              <li>Des fiches d’exercices illustrées, prêtes à diffuser</li>
-              <li>Un plan d’actions daté, à intégrer à votre document unique (DUERP)</li>
-              <li>La traçabilité de votre démarche : ce qui a été mesuré, proposé et mis en place</li>
-            </ul>
+          <div>
+            <Button href="/documents/Prevexis_bilan_exemple_anonymise.pdf" variant="contour">
+              Exemple de bilan individuel (PDF, 8 pages)
+            </Button>
+            <p>Ce que reçoit chaque salarié : profil de prévention, mesures, analyse du squat, programme d’exercices illustré.</p>
+          </div>
+          <div>
+            <Button href="/documents/Prevexis_rapport_entreprise_exemple_anonymise.pdf" variant="contour">
+              Exemple de rapport entreprise (PDF, 9 pages)
+            </Button>
+            <p>Ce que reçoit la direction : synthèse collective anonymisée, priorités de prévention et préconisations.</p>
           </div>
         </div>
+      </section>
 
-        {/* Bloc exemples — deux boutons de téléchargement */}
-        <div
-          className="exemples"
-          style={{
-            marginTop: 'calc(32 * var(--u))',
-            padding: '32px',
-            background: 'var(--creme)',
-            borderRadius: 'var(--rayon)',
-            border: '1px solid var(--filet-doux)',
-          }}
-        >
-          <h3 className="titre-section" style={{ fontSize: 'calc(24 * var(--u))' }}>
-            Voyez par vous-même
-          </h3>
-          <p className="courant" style={{ marginTop: '8px', maxWidth: '64ch' }}>
-            Deux documents réels, anonymisés, issus d’une campagne en entreprise sur des postes de bureau.
+      {/* 5 bis. Pour la direction RH : l'argument à gauche, quatre points en grille */}
+      <section className="f-bloc f-nu f-rh" aria-labelledby="titre-rh">
+        <div>
+          <h2 id="titre-rh">Pour la direction RH</h2>
+          <h3>Mesurer, c’est pouvoir démontrer que vous agissez</h3>
+          <p>
+            L’employeur a déjà l’obligation d’évaluer les risques professionnels et de les consigner dans le document unique. Ne pas mesurer ne fait pas
+            disparaître un risque : cela prive seulement l’entreprise de la preuve qu’elle l’a pris en charge.
           </p>
-
-          <div className="hk-grid" style={{ marginTop: '20px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <Button href="/documents/Prevexis_bilan_exemple_anonymise.pdf" variant="contour">
-                Exemple de bilan individuel (PDF, 8 pages)
-              </Button>
-              <p className="prose-note" style={{ margin: 0 }}>
-                Ce que reçoit chaque salarié : profil de prévention, mesures, analyse du squat, programme d’exercices illustré.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <Button href="/documents/Prevexis_rapport_entreprise_exemple_anonymise.pdf" variant="contour">
-                Exemple de rapport entreprise (PDF, 9 pages)
-              </Button>
-              <p className="prose-note" style={{ margin: 0 }}>
-                Ce que reçoit la direction : synthèse collective anonymisée, priorités de prévention et préconisations.
-              </p>
-            </div>
-          </div>
+          <p>
+            <strong>Notre démarche est conçue pour sécuriser l’employeur :</strong>
+          </p>
         </div>
-      </Section>
-
-      {/* 5 bis. Pour la direction RH */}
-      <Section titre="Pour la direction RH" titreId="titre-rh" sousTitre="Sécurité juridique et obligations DUERP" aere>
-        <Reveal as="h3" className="titre-bloc">
-          Mesurer, c’est pouvoir démontrer que vous agissez
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          L’employeur a déjà l’obligation d’évaluer les risques professionnels et de les consigner dans le document unique. Ne pas mesurer ne fait pas
-          disparaître un risque : cela prive seulement l’entreprise de la preuve qu’elle l’a pris en charge.
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
-          <strong>Notre démarche est conçue pour sécuriser l’employeur :</strong>
-        </Reveal>
-
-        <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
+        <ul>
           {pointsSecurisation.map((pt) => (
-            <div key={pt.titre} className="hk-card" style={{ padding: '24px' }}>
-              <h3 className="titre-bloc" style={{ fontSize: 'calc(18 * var(--u))', color: 'var(--bleu-fonce)' }}>
-                {pt.titre}
-              </h3>
-              <p className="courant" style={{ marginTop: '8px' }}>
-                {pt.texte}
-              </p>
-            </div>
+            <li key={pt.titre}>
+              <h4>{pt.titre}</h4>
+              <p>{pt.texte}</p>
+            </li>
           ))}
-        </div>
-      </Section>
+        </ul>
+      </section>
 
-      {/* 6. La technologie */}
-      <Section
-        titre="La technologie"
-        titreId="titre-technologie"
-        sousTitre="Mesure scientifique de pointe"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.coachTablette} sizes="(max-width: 1023px) 92vw, 46vw" />}
-        aere
-      >
-        <Reveal as="h3" className="titre-bloc">
-          La précision du laboratoire, directement dans vos locaux
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
+      {/* 6. La technologie : du texte seul, en grand */}
+      <section className="f-bloc f-blanc f-techno" aria-labelledby="titre-technologie">
+        <div>
+          <h2 id="titre-technologie">La technologie</h2>
+          <h3>La précision du laboratoire, directement dans vos locaux</h3>
+        </div>
+        <p>
           Nos bilans s’appuient sur les plateformes de force KINVENT, utilisées en kinésithérapie et en préparation physique de haut niveau. Elles mesurent au
           millimètre les déplacements du centre de pression, les asymétries et la force produite.
-        </Reveal>
-        <Reveal as="p" className="courant texte-colonne">
+        </p>
+        <p>
           Toutes les données sont analysées par Prevexis, notre plateforme développée en interne. Elle calcule les indices de risque à partir de références
           scientifiques, génère les bilans individuels et produit le rapport entreprise. Résultat : des conclusions homogènes d’un salarié à l’autre et d’un
           site à l’autre.
-        </Reveal>
-      </Section>
+        </p>
+      </section>
 
-      {/* 7. Nos engagements */}
-      <Section titre="Nos engagements" titreId="titre-engagements" ton="encre" sousTitre="Déontologie & sérénité" aere>
-        <Reveal as="h3" className="titre-bloc">
-          Une démarche de prévention, en toute confiance
-        </Reveal>
-
-        <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
+      {/* 7. Nos engagements : le titre à gauche, quatre lignes à droite */}
+      <section className="f-bloc f-encre f-lignes" aria-labelledby="titre-engagements">
+        <div>
+          <h2 id="titre-engagements">Nos engagements</h2>
+          <p>Une démarche de prévention, en toute confiance</p>
+        </div>
+        <ul>
           {engagements.map((eng) => (
-            <div key={eng.titre} className="hk-card" style={{ padding: '24px' }}>
-              <h3 className="titre-bloc" style={{ fontSize: 'calc(18 * var(--u))' }}>
-                {eng.titre}
-              </h3>
-              <p className="courant" style={{ marginTop: '8px' }}>
-                {eng.texte}
-              </p>
-            </div>
+            <li key={eng.titre}>
+              <h3>{eng.titre}</h3>
+              <p>{eng.texte}</p>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      {/* 8. Aller plus loin : trois lignes, sans carte */}
+      <section className="f-bloc f-nu f-suites" aria-labelledby="titre-aller-plus-loin">
+        <h2 id="titre-aller-plus-loin">Aller plus loin</h2>
+        <div>
+          <h3>Contact &amp; devis entreprise</h3>
+          <p>
+            Échangez avec Johan Pereira. Nous calibrons une proposition sur mesure selon votre effectif et vos contraintes d’organisation. Réponse sous 48 h.
+          </p>
+          <Button href="/entreprises/contact" variant="jaune">
+            Demander une présentation
+          </Button>
         </div>
-      </Section>
-
-      {/* Deux cartes d'orientation aérées : Vos questions & Contact et devis */}
-      <Section titre="Aller plus loin" titreId="titre-aller-plus-loin" sousTitre="Questions & contact" aere>
-        <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
-          {/* Carte 1 : Vos questions */}
-          <div className="hk-card" style={{ padding: '32px 28px', display: 'flex', flexDirection: 'column' }}>
-            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
-              Vos questions fréquentes
-            </h3>
-            <p className="courant" style={{ marginTop: '10px', flex: 1 }}>
-              Tenue requise, difficulté des tests, confidentialité employeur, complémentarité avec la médecine du travail, conformité DUERP…
-            </p>
-            <div style={{ marginTop: '24px' }}>
-              <Button href="/entreprises/questions" variant="contour">
-                Consulter toutes les réponses
-              </Button>
-            </div>
-          </div>
-
-          {/* Carte 2 : Contact et devis */}
-          <div className="hk-card" style={{ padding: '32px 28px', display: 'flex', flexDirection: 'column' }}>
-            <h3 className="titre-bloc" style={{ marginTop: '16px' }}>
-              Contact &amp; devis entreprise
-            </h3>
-            <p className="courant" style={{ marginTop: '10px', flex: 1 }}>
-              Échangez avec Johan Pereira. Nous calibrons une proposition sur mesure selon votre effectif et vos contraintes d’organisation. Réponse sous 48 h.
-            </p>
-            <div style={{ marginTop: '24px' }}>
-              <Button href="/entreprises/contact" variant="jaune">
-                Demander une présentation
-              </Button>
-            </div>
-          </div>
+        <div>
+          <h3>Vos questions fréquentes</h3>
+          <p>Tenue requise, difficulté des tests, confidentialité employeur, complémentarité avec la médecine du travail, conformité DUERP…</p>
+          <Button href="/entreprises/questions" variant="contour">
+            Consulter toutes les réponses
+          </Button>
         </div>
-      </Section>
-
-      {/* Offre Clubs complémentaires */}
-      <Section titre="Vous êtes un club sportif ?" titreId="titre-clubs-ent">
-        <Reveal as="p" className="courant texte-colonne">
-          Nous proposons également des bilans complets (force, asymétries, isocinétisme, aérobie) et une préparation physique sur mesure pour vos athlètes et
-          équipes.
-        </Reveal>
-        <Button href="/clubs">Découvrir les offres clubs</Button>
-      </Section>
+        <div>
+          <h3>Vous êtes un club sportif ?</h3>
+          <p>
+            Nous proposons également des bilans complets (force, asymétries, isocinétisme, aérobie) et une préparation physique sur mesure pour vos athlètes et
+            équipes.
+          </p>
+          <Button href="/clubs">Découvrir les offres clubs</Button>
+        </div>
+      </section>
     </>
   );
 }

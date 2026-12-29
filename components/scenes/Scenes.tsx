@@ -158,10 +158,11 @@ export function ListeLignes({ items, niveau = 'h3' }: { items: Ligne[]; niveau?:
   );
 }
 
-/* Bandeau de fin de page : une carte à l'encre, la question en grand, les actions. */
-export function Suite({ titre, texte, children }: { titre: string; texte?: string; children: ReactNode }) {
+/* Fin de page : la question en grand et les actions. Le bandeau ne fait qu'un avec le pied de page,
+   qui retire alors son propre bouton de rendez-vous (formes.css). */
+export function Suite({ id, titre, texte, children }: { id?: string; titre: string; texte?: string; children: ReactNode }) {
   return (
-    <section className="e-suite obs accueil" aria-label="Et ensuite">
+    <section id={id} className="e-suite obs accueil" aria-label="Et ensuite">
       <h2 className="a-h2">
         <TitreLignes texte={titre} max={22} />
       </h2>

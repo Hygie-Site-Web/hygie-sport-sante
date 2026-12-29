@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Recuperation() {
   return (
     <PolePage
+      ouverture="dessous"
       photo="pressotherapie"
       titre={pole.nom}
       chapo={pole.chapo}

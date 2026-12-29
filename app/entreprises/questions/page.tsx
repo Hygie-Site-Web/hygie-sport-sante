@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { Button } from '@/components/ui/Button';
 import { Cell, Row } from '@/components/ui/Row';
 import { Section } from '@/components/ui/Section';
-import { Reveal } from '@/components/ui/Primitives';
+import { Retour, Reveal } from '@/components/ui/Primitives';
 import { Mots } from '@/components/ui/Mots';
 import { site } from '@/content/site';
 
@@ -77,7 +77,7 @@ export default function EntreprisesQuestionsPage() {
         chapo="Tout ce que les directions, les ressources humaines et les collaborateurs doivent savoir sur le déroulement de nos interventions sur site, la confidentialité des données et la sécurisation juridique de la démarche."
         surtitre={
           <Link href="/entreprises">
-            <span aria-hidden="true">← </span>Retour à l’offre Entreprises
+            <Retour />Retour à l’offre Entreprises
           </Link>
         }
       />

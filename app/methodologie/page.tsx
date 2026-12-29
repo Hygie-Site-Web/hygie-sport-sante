@@ -1,19 +1,14 @@
 import { Entete } from '@/components/scenes/Entete';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { Athletes } from '@/components/Athletes';
 import { CartesPraticiens } from '@/components/CartesPraticiens';
 import { Suite } from '@/components/scenes/Scenes';
 import { PhotoImg } from '@/components/Photo';
 import { Button } from '@/components/ui/Button';
-import { Cell, Row } from '@/components/ui/Row';
-import { Section } from '@/components/ui/Section';
-import { Quote, Reveal } from '@/components/ui/Primitives';
 import { photos } from '@/content/images';
 import { RESERVATION_ETIOPATHIE_JOHAN } from '@/content/praticiens';
 import { LIEN_ESSAI } from '@/content/valeurs';
-import { Mots } from '@/components/ui/Mots';
 
 export const metadata: Metadata = {
   title: { absolute: 'La méthode Hygie : évaluer, bouger, accompagner' },
@@ -22,6 +17,44 @@ export const metadata: Metadata = {
 };
 
 /* Textes : « Hygie — Textes du site, page par page » (25 septembre 2026), page Méthode. */
+
+/* Les trois piliers, côte à côte : une photo et un titre chacun, le détail dessous */
+const piliers = [
+  {
+    id: 'pilier-evaluer',
+    titre: 'Évaluer',
+    photo: photos.coachBilan,
+    texte: 'Chaque parcours commence par un bilan. Nous mesurons avant de programmer, puis nous mesurons à nouveau pour objectiver vos progrès.',
+    points: [
+      'Mobilité, posture, contrôle moteur et équilibre',
+      'Force et asymétries, membre par membre',
+      'Explosivité, capacité aérobie, composition corporelle si elle est utile',
+      'Mode de vie, sommeil, alimentation, antécédents',
+      'Vos objectifs : santé, reprise, performance',
+    ],
+    action: { label: 'Découvrir les bilans', href: '/bilans' },
+  },
+  {
+    id: 'pilier-bouger',
+    titre: 'Bouger',
+    photo: photos.coachSquat,
+    texte: 'Aucune séance n’est standardisée. Le programme découle des chiffres du bilan, de votre niveau, de vos contraintes et de votre calendrier.',
+    points: ['Activité physique adaptée et sport-santé', 'Renforcement global, mobilité, prévention des blessures', 'Préparation physique ciblée par sport'],
+    action: { label: 'Voir les séances', href: '/sport' },
+  },
+  {
+    id: 'pilier-accompagner',
+    titre: 'Accompagner',
+    photo: photos.coachTraineau,
+    texte: 'La régularité fait les résultats. Nous misons sur le temps long plutôt que sur les coups d’éclat.',
+    points: [
+      'Un coach référent qui suit votre dossier',
+      'Des bilans intermédiaires pour ajuster le cap',
+      'Un lien direct avec les kinés et l’étiopathe du centre en cas de douleur ou de blessure',
+    ],
+    action: { label: 'Découvrir les formules', href: '/sport/coaching-individuel' },
+  },
+];
 
 const mesures = [
   {
@@ -68,7 +101,6 @@ const raisons = [
 export default function Methodologie() {
   return (
     <>
-      {/* Hero 2 + 2 */}
       <Entete
         id="titre-methode"
         titre="La méthode Hygie"
@@ -76,153 +108,118 @@ export default function Methodologie() {
         chapo="Il n’y a pas de santé sans mouvement, ni de performance durable sans équilibre. Notre méthode vient du sport de haut niveau et repose sur trois piliers : évaluer, bouger, accompagner."
       />
 
-      {/* Les trois piliers : numéro et titre à gauche, texte, liste et bouton, photo à droite */}
-      <Section
-        numero="01"
-        titre="Évaluer"
-        titreId="pilier-evaluer"
-        sousTitre="Pour savoir d’où vous partez"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.coachTablette} sizes="(max-width: 1023px) 92vw, 46vw" />}
-      >
-        <Reveal as="p" className="courant texte-colonne">
-          Chaque parcours commence par un bilan. Nous mesurons avant de programmer, puis nous mesurons à nouveau pour objectiver vos progrès.
-        </Reveal>
-        <ul className="puces courant texte-colonne">
-          <li>Mobilité, posture, contrôle moteur et équilibre</li>
-          <li>Force et asymétries, membre par membre</li>
-          <li>Explosivité, capacité aérobie, composition corporelle si elle est utile</li>
-          <li>Mode de vie, sommeil, alimentation, antécédents</li>
-          <li>Vos objectifs : santé, reprise, performance</li>
-        </ul>
-        <Button href="/bilans">Découvrir les bilans</Button>
-      </Section>
+      {/* Les trois piliers, d'un seul regard */}
+      <div className="f-piliers">
+        {piliers.map((p) => (
+          <section className="f-pilier" key={p.id} aria-labelledby={p.id}>
+            <div className="f-pilier__photo">
+              <PhotoImg photo={p.photo} sizes="(max-width: 1023px) 96vw, 34vw" />
+              <h2 id={p.id}>{p.titre}</h2>
+            </div>
+            <div className="f-pilier__texte">
+              <p>{p.texte}</p>
+              <ul>
+                {p.points.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <Button href={p.action.href}>{p.action.label}</Button>
+            </div>
+          </section>
+        ))}
+      </div>
 
-      <Section
-        numero="02"
-        titre="Bouger"
-        titreId="pilier-bouger"
-        sousTitre="Intelligemment"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.coachSquat} sizes="(max-width: 1023px) 92vw, 46vw" />}
-      >
-        <Reveal as="p" className="courant texte-colonne">
-          Aucune séance n’est standardisée. Le programme découle des chiffres du bilan, de votre niveau, de vos contraintes et de votre calendrier.
-        </Reveal>
-        <ul className="puces courant texte-colonne">
-          <li>Activité physique adaptée et sport-santé</li>
-          <li>Renforcement global, mobilité, prévention des blessures</li>
-          <li>Préparation physique ciblée par sport</li>
-        </ul>
-        <Button href="/sport">Voir les séances</Button>
-      </Section>
+      {/* Une respiration */}
+      <figure className="f-phrase">
+        <blockquote>« Le vrai changement, c’est celui qui dure. »</blockquote>
+        <figcaption>La méthode Hygie</figcaption>
+      </figure>
 
-      <Section
-        numero="03"
-        titre="Accompagner"
-        titreId="pilier-accompagner"
-        sousTitre="Dans la durée"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.course} sizes="(max-width: 1023px) 92vw, 46vw" />}
-      >
-        <Reveal as="p" className="courant texte-colonne">
-          La régularité fait les résultats. Nous misons sur le temps long plutôt que sur les coups d’éclat.
-        </Reveal>
-        <ul className="puces courant texte-colonne">
-          <li>Un coach référent qui suit votre dossier</li>
-          <li>Des bilans intermédiaires pour ajuster le cap</li>
-          <li>Un lien direct avec les kinés et l’étiopathe du centre en cas de douleur ou de blessure</li>
-        </ul>
-        <Button href="/sport/coaching-individuel">Découvrir les formules</Button>
-      </Section>
-
-      <Row>
-        <Cell span={4} className="methode-citation">
-          <Reveal>
-            <Quote source="La méthode Hygie">« Le vrai changement, c’est celui qui dure. »</Quote>
-          </Reveal>
-        </Cell>
-      </Row>
-
-      {/* Le bilan de départ, en détail */}
-      <Section titre="Ce que mesure le bilan de départ" titreId="titre-bilan-depart" aere>
-        <Reveal as="p" className="courant texte-colonne">
-          Chez Hygie, chaque personne est suivie avec l’exigence réservée aux sportifs de haut niveau, quel que soit son niveau. Le bilan d’entrée couvre cinq
-          dimensions :
-        </Reveal>
-        <ol className="mesures">
+      {/* Le bilan de départ : le titre à gauche, cinq lignes à droite */}
+      <section className="f-bloc f-blanc f-lignes" aria-labelledby="titre-bilan-depart">
+        <div>
+          <h2 id="titre-bilan-depart">Ce que mesure le bilan de départ</h2>
+          <p>
+            Chez Hygie, chaque personne est suivie avec l’exigence réservée aux sportifs de haut niveau, quel que soit son niveau. Le bilan d’entrée couvre
+            cinq dimensions :
+          </p>
+          <Button href="/bilans">Comparer les bilans</Button>
+        </div>
+        <ul>
           {mesures.map((m) => (
-            <li className="mesures__item" key={m.nom}>
-              <div>
-                <h3 className="titre-liste">{m.nom}</h3>
-                <p className="courant">{m.texte}</p>
-              </div>
+            <li key={m.nom}>
+              <h3>{m.nom}</h3>
+              <p>{m.texte}</p>
             </li>
           ))}
-        </ol>
-        <Button href="/bilans">Comparer les bilans</Button>
-      </Section>
+        </ul>
+      </section>
 
-      {/* Deux parcours */}
-      <Section titre="Deux parcours, une même exigence" titreId="titre-parcours" aere>
-        <div className="section__deux parcours">
+      {/* Deux parcours, face à face */}
+      <section className="f-parcours" aria-labelledby="titre-parcours">
+        <h2 id="titre-parcours">Deux parcours, une même exigence</h2>
+        <div className="f-bloc f-gris">
+          <h3>Bien-être</h3>
           <div>
-            <h3 className="titre-bloc">Bien-être</h3>
-            <p className="parcours__promesse">Retrouver énergie, mobilité et confiance, en douceur.</p>
-            <p className="courant">
+            <p className="f-parcours__promesse">Retrouver énergie, mobilité et confiance, en douceur.</p>
+            <p>
               Pour les femmes et les hommes de tout âge qui veulent prendre soin de leur santé globale : remise en mouvement, gestion du stress, prévention des
               douleurs.
             </p>
-            <Link className="lien courant" href="/sport/sport-sante">
-              Voir le sport-santé
-            </Link>
+            <Link href="/sport/sport-sante">Voir le sport-santé</Link>
           </div>
+        </div>
+        <div className="f-bloc f-encre">
+          <h3>Performance</h3>
           <div>
-            <h3 className="titre-bloc">Performance</h3>
-            <p className="parcours__promesse">Progresser sans se blesser.</p>
-            <p className="courant">
+            <p className="f-parcours__promesse">Progresser sans se blesser.</p>
+            <p>
               Pour les sportifs réguliers, compétiteurs et amateurs exigeants : biomécanique, préparation physique ciblée, récupération et lien avec la
               kinésithérapie du sport.
             </p>
-            <Link className="lien courant" href="/sport/coaching-individuel">
-              Voir le coaching individuel
-            </Link>
+            <Link href="/sport/coaching-individuel">Voir le coaching individuel</Link>
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Objectifs et raisons de choisir Hygie */}
-      <Section titre="Pour quels objectifs ?" titreId="titre-objectifs" aere>
-        <ul className="objectifs">
+      {/* Les objectifs, en grand, sans carte */}
+      <section className="f-bloc f-nu f-objectifs" aria-labelledby="titre-objectifs">
+        <h2 id="titre-objectifs">Pour quels objectifs ?</h2>
+        <ul>
           {objectifs.map((o) => (
-            <li className="objectifs__item" key={o.nom}>
-              <h3 className="titre-liste">{o.nom}</h3>
-              <p className="courant">{o.texte}</p>
+            <li key={o.nom}>
+              <h3>{o.nom}</h3>
+              <p>{o.texte}</p>
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
 
-      <Section titre="Pourquoi choisir Hygie ?" titreId="titre-pourquoi" aere>
-        <ol className="raisons">
+      {/* Quatre raisons : le titre et l'action à gauche, deux par deux à droite */}
+      <section className="f-bloc f-blanc f-quatre" aria-labelledby="titre-pourquoi">
+        <div>
+          <h2 id="titre-pourquoi">Pourquoi choisir Hygie ?</h2>
+          <Button href={LIEN_ESSAI} variant="solid">
+            Réserver la séance offerte
+          </Button>
+        </div>
+        <ul>
           {raisons.map((r) => (
-            <li className="raisons__item" key={r.nom}>
-              <h3 className="titre-bloc">{r.nom}</h3>
-              <p className="courant">{r.texte}</p>
+            <li key={r.nom}>
+              <h3>{r.nom}</h3>
+              <p>{r.texte}</p>
             </li>
           ))}
-        </ol>
-        <Button href={LIEN_ESSAI}>Réserver la séance offerte</Button>
-      </Section>
+        </ul>
+      </section>
 
-      {/* Johan Pereira : fonction, parcours, formation, photo */}
-      <Section
-        id="johan-pereira"
-        titre="Johan Pereira"
-        titreId="titre-johan"
-        ton="encre"
-        sousTitre="Fondateur, étiopathe et préparateur physique"
-        photo={<PhotoImg className="hk-media apropos-photo" photo={photos.johanPereira} sizes="(max-width: 1023px) 92vw, 46vw" />}
-        aere
-      >
-        <Reveal className="intro-colonne courant texte-colonne">
+      {/* Johan Pereira : le portrait à fond perdu, le texte à côté */}
+      <section className="f-duo f-encre" id="johan-pereira" aria-labelledby="titre-johan">
+        <div className="f-duo__photo">
+          <PhotoImg photo={photos.johanPereira} sizes="(max-width: 1023px) 96vw, 42vw" />
+        </div>
+        <div className="f-duo__texte">
+          <h2 id="titre-johan">Johan Pereira</h2>
           <p>
             Formé comme footballeur à l’ESTAC, Johan Pereira voit sa carrière interrompue par une blessure au genou. Cette expérience le conduit à une nouvelle
             vocation : soigner, puis prévenir.
@@ -232,52 +229,46 @@ export default function Methodologie() {
             universitaires tournés vers le sport, puis fonde Hygie pour réunir soin, entraînement et prévention. Sa pratique d’étiopathe ne se limite pas aux
             sportifs.
           </p>
-        </Reveal>
-        <ul className="puces courant texte-colonne" aria-label="Formation">
-          <li>Faculté d’étiopathie de Paris, où il est chargé de cours</li>
-          <li>D.U. préparation physique et réathlétisation, Évry</li>
-          <li>D.U. sport et locomotion : biomécanique, prévention et performance, Saint-Étienne</li>
-        </ul>
-        <Button href={RESERVATION_ETIOPATHIE_JOHAN}>Consulter Johan</Button>
-      </Section>
+          <ul aria-label="Formation">
+            <li>Faculté d’étiopathie de Paris, où il est chargé de cours</li>
+            <li>D.U. préparation physique et réathlétisation, Évry</li>
+            <li>D.U. sport et locomotion : biomécanique, prévention et performance, Saint-Étienne</li>
+          </ul>
+          <Button href={RESERVATION_ETIOPATHIE_JOHAN}>Consulter Johan</Button>
+        </div>
+      </section>
 
       {/* Les sportifs suivis */}
-      <Section titre="Ils lui font confiance" titreId="titre-athletes" aere>
-        <Reveal as="p" className="courant texte-colonne">
-          Marathon, football, cyclisme sur piste, athlétisme, sports de combat : la méthode s’est construite auprès d’athlètes de haut niveau.
-        </Reveal>
+      <section className="f-bloc f-nu f-sportifs" aria-labelledby="titre-athletes">
+        <div className="f-tete">
+          <h2 id="titre-athletes">Ils lui font confiance</h2>
+          <p>Marathon, football, cyclisme sur piste, athlétisme, sports de combat : la méthode s’est construite auprès d’athlètes de haut niveau.</p>
+        </div>
         <Athletes />
-      </Section>
+      </section>
 
-      {/* L'équipe sport : titre, texte, les trois cartes */}
-      <Section titre="L’équipe sport" titreId="titre-equipe" aere>
-        <Reveal as="p" className="courant texte-colonne">
-          Des préparateurs physiques diplômés, qui construisent chaque programme à partir d’un bilan. La première séance d’une heure est offerte.
-        </Reveal>
+      {/* L'équipe sport */}
+      <section className="f-bloc f-blanc f-equipe" aria-labelledby="titre-equipe">
+        <div className="f-tete">
+          <h2 id="titre-equipe">L’équipe sport</h2>
+          <p>Des préparateurs physiques diplômés, qui construisent chaque programme à partir d’un bilan. La première séance d’une heure est offerte.</p>
+        </div>
         <CartesPraticiens discipline="preparation" />
-        <p className="courant texte-large">
-          Au centre, ils travaillent avec les kinésithérapeutes, l’étiopathe, l’orthoptiste et la praticienne en massages et nutrition.
+        <p className="f-equipe__note">
+          Au centre, ils travaillent avec les kinésithérapeutes, l’étiopathe, l’orthoptiste et la praticienne en massages et nutrition. Découvrez le{' '}
+          <Link href="/sante">pôle Santé</Link>.
         </p>
-        {/* Lien déjà en place, absent des textes du site */}
-        <p className="courant texte-large">
-          Découvrez le{' '}
-          <Link className="lien" href="/sante">
-            pôle Santé
-          </Link>
-          .
-        </p>
-      </Section>
+      </section>
 
-      <div id="essai">
-        <Suite
-          titre="Votre première séance est offerte"
-          texte="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement."
-        >
-          <Button href={LIEN_ESSAI} variant="jaune">
-            Réserver l’essai
-          </Button>
-        </Suite>
-      </div>
+      <Suite
+        id="essai"
+        titre="Votre première séance est offerte"
+        texte="Une heure pour faire connaissance, parler de vos objectifs et tester la méthode, sans engagement."
+      >
+        <Button href={LIEN_ESSAI} variant="jaune">
+          Réserver l’essai
+        </Button>
+      </Suite>
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './styles/tokens.css';
 import './styles/hygie.css';
 import './styles/refonte.css';
+import './styles/formes.css';
 import { texte, titre } from './fonts';
 import { Audience } from '@/components/Audience';
 import { BarreMobile } from '@/components/BarreMobile';

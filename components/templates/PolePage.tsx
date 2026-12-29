@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { Button } from '../ui/Button';
 import { Entete, TitreLignes } from '../scenes/Entete';
@@ -42,24 +43,58 @@ export function PolePage({
   complement,
   suite = suiteParDefaut,
   parPole,
+  ouverture,
 }: {
   titre: string;
   chapo: string;
   /** Conservé pour compatibilité : la couleur du pôle n'est plus affichée dans le titre */
   point?: CouleurPole;
-  photo: PhotoKey;
+  /** Photo d'ouverture ; inutile pour « tous les soins », qui s'ouvre sur l'index */
+  photo?: PhotoKey;
   liste: Soin[];
   supplementaires?: CarteSupplementaire[];
   complement?: Complement;
   suite?: Suite;
   /** Tous les soins : une piste par pôle */
   parPole?: boolean;
+  /** Chaque pôle a son ouverture : photo pleine (Sport), panneau et photo (Santé), photo puis titre (Récupération) */
+  ouverture?: 'cote' | 'dessous';
 }) {
   const ordre: Pole[] = ['sante', 'sport', 'recuperation', 'bilans'];
 
   return (
     <>
-      <Entete id="titre-pole" titre={titre} chapo={chapo} photo={photos[photo]} />
+      {parPole ? (
+        <header className="f-index">
+          <div className="f-index__tete">
+            <h1 id="titre-pole">{titre}</h1>
+            <p>{chapo}</p>
+          </div>
+          <nav aria-label="Les soins, par pôle">
+            {ordre.map((pole) => (
+              <div key={pole}>
+                <h2>
+                  <a href={`#groupe-${pole}`}>{poles[pole].nom}</a>
+                </h2>
+                <ul>
+                  {liste
+                    .filter((s) => s.pole === pole)
+                    .map((s) => (
+                      <li key={s.slug}>
+                        <Link href={cheminSoin(s)}>
+                          <span>{s.carte.titre ?? s.nom}</span>
+                          <small>{s.carte.meta}</small>
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </header>
+      ) : (
+        <Entete id="titre-pole" titre={titre} chapo={chapo} photo={photo ? photos[photo] : null} forme={ouverture} />
+      )}
 
       {parPole ? (
         ordre

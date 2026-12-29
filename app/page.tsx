@@ -319,17 +319,17 @@ export default function Accueil() {
           <div className="a-reperes">
             <div>
               <b>Footballeur</b>
-              <i style={{ '--c': 'var(--jaune)', '--n': 0 } as CSSProperties} />
+              <i style={{ '--n': 0 } as CSSProperties} />
               <span>Formé à l’ESTAC</span>
             </div>
             <div>
               <b>Étiopathe</b>
-              <i style={{ '--c': 'var(--bleu)', '--n': 1 } as CSSProperties} />
+              <i style={{ '--n': 1 } as CSSProperties} />
               <span>Depuis 2012</span>
             </div>
             <div>
               <b>Préparateur physique</b>
-              <i style={{ '--c': 'var(--gris-logo)', '--n': 2 } as CSSProperties} />
+              <i style={{ '--n': 2 } as CSSProperties} />
               <span>Diplômé de deux universités</span>
             </div>
           </div>

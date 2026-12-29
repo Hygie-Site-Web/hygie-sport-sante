@@ -2,34 +2,30 @@
 
 import { useEffect, useState } from 'react';
 
-/* Index des fiches, collé en haut de l'écran pendant la lecture : le code de la fiche visible est souligné. */
+/* Liste des bilans, à gauche de la fiche affichée (ordinateur). Le choix est appliqué par RepliBilans,
+   qui annonce la fiche ouverte. */
 export function IndexBilans({ codes }: { codes: { code: string; nom: string }[] }) {
-  const [actif, setActif] = useState(codes[0]?.code);
+  const [actif, setActif] = useState(`fiche-${codes[0]?.code.toLowerCase()}`);
 
   useEffect(() => {
-    const cibles = codes.map((c) => document.getElementById(`fiche-${c.code.toLowerCase()}`)).filter((e): e is HTMLElement => Boolean(e));
-    const io = new IntersectionObserver(
-      (entrees) => {
-        const visible = entrees.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActif(visible.target.id.replace('fiche-', '').toUpperCase());
-      },
-      { rootMargin: '-30% 0px -60% 0px' },
-    );
-    cibles.forEach((c) => io.observe(c));
-    return () => io.disconnect();
-  }, [codes]);
+    const suivre = (e: Event) => setActif((e as CustomEvent<string>).detail);
+    document.addEventListener('hygie:fiche', suivre);
+    return () => document.removeEventListener('hygie:fiche', suivre);
+  }, []);
 
   return (
     <nav className="ft-index" aria-label="Fiches des bilans">
       <ul>
-        {codes.map((c) => (
-          <li key={c.code}>
-            <a href={`#fiche-${c.code.toLowerCase()}`} aria-current={actif === c.code ? 'true' : undefined}>
-              <b>{c.code}</b>
-              <span>{c.nom}</span>
-            </a>
-          </li>
-        ))}
+        {codes.map((c) => {
+          const id = `fiche-${c.code.toLowerCase()}`;
+          return (
+            <li key={c.code}>
+              <a href={`#${id}`} aria-current={actif === id ? 'true' : undefined}>
+                {c.nom}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

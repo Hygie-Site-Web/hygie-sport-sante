@@ -5,11 +5,10 @@
   /* Couleurs */
   --fond: #EEEFE9;
   --encre: #131313;
-  --brume: #D5DADC;
+  --brume: #DADBD5;
   /* Couleurs du logo Hygie : les trois points */
   --jaune: #F4C646;       /* point jaune : action principale, temps fort, pôle Sport (texte encre 11,5:1) */
-  --bleu: #688C9A;        /* point bleu : pôle Santé, panneaux (texte encre 5,1:1) */
-  --bleu-fonce: #3F6472;  /* bleu du logo assombri pour le texte et les états actifs (5,5:1 sur fond) */
+  --bleu: #688C9A;        /* réservé au point du logo */
   --gris-logo: #BAB9BA;   /* point gris : pôle Récupération */
   --voile-header: rgba(238, 239, 233, 0.3);
   --voile-header-defile: rgba(238, 239, 233, 0.86);

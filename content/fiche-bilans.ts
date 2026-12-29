@@ -55,7 +55,7 @@ export const fichesBilans: FicheBilan[] = [
       { mesure: 'Puissance produite au sol', unite: 'W' },
       { mesure: 'Asymétrie entre les jambes, en sauts unipodaux', unite: '%' },
       { mesure: 'Indice de force réactive (drop jump)', unite: 'RSI' },
-      { mesure: 'Profil force-vitesse, sous charges croissantes', unite: 'N/kg · m/s' },
+      { mesure: 'Profil force-vitesse, sous charges croissantes', unite: 'N/kg, m/s' },
     ],
   },
   {
@@ -64,8 +64,8 @@ export const fichesBilans: FicheBilan[] = [
     outil: 'Analyseur métabolique PNOE',
     mesures: [
       { mesure: 'Consommation d’oxygène', unite: 'ml/kg/min' },
-      { mesure: 'Seuils ventilatoires', unite: 'bpm · km/h' },
-      { mesure: 'Zones de fréquence cardiaque et d’allure', unite: 'bpm · km/h' },
+      { mesure: 'Seuils ventilatoires', unite: 'bpm, km/h' },
+      { mesure: 'Zones de fréquence cardiaque et d’allure', unite: 'bpm, km/h' },
       { mesure: 'Utilisation des graisses et des glucides selon l’intensité', unite: '%' },
     ],
   },

@@ -49,7 +49,7 @@ export function CartesPraticiens({ discipline, compacte, titreNiveau = 'h3' }: {
           <li className="praticien" key={p.nom}>
             <div className={cx('praticien__portrait', !p.photo && `praticien__portrait--${couleur}`)} aria-hidden={p.photo ? undefined : true}>
               {p.photo ? (
-                <PhotoImg className="praticien__img" photo={photos[p.photo]} sizes="(max-width: 1023px) 46vw, 260px" quality={75} />
+                <PhotoImg className="praticien__img" photo={photos[p.photo]} sizes={compacte ? '(max-width: 1023px) 46vw, 260px' : '(max-width: 1023px) 92vw, 32vw'} quality={compacte ? 75 : 85} />
               ) : (
                 <span className="praticien__initiales">{initiales(p.nom)}</span>
               )}

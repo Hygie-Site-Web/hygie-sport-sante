@@ -6,7 +6,7 @@ import { lienEmail } from '@/components/Joindre';
 import { Button } from '@/components/ui/Button';
 import { Cell, Row } from '@/components/ui/Row';
 import { Section } from '@/components/ui/Section';
-import { Reveal } from '@/components/ui/Primitives';
+import { Retour, Reveal } from '@/components/ui/Primitives';
 import { Mots } from '@/components/ui/Mots';
 import { site } from '@/content/site';
 
@@ -53,7 +53,7 @@ export default function EntreprisesContactPage() {
         chapo="Parlons de votre contexte : nombre de collaborateurs, types de postes, sites concernés. Nous construisons avec vous une intervention adaptée à vos équipes."
         surtitre={
           <Link href="/entreprises">
-            <span aria-hidden="true">← </span>Retour à l’offre Entreprises
+            <Retour />Retour à l’offre Entreprises
           </Link>
         }
       />
@@ -73,7 +73,7 @@ export default function EntreprisesContactPage() {
 
             <div style={{ marginTop: '28px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <p className="etiquette" style={{ color: 'var(--bleu-fonce)' }}>
+                <p className="etiquette">
                   Téléphone direct
                 </p>
                 <a href={site.telephone.lien} className="titre-liste" style={{ fontSize: '20px', textDecoration: 'none' }}>
@@ -82,7 +82,7 @@ export default function EntreprisesContactPage() {
               </div>
 
               <div>
-                <p className="etiquette" style={{ color: 'var(--bleu-fonce)' }}>
+                <p className="etiquette">
                   E-mail
                 </p>
                 <a href={`mailto:${site.email}`} className="titre-liste" style={{ fontSize: '18px', textDecoration: 'none' }}>
@@ -91,7 +91,7 @@ export default function EntreprisesContactPage() {
               </div>
 
               <div>
-                <p className="etiquette" style={{ color: 'var(--bleu-fonce)' }}>
+                <p className="etiquette">
                   Zone d’intervention
                 </p>
                 <p className="courant" style={{ margin: 0 }}>
@@ -124,10 +124,7 @@ export default function EntreprisesContactPage() {
         <div className="hk-grid" style={{ marginTop: 'calc(16 * var(--u))' }}>
           {etapesContact.map((et) => (
             <div key={et.num} className="hk-card" style={{ padding: '24px' }}>
-              <span className="mesures__numero" style={{ fontSize: '18px', color: 'var(--bleu-fonce)' }} aria-hidden="true">
-                {et.num}
-              </span>
-              <h3 className="titre-bloc" style={{ marginTop: '10px' }}>
+              <h3 className="titre-bloc">
                 {et.titre}
               </h3>
               <p className="courant" style={{ marginTop: '8px' }}>

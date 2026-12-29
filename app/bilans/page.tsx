@@ -62,7 +62,6 @@ export default function Bilans() {
           <table className="ft-table">
             <thead>
               <tr>
-                <th scope="col">Code</th>
                 <th scope="col">Bilan</th>
                 <th scope="col">Outil</th>
                 <th scope="col">Mesures</th>
@@ -75,7 +74,6 @@ export default function Bilans() {
             <tbody>
               {fiches.map((f) => (
                 <tr key={f.code}>
-                  <td className="ft-code">{f.code}</td>
                   <th scope="row">{f.soin.nom}</th>
                   <td>{f.outil}</td>
                   <td className="ft-num">{f.mesures.length}</td>
@@ -104,7 +102,6 @@ export default function Bilans() {
               <li key={s.id}>
                 <span className="ft-choix__si">{s.situation}</span>
                 <Link className="ft-choix__bilan" href={s.id === 'entree' ? b.fiche : `#fiche-${s.code.toLowerCase()}`}>
-                  <b>{s.code}</b>
                   {b.nom.replace(/ \(.*\)$/, '').replace(', complet', '')}
                 </Link>
               </li>
@@ -121,9 +118,6 @@ export default function Bilans() {
           {fiches.map((f) => (
             <section key={f.code} id={`fiche-${f.code.toLowerCase()}`} className="ft-fiche" aria-labelledby={`titre-${f.code}`}>
               <div className="ft-fiche__tete">
-                <span className="ft-fiche__code" aria-hidden="true">
-                  {f.code}
-                </span>
                 <div>
                   <h2 id={`titre-${f.code}`}>{f.soin.nom}</h2>
                   <p>{f.soin.chapo}</p>

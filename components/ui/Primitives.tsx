@@ -16,6 +16,15 @@ export function Tag({ href, couleur = 'encre', children }: { href?: string; coul
   return <span className={cls}>{children}</span>;
 }
 
+/* Chevron de retour, devant un lien vers la page parente */
+export function Retour() {
+  return (
+    <svg className="chevron" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M10 3 5 8l5 5" />
+    </svg>
+  );
+}
+
 /* Les trois points du logo (bleu, jaune, gris) */
 export function PointsLogo() {
   return (

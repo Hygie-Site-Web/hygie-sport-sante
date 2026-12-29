@@ -20,7 +20,7 @@ export const couleursCategories: Record<Categorie, 'bleu' | 'jaune' | 'gris' | '
   bilans: 'encre',
   sport: 'jaune',
   recuperation: 'gris',
-  entreprises: 'bleu',
+  entreprises: 'gris',
 };
 
 export type Auteur = { nom: string; photo?: PhotoKey; initiales: string };

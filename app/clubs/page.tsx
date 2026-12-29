@@ -3,8 +3,6 @@ import { Joindre } from '@/components/Joindre';
 import { PhotoImg } from '@/components/Photo';
 import { ContactGabarit } from '@/components/templates/ContactGabarit';
 import { Button } from '@/components/ui/Button';
-import { Section } from '@/components/ui/Section';
-import { Reveal } from '@/components/ui/Primitives';
 import { photos } from '@/content/images';
 import { aRenseigner } from '@/content/valeurs';
 
@@ -39,52 +37,59 @@ export default function Clubs() {
         }
       />
 
-      {/* Bilans de saison : titre, texte, prix, bouton, photo */}
-      <Section
-        titre="Bilans de saison"
-        titreId="titre-bilans-saison"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.football} sizes="(max-width: 1023px) 92vw, 46vw" />}
-      >
-        <Reveal as="p" className="courant texte-colonne">
-          Nous testons tout l’effectif en pré-saison, puis en cours de saison pour suivre l’évolution : force et asymétries, sauts et réactivité, mobilité,
-          sprint si besoin. Chaque sportif repart avec ses priorités ; le staff reçoit un tableau de bord de l’effectif pour repérer les profils à risque.
-        </Reveal>
-        <div className="offre">
-          <p className="offre__effectif">À partir de</p>
-          <p className="offre__prix">
-            290 €<small>par sportif pour la saison{nombreBilans ? `, soit ${nombreBilans} bilans` : ''}</small>
-          </p>
+      {/* Bilans de saison : l'effectif en grand, l'offre et le prix dessous */}
+      <section className="f-club" aria-labelledby="titre-bilans-saison">
+        <div className="f-club__photo">
+          <PhotoImg photo={photos.football} sizes="98vw" />
         </div>
-        <Button href="/bilans">Voir les bilans</Button>
-      </Section>
+        <div className="f-club__texte">
+          <h2 id="titre-bilans-saison">Bilans de saison</h2>
+          <p>
+            Nous testons tout l’effectif en pré-saison, puis en cours de saison pour suivre l’évolution : force et asymétries, sauts et réactivité, mobilité,
+            sprint si besoin. Chaque sportif repart avec ses priorités ; le staff reçoit un tableau de bord de l’effectif pour repérer les profils à risque.
+          </p>
+          <div className="f-club__prix">
+            <p>
+              <span>À partir de</span>
+              <strong>290 €</strong>
+              <span>par sportif pour la saison{nombreBilans ? `, soit ${nombreBilans} bilans` : ''}</span>
+            </p>
+            <Button href="/bilans">Voir les bilans</Button>
+          </div>
+        </div>
+      </section>
 
-      {/* Stages : titre, texte */}
-      <Section titre="Stages sur mesure" titreId="titre-stages" aere>
-        <Reveal as="p" className="courant texte-colonne">
-          Pré-saison, trêve internationale, vacances scolaires, trêve hivernale : des stages adaptés à votre calendrier. Devis sur demande.
-        </Reveal>
-      </Section>
+      {/* Stages et préparation : deux blocs inégaux, côte à côte */}
+      <div className="f-club-duo">
+        <section className="f-bloc f-blanc" aria-labelledby="titre-stages">
+          <h2 id="titre-stages">Stages sur mesure</h2>
+          <p>Pré-saison, trêve internationale, vacances scolaires, trêve hivernale : des stages adaptés à votre calendrier. Devis sur demande.</p>
+        </section>
+        <section className="f-club-duo__photo" aria-labelledby="titre-prepa">
+          <PhotoImg photo={photos.dribble} sizes="(max-width: 1023px) 96vw, 60vw" />
+          <div>
+            <h2 id="titre-prepa">Préparation physique</h2>
+            <p>
+              Du bilan à la préparation physique de l’effectif, nos préparateurs suivent vos sportifs avec des données objectives et s’adaptent à votre
+              calendrier de matchs.
+            </p>
+          </div>
+        </section>
+      </div>
 
-      {/* Préparation physique : titre, texte, photo */}
-      <Section
-        titre="Préparation physique"
-        titreId="titre-prepa" ton="encre"
-        photo={<PhotoImg className="hk-media apropos-photo apropos-photo--paysage" photo={photos.dribble} sizes="(max-width: 1023px) 92vw, 46vw" />}
-      >
-        <Reveal as="p" className="courant texte-colonne">
-          Du bilan à la préparation physique de l’effectif, nos préparateurs suivent vos sportifs avec des données objectives et s’adaptent à votre calendrier
-          de matchs.
-        </Reveal>
-      </Section>
-
-      {/* Jeunes et centres de formation : titre, texte, bouton */}
-      <Section titre="Jeunes et centres de formation" titreId="titre-jeunes" aere>
-        <Reveal as="p" className="courant texte-colonne">
-          Pour les catégories jeunes, nous estimons la maturité biologique de chaque joueur (pic de croissance) pour adapter les charges et prévenir les
-          blessures de croissance.
-        </Reveal>
-        <Button href="#formulaire">Demander un devis</Button>
-      </Section>
+      {/* Jeunes : du texte, en grand, sans carte */}
+      <section className="f-bloc f-nu f-jeunes" aria-labelledby="titre-jeunes">
+        <h2 id="titre-jeunes">Jeunes et centres de formation</h2>
+        <div>
+          <p>
+            Pour les catégories jeunes, nous estimons la maturité biologique de chaque joueur (pic de croissance) pour adapter les charges et prévenir les
+            blessures de croissance.
+          </p>
+          <Button href="#formulaire" variant="solid">
+            Demander un devis
+          </Button>
+        </div>
+      </section>
     </>
   );
 }
